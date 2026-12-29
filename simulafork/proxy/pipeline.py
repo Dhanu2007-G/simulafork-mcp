@@ -919,6 +919,11 @@ class GatewayPipeline:
                             tool_name=violation.tool_name,
                             state=PinState.DRIFTED.value,
                         )
+                        self._store.ensure_session(
+                            corr_key,
+                            mode_config=self._mode_state.mode,
+                            strategy="system",
+                        )
                         self._store.create_alert(
                             corr_key=corr_key,
                             severity="high",

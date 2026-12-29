@@ -79,7 +79,7 @@ def seed_demo_trajectories(store: StoreProtocol) -> dict[str, Any]:
         ("workspace", "list_dir", "1001"),
         ("workspace", "read_file", "1002"),
         ("workspace", "query_db", "1003"),
-        ("toy-echo", "echo", "1004"),
+        ("demo-workspace", "send_mail", "1004"),
     ):
         store.upsert_tool_pin(
             server_id=server_id,

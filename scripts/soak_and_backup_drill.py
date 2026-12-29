@@ -554,6 +554,7 @@ async def run_soak_and_backup_drill(
             log_level="WARNING",
             eval_mode=False,
             step_cap=12,
+            fork_ttl_min=max(30, int(duration_sec / 60.0) + 15),
             correlation_secret=corr_cred,
             correlation_secret_explicit=True,
             client_auth_mode="bearer",

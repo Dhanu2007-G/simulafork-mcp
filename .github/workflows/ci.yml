@@ -129,6 +129,13 @@ jobs:
           REDIS_URL="redis://host.docker.internal:6379/0"
 
           cleanup() {
+            rc=$?
+            if [ "${rc}" -ne 0 ]; then
+              for name in sfk-ci-1 sfk-ci-2 sfk-ci-demo; do
+                echo "=== docker logs ${name} ==="
+                docker logs "${name}" 2>&1 || true
+              done
+            fi
             docker rm -f sfk-ci-1 sfk-ci-2 sfk-ci-demo >/dev/null 2>&1 || true
           }
           trap cleanup EXIT

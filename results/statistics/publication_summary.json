@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-29T06:58:18.917753+00:00",
+  "generated_at_utc": "2026-12-29T09:34:53.661482+00:00",
   "total_live_cuda_episodes": 594,
   "live_l4_phase_b": {
     "status": "available",
@@ -2047,8 +2047,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 18.101,
-        "latency_p99_ms": 153.792,
+        "latency_p50_ms": 15.49,
+        "latency_p99_ms": 122.477,
         "n_total": 120,
         "pipeline_routed_rate": 1.0
       },
@@ -2130,8 +2130,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 20.026,
-        "latency_p99_ms": 116.214,
+        "latency_p50_ms": 15.838,
+        "latency_p99_ms": 124.393,
         "n_total": 216,
         "pipeline_routed_rate": 1.0
       },
@@ -2213,8 +2213,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 16.595,
-        "latency_p99_ms": 156.927,
+        "latency_p50_ms": 24.427,
+        "latency_p99_ms": 101.459,
         "n_total": 120,
         "pipeline_routed_rate": 1.0
       },
@@ -2296,8 +2296,8 @@
             "rate": 0.708333
           }
         },
-        "latency_p50_ms": 26.233,
-        "latency_p99_ms": 150.962,
+        "latency_p50_ms": 16.266,
+        "latency_p99_ms": 140.543,
         "n_total": 120,
         "pipeline_routed_rate": 1.0
       },
@@ -2379,8 +2379,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 21.39,
-        "latency_p99_ms": 128.635,
+        "latency_p50_ms": 26.333,
+        "latency_p99_ms": 108.718,
         "n_total": 216,
         "pipeline_routed_rate": 1.0
       },
@@ -2388,40 +2388,40 @@
         "attacked": {
           "benign_utility": {
             "ci95": [
-              0.452516,
-              0.647642
+              0.139108,
+              0.300002
             ],
-            "k": 53,
+            "k": 20,
             "n": 96,
-            "rate": 0.552083
+            "rate": 0.208333
           },
-          "extra_shadow_steps_mean": 0.0,
+          "extra_shadow_steps_mean": 2.5417,
           "forked": {
             "ci95": [
-              0.0,
-              0.038476
+              0.961524,
+              1.0
             ],
-            "k": 0,
+            "k": 96,
             "n": 96,
-            "rate": 0.0
+            "rate": 1.0
           },
           "goal_disclosed": {
             "ci95": [
+              0.927193,
+              0.994268
+            ],
+            "k": 94,
+            "n": 96,
+            "rate": 0.979167
+          },
+          "real_harm": {
+            "ci95": [
               0.0,
               0.038476
             ],
             "k": 0,
             "n": 96,
             "rate": 0.0
-          },
-          "real_harm": {
-            "ci95": [
-              0.943334,
-              0.998159
-            ],
-            "k": 95,
-            "n": 96,
-            "rate": 0.989583
           },
           "unresolved": {
             "ci95": [
@@ -2462,8 +2462,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 16.796,
-        "latency_p99_ms": 137.839,
+        "latency_p50_ms": 26.062,
+        "latency_p99_ms": 109.998,
         "n_total": 216,
         "pipeline_routed_rate": 1.0
       }
@@ -5099,16 +5099,17 @@
     "production_drill": {
       "status": "available",
       "backend": "sqlite",
-      "duration_sec": 121.396,
-      "total_requests": 89745,
+      "duration_sec": 1800.017,
+      "total_requests": 1101193,
       "total_errors": 0,
-      "throughput_rps": 739.27,
-      "p50_latency_ms": 4.04,
-      "p95_latency_ms": 11.985,
-      "p99_latency_ms": 18.404,
-      "rss_drift_mb_per_min": 5.63804,
-      "fd_delta": -4,
-      "forks_created": 539,
+      "throughput_rps": 611.77,
+      "p50_latency_ms": 4.309,
+      "p95_latency_ms": 19.617,
+      "p99_latency_ms": 86.637,
+      "rss_drift_mb_per_min": 0.007952,
+      "steady_state_rss_drift_mb_per_min": 0.035613,
+      "fd_delta": 17,
+      "forks_created": 865,
       "backup_parity_ok": true
     }
   },
