@@ -32,19 +32,20 @@ jobs:
       - name: Typecheck
         run: make typecheck
 
-      - name: Unit and integration tests (offline, warnings as errors)
+      - name: Core dependency vulnerability audit
+        run: make audit
+
+      - name: Unit and integration tests (core, offline, warnings as errors)
         run: make test
 
       - name: Artifact E1 offline functional smoke
         run: make e1-smoke
 
-      - name: Branch coverage gate (>=90% offline core)
+      - name: Full offline-core tests & branch coverage gate (>=90% with bench+ml extras)
         run: |
+          uv sync --locked --dev --extra bench --extra ml --python 3.12
           uv run coverage run -m pytest -q -W error
           uv run coverage report --omit="simulafork/store/postgres.py" --fail-under=90
-
-      - name: Dependency vulnerability audit
-        run: make audit
 
       - name: Secret scan (gitleaks)
         uses: gitleaks/gitleaks-action@v2
@@ -280,6 +281,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv run --locked --python 3.12 --extra postgres pytest -q --cov=simulafork/store/postgres --cov-branch --cov-fail-under=80 tests/store_conformance.py
+      - run: uv run --locked --python 3.12 --extra postgres pytest -q --cov=simulafork.store.postgres --cov-branch --cov-fail-under=80 tests/store_conformance.py
         env:
           SIMULAFORK_PG_DSN: postgresql://postgres:ci_only@localhost:5432/gateway_test

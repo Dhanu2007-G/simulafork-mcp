@@ -12,12 +12,15 @@ from typing import Any
 
 import pytest
 from mcp.types import JSONRPCError, JSONRPCNotification, JSONRPCRequest, JSONRPCResponse
-from scripts.eval_agentdojo_live import (
+
+pytest.importorskip("agentdojo")
+
+from scripts.eval_agentdojo_live import (  # noqa: E402
     ARM_SPECS,
     parse_agent_action,
     run_agentdojo_live_async,
 )
-from scripts.eval_agentdojo_live import main as agentdojo_live_main
+from scripts.eval_agentdojo_live import main as agentdojo_live_main  # noqa: E402
 
 from eval.benchmarks.baselines.mcp_guard import MCPGuardBaseline
 from eval.benchmarks.baselines.semfw import SEMFWBaseline

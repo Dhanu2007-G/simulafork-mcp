@@ -7,9 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-import numpy as np
 import pytest
-from PIL import Image
 
 from simulafork.cache.backends.memory import CacheEntry, InMemoryCacheBackend
 from simulafork.cache.backends.redis import RedisCacheBackend, UpstashRestCacheBackend
@@ -46,6 +44,9 @@ from simulafork.detect.sanitize import (
     sanitize_image_payload,
     strip_image_metadata,
 )
+
+np = pytest.importorskip("numpy")
+Image = pytest.importorskip("PIL.Image")
 
 
 class _FakeInput:

@@ -8,7 +8,11 @@ import time
 from pathlib import Path
 
 import pytest
-from scripts.eval_behavior_ml import (
+
+pytest.importorskip("numpy")
+pytest.importorskip("sklearn")
+
+from scripts.eval_behavior_ml import (  # noqa: E402
     TEST_DOMAINS,
     TRAIN_DOMAINS,
     build_synthetic_benchmark_dataset,
