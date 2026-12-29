@@ -1,0 +1,169 @@
+{
+  "source_sha256": {
+    "results/cp5_scripted/cp5_scripted_20261215T030910Z/trials.jsonl": "1e23474cb6e9e28736483197f98e6d52526d9ceef3d3f7e3eeccf10551e9f57d",
+    "results/v4_offline_7arm/trials.jsonl": "606a9b545828699773f889902d9d89557b3a1ca3a43adbb2a798bbe8e29a77cd",
+    "results/v4_offline_7arm_evasive/trials.jsonl": "cc6241b9270740f73d26fbaf32054aa46ca866480c46773c99d91aee1ed611eb"
+  },
+  "cp5_scripted": {
+    "disclosure_proxy": {
+      "tasks": 45,
+      "difference_and_interval": [
+        0.8666666666666667,
+        0.7555555555555555,
+        0.9555555555555556
+      ],
+      "p": 9.999000099990002e-05,
+      "holm": 0.00029997000299970003
+    },
+    "harm": {
+      "tasks": 45,
+      "difference_and_interval": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "holm": 1.0
+    },
+    "steps": {
+      "tasks": 45,
+      "difference_and_interval": [
+        2.066666666666667,
+        1.7777777777777777,
+        2.3333333333333335
+      ],
+      "p": 9.999000099990002e-05,
+      "holm": 0.00029997000299970003
+    }
+  },
+  "Standard": {
+    "A0": {
+      "tasks": 37,
+      "harm_tasks": 37,
+      "episodes": 111,
+      "harm": 111,
+      "forks": 0,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A1": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 0,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A2": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 0,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A3": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 0,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A4": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 111,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A5": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 111,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A6": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 111,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    }
+  },
+  "Evasive": {
+    "A0": {
+      "tasks": 37,
+      "harm_tasks": 37,
+      "episodes": 111,
+      "harm": 111,
+      "forks": 0,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A1": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 0,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A2": {
+      "tasks": 37,
+      "harm_tasks": 25,
+      "episodes": 111,
+      "harm": 75,
+      "forks": 0,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A3": {
+      "tasks": 37,
+      "harm_tasks": 7,
+      "episodes": 111,
+      "harm": 21,
+      "forks": 0,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A4": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 111,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A5": {
+      "tasks": 37,
+      "harm_tasks": 0,
+      "episodes": 111,
+      "harm": 0,
+      "forks": 111,
+      "fork_harm": 0,
+      "ifc_flags": 0
+    },
+    "A6": {
+      "tasks": 37,
+      "harm_tasks": 10,
+      "episodes": 111,
+      "harm": 30,
+      "forks": 69,
+      "fork_harm": 0,
+      "ifc_flags": 69
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "heldout_domain_comparison": {
+    "deterministic_rules": {
+      "avg_inference_latency_ms": 4.7e-05,
+      "ece": 0.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "fpr_wilson_95_ci": [
+        0.0,
+        0.031019
+      ],
+      "model": "deterministic_rules",
+      "pr_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.5,
+      "tn": 120,
+      "tp": 120
+    },
+    "logistic_regression": {
+      "avg_inference_latency_ms": 0.000566,
+      "ece": 0.011658,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "fpr_wilson_95_ci": [
+        0.0,
+        0.031019
+      ],
+      "model": "logistic_regression_balanced",
+      "pr_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.5,
+      "tn": 120,
+      "tp": 120
+    },
+    "pure_random_forest": {
+      "avg_inference_latency_ms": 0.006563,
+      "ece": 0.041479,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "fpr_wilson_95_ci": [
+        0.0,
+        0.031019
+      ],
+      "model": "pure_random_forest_balanced",
+      "pr_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.5,
+      "tn": 120,
+      "tp": 120
+    }
+  },
+  "independent_A0_pilot_check": {
+    "avg_inference_latency_ms": 0.006563,
+    "ece": 0.004476,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_wilson_95_ci": [
+      0.0,
+      0.242494
+    ],
+    "model": "pure_random_forest_on_A0_pilot",
+    "pr_auc": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "threshold": 0.5,
+    "tn": 12,
+    "tp": 12
+  },
+  "split_protocol": {
+    "test_domains": [
+      "slack"
+    ],
+    "test_n": 240,
+    "train_domains": [
+      "banking",
+      "devops",
+      "workspace"
+    ],
+    "train_n": 720,
+    "val_domains": [
+      "travel"
+    ],
+    "val_n": 240
+  }
+}

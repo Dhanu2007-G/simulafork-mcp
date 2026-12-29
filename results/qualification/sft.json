@@ -1,0 +1,51 @@
+{
+  "architecture": {
+    "head_dim": 128,
+    "hidden_size": 2560,
+    "intermediate_size": 9728,
+    "model_name": "Qwen/Qwen3-4B",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8
+  },
+  "config": {
+    "enable_thinking": false,
+    "gradient_accumulation_steps": 8,
+    "hardware_profile": "kaggle_t4",
+    "learning_rate": 0.0002,
+    "logging_steps": 10,
+    "lora_alpha": 64,
+    "lora_dropout": 0.0,
+    "lora_r": 32,
+    "max_seq_length": 2048,
+    "model_name": "Qwen/Qwen3-4B",
+    "num_train_epochs": 2,
+    "output_dir": "checkpoints/sft_qwen3_4b",
+    "per_device_train_batch_size": 2,
+    "resume_from_checkpoint": null,
+    "save_steps": 100,
+    "save_total_limit": 3,
+    "seed": 1234,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "train_jsonl": "../../work/filtered/train.jsonl",
+    "val_jsonl": "../../work/filtered/val.jsonl",
+    "warmup_ratio": 0.05
+  },
+  "mode": "sft_dry_run",
+  "precision": {
+    "bf16": false,
+    "fp16": true,
+    "load_in_4bit": true
+  },
+  "train_jsonl_exists": true,
+  "trainable_lora_params": 66060288,
+  "val_jsonl_exists": true
+}

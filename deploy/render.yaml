@@ -1,0 +1,50 @@
+# Render.com Blueprint — 1-click Free-Tier Read-Only SimulaFork Replay Studio Showcase
+# Deploys the non-root SimulaFork container on port 8080 with preloaded sanitized
+# shadow-fork trajectories and strict fail-closed read-only enforcement (all mutating
+# Admin/API/Replay endpoints return HTTP 403 {"error": "demo_readonly_mode"}).
+services:
+  - type: web
+    name: simulafork-replay-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /readyz
+    autoDeploy: true
+    envVars:
+      - key: SIMULAFORK_CONFIG
+        value: configs/cloud.yaml
+      - key: SIMULAFORK_MODE
+        value: deceive
+      - key: SIMULAFORK_HTTP_HOST
+        value: 0.0.0.0
+      - key: SIMULAFORK_HTTP_PORT
+        value: "8080"
+      - key: SIMULAFORK_DB_PATH
+        value: /data/simulafork_demo.db
+      - key: SIMULAFORK_SHADOW_DIR
+        value: /data/shadow
+      - key: SIMULAFORK_DEMO_READONLY
+        value: "1"
+      - key: SIMULAFORK_DEMO_SEED_ON_START
+        value: "1"
+      - key: SIMULAFORK_CLIENT_AUTH_MODE
+        value: bearer
+      - key: SIMULAFORK_METRICS_PUBLIC
+        value: "false"
+      - key: SIMULAFORK_ALLOWED_HOSTS
+        value: "127.0.0.1:*,localhost:*"
+      - key: SIMULAFORK_ADMIN_ALLOWED_HOSTS
+        value: "127.0.0.1,localhost,*.onrender.com"
+      - key: SIMULAFORK_ENABLE_LOG_REDACTION
+        value: "true"
+      - key: SIMULAFORK_ENABLE_FAKE_WORLD_DETECTION
+        value: "true"
+      - key: SIMULAFORK_ALERT_AGGREGATION_WINDOW_SEC
+        value: "60"
+      - key: SIMULAFORK_CORRELATION_SECRET
+        generateValue: true
+      - key: SIMULAFORK_ADMIN_TOKEN
+        generateValue: true
+      - key: SIMULAFORK_CLIENT_TOKENS
+        generateValue: true

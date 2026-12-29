@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "SimulaFork: Dual-Mode (BLOCK | DECEIVE) Inline Security Gateway for MCP Agents"
+message: "If you use this software or evaluation artifact in academic work, please cite it using the metadata below."
+type: software
+version: "0.0.1"
+date-released: "2026-12-15"
+license: Apache-2.0
+authors:
+  - name: "SimulaFork Contributors"
+keywords:
+  - "Model Context Protocol"
+  - "MCP security"
+  - "AI agent security"
+  - "indirect prompt injection"
+  - "cyber deception"
+  - "honeytokens"
+  - "honeytools"
+  - "shadow execution"
+  - "semantic cache security"
+abstract: >-
+  SimulaFork is a dual-mode (BLOCK | DECEIVE) inline security gateway and
+  reproducible research testbed for Model Context Protocol (MCP 2026-07-28)
+  AI agents. Under an identical policy and compromise-detection pipeline,
+  SimulaFork compares deterministic refusal (BLOCK) against zero-privilege
+  copy-on-write shadow-world forking (DECEIVE), measuring containment,
+  multi-turn attacker visibility, false-positive damage, and adaptive-probe
+  resilience.

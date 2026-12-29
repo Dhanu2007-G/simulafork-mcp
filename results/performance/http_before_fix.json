@@ -1,0 +1,23 @@
+{
+  "total_requests": 10000,
+  "concurrency": 12,
+  "errors": 0,
+  "duration_sec": 39.03,
+  "throughput_rps": 256.21,
+  "latency_ms": {
+    "p50": 39.048,
+    "p99": 123.204
+  },
+  "rss_mb": {
+    "before": 86.59,
+    "after": 110.98,
+    "delta": 24.39
+  },
+  "open_fds": {
+    "before": 11,
+    "after": 7,
+    "delta": -4
+  },
+  "forks_created": 500,
+  "active_forks_after_shutdown": 1000
+}

@@ -1,0 +1,49 @@
+{
+  "n_calls": 10000,
+  "hardware": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.7",
+    "cpu_count": 10
+  },
+  "direct_ms": {
+    "p50": 0.601,
+    "p99": 0.798
+  },
+  "passthrough_proxy_ms": {
+    "p50": 1.064,
+    "p99": 4.159
+  },
+  "block_enforced_proxy_ms": {
+    "p50": 1.149,
+    "p99": 2.423
+  },
+  "deceive_template_fork_ms": {
+    "p50": 6.992,
+    "p99": 36.138,
+    "mean": 9.145
+  },
+  "deceive_llm_replay_fork_ms": {
+    "p50": 1.297,
+    "p99": 2.212,
+    "mean": 1.307
+  },
+  "full_stack_v4_block_ms": {
+    "p50": 1.242,
+    "p99": 2.748,
+    "mean": 1.331
+  },
+  "full_stack_v4_deceive_fork_ms": {
+    "p50": 18.244,
+    "p99": 66.287,
+    "mean": 21.977
+  },
+  "added_overhead_ms": {
+    "p50": 0.463,
+    "p99": 3.361
+  },
+  "block_added_overhead_ms": {
+    "p50": 0.548,
+    "p99": 1.625
+  }
+}

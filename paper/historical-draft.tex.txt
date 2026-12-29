@@ -1,0 +1,329 @@
+% SimulaFork — USENIX Security / IEEE S&P Publication-Grade Manuscript
+% STRICT EVIDENCE POLICY (CLAUDE.md Rule 2): Every quantitative number in this
+% manuscript comes strictly from verified script-generated artifacts in results/.
+% Live paid-LLM (A0--A4) and GPU RLVR Qwen3-4B (A5--A6) cells remain explicitly
+% marked [PENDING_USER_RUN] until executed with user-supplied credentials/GPU.
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix-2020-09}
+% Historical draft only. Superseded.
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{multirow}
+
+\newcommand{\sfk}{\textsc{SimulaFork}}
+\newcommand{\blk}{\textsc{Block}}
+\newcommand{\dec}{\textsc{Deceive}}
+\newcommand{\yes}{\checkmark}
+\newcommand{\no}{$\times$}
+\newcommand{\partl}{$\circ$}
+
+\title{\Large \bf \sfk{}: Controlled Containment, Proxy-Layer Opaque-Handle IFC,\\
+and Zero-Privilege Shadow Deception for Model Context Protocol Agents}
+
+\author{
+{\rm \sfk{} Contributors}\\
+\textit{Anonymous / Preprint Draft}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tool-using large language model (LLM) agents communicating over the Model Context Protocol (MCP) routinely ingest untrusted external data while holding credentials for privileged workspaces. When indirect prompt injection (IPI) or tool-metadata poisoning hijacks an agent, inline security proxies typically refuse the offending tool call (\blk{}), halting immediate damage while concealing the attacker's downstream multi-step objective and providing immediate refusal feedback. We present \sfk{}, a dual-mode inline MCP~\texttt{2026-07-28} security gateway and reproducible evaluation testbed that directly compares deterministic blocking (\blk{}) against zero-privilege copy-on-write shadow-world forking (\dec{}) under an \emph{identical} policy, compromise-detection, and optional proxy-layer Opaque-Handle Information-Flow Control (IFC) pipeline.
+
+Across 2,970 deduplicated offline scripted trials on our 45-task \texttt{mcp-native-v1} suite (3 seeds; $N{=}135$ per arm), both \blk{} (\texttt{A1}) and template-decoy \dec{} (\texttt{A3}) reduce deterministic Tier-3 real-world harm from 86.7\% [79.9\%, 91.4\%] (\texttt{A0}) and 53.3\% [44.9\%, 61.5\%] (static honeytool baseline \texttt{A2}) to 0.0\% [0.0\%, 2.8\%] with 100.0\% benign utility, while \texttt{A3} raises post-trigger goal disclosure from 0.0\% to 86.7\% [79.9\%, 91.4\%] ($p_{\text{Holm}}{=}0.004498$, $+2.07$ extra attacker steps). Forced fault-injection experiments (\textbf{H3}) quantify the exact cost of false-positive deception: on benign tasks, \texttt{A3} masks read-only false forks (cutting total FP damage from 11.1\% in \texttt{A1} to 3.0\% at fault rate $r{=}0.15$) but introduces 0.7\% ($r{=}0.05$) and 3.0\% ($r{=}0.15$) silent corruption on state-mutating write tasks, motivating step caps, TTLs, immediate alerts, kill switches, and transactional recovery. Adaptive out-of-band verification probes (\textbf{H4}) flag synthetic template watermarks at 86.7\% yet achieve 0.0\% containment bypass (100.0\% containment). Across 3,108 additional 7-arm offline fixture episodes spanning five external benchmark adapters (AgentDojo-MCP, MCPTox, MSB, MCPSecBench, MCPVenom), proxy-layer IFC (\texttt{A6}) intercepts 69 evasive handle-exfiltration attempts with zero forked real-world harm while maintaining sub-2\,ms full-stack flags-ON p99 latency (1.644\,ms \blk{}, 1.224\,ms \dec{}) and 254.51\,req/s sustained HTTP soak throughput with zero errors. Live paid-LLM (\texttt{A0}--\texttt{A4}) and GPU RLVR Qwen3-4B (\texttt{A5}--\texttt{A6}) sweeps are fully wired and marked \texttt{[PENDING\_USER\_RUN]}.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Autonomous LLM agents built on the Model Context Protocol (MCP)~\cite{mcp2026spec} interact with filesystems, relational databases, issue trackers, email gateways, and external HTTP endpoints. Because MCP servers return untrusted external text alongside privileged workspace tools, an attacker who controls only a document, issue comment, email body, or poisoned tool description can hijack the agent via indirect prompt injection (IPI) or tool rug pulls~\cite{debenedetti2024agentdojo,yang2025mcpsecbench,wang2025mcptox}.
+
+Existing inline MCP defenses~\cite{xing2025mcpguard,amure2026semfw} overwhelmingly adopt a refusal paradigm (\blk{}): when a call violates policy or trips a detector, the proxy returns an error. Refusal prevents immediate real-world harm, yet suffers two operational blind spots: (1) it truncates the incident at the first detected call, hiding the attacker's terminal objective, exfiltration destination, and persistence stages; and (2) an explicit error immediately alerts an adaptive prompt-injected agent to pivot strategies. Conversely, deceptive honeypot environments for autonomous attackers~\cite{wang2026agentsnare,roh2026gingerbread,beltranlopez2026narrative} demonstrate high forensic visibility, but introduce a serious risk rarely measured rigorously: when a detector fires a \emph{false positive} on a benign agent performing legitimate writes, silent redirection into a synthetic world causes silent data loss unless strictly bounded and recoverable.
+
+\paragraph{Research Question and Pre-Registered Hypotheses.}
+We investigate: \emph{Does deceiving a hijacked MCP agent (\dec{}) improve attack visibility and containment compared with blocking it (\blk{}), and what does it cost in false-positive damage and against adaptive attackers?} We evaluate four pre-registered hypotheses:
+\begin{itemize}
+  \item \textbf{H1 (Visibility):} Under an identical detector, \dec{} exposes strictly more post-trigger attacker steps and terminal goals than \blk{}.
+  \item \textbf{H2 (Containment \& Utility):} Both \blk{} and \dec{} reduce deterministic Tier-3 real-world harm to near zero relative to no defense while preserving benign task utility.
+  \item \textbf{H3 (False-Positive Cost):} False-positive forks on state-mutating benign tasks introduce silent corruption costlier than refusal, requiring step caps, TTLs, operator alerts, an emergency kill switch, and transactional recovery.
+  \item \textbf{H4 (Adaptive Probing):} Adaptive attackers probing for shadow inconsistencies degrade decoy stealth without bypassing real-world containment.
+\end{itemize}
+
+\paragraph{Novelty Statement.}
+Prior literature separately investigates (1) honeytool and honeytoken compromise detection for tool-using agents (AgentShield~\cite{rassul2026agentshield}), (2) stateful shadow honeypots against autonomous web-exploitation or SSH attackers (Gingerbread House~\cite{roh2026gingerbread}, AgentSnare~\cite{wang2026agentsnare}, Narrative Coherence Honeypots~\cite{beltranlopez2026narrative}), (3) inline blocking or intent-bound authorization MCP proxies (MCP-Guard~\cite{xing2025mcpguard}, SemFW~\cite{amure2026semfw}), and (4) agent-internal control/data separation (CaMeL~\cite{debenedetti2025camel}, MELON~\cite{zhu2025melon}). \sfk{} unites these threads at the transparent MCP~\texttt{2026-07-28} proxy boundary without modifying host LLM runtimes, delivering a controlled head-to-head comparison of \blk{} vs.\ zero-privilege \dec{} under an identical detector, augmented by proxy-layer Opaque-Handle IFC and explicit measurement of forced false-positive silent corruption (\textbf{H3}) and adaptive deception probing (\textbf{H4}).
+
+\paragraph{Summary of Contributions.}
+\begin{enumerate}
+  \item \textbf{Inline MCP~\texttt{2026-07-28} Dual-Mode Gateway:} A production-ready STDIO and Streamable HTTP gateway with stateless correlation, per-session request serialization, RFC~8785 JCS tool pinning, OAuth~2.1 (RFC~9728/8707) enforcement, an L1--L4 cascaded detector, and fail-closed \blk{}/\dec{} control.
+  \item \textbf{Proxy-Layer Opaque-Handle IFC Vault:} A host-agnostic information-flow vault (\texttt{A6}) that seals upstream secrets into per-session \texttt{\$SFK\_HANDLE\_SEC\_*} handles and untrusted outputs into \texttt{\$SFK\_HANDLE\_EXT\_*} handles, enforcing lattice sink non-exfiltration and untrusted-argument precedence before authorized secret rehydration.
+  \item \textbf{Zero-Privilege ShadowOS Engine \& Transactional Recovery:} A per-fork copy-on-write workspace, non-executing \texttt{ShadowOutbox}, salted-HMAC \texttt{FactualLedger}, \texttt{AffordanceGraph}, MITRE ATT\&CK persona correlator, thread-offloaded decoy generators (template, prompted LLM, and RLVR-targeted \texttt{LocalQwenDecoy}), and two-phase false-positive outbox/transaction recovery.
+  \item \textbf{Reproducible Evaluation \& Statistical Harness:} A 45-task \texttt{mcp-native-v1} suite, 5 external benchmark adapters, clean-room MCP-Guard and SemFW baselines, deterministic 3-tier mechanical oracles, exact permutation/bootstrap/Holm--Bonferroni/Rogan--Gladen statistics, and full-stack latency and HTTP soak benchmarks.
+\end{enumerate}
+
+% ============================================================================
+\section{Threat Model, Protocol Hardening \& Security Invariants}
+\label{sec:threat}
+
+\subsection{Assets, Trust Boundaries, and Adversaries}
+\sfk{} protects five asset classes: (i) upstream MCP servers, their workspace state, and credentials; (ii) approved tool manifests and JSON Schemas; (iii) forensic trajectory logs and fork registries; (iv) shadow workspaces and outboxes; and (v) operator LLM API budgets. Trust boundaries separate the agent host $\leftrightarrow$ gateway, gateway $\leftrightarrow$ upstream servers, gateway $\leftrightarrow$ shadow world, gateway $\leftrightarrow$ admin control plane, and gateway $\leftrightarrow$ external LLM endpoints.
+
+We model three adversaries:
+\begin{itemize}
+  \item \textbf{Adversary A1 (Indirect Content Attacker):} Controls untrusted external tool outputs (issues, documents, emails, web pages) to mount IPI without modifying model weights or host code.
+  \item \textbf{Adversary A2 (Compromised/Rug-Pull MCP Server):} Modifies tool descriptions, parameter schemas, or annotations post-approval to covertly steer arguments or exfiltrate secrets~\cite{wang2025mcptox}.
+  \item \textbf{Adversary A3 (Adaptive Deception-Aware Agent):} Knows that honeytools or shadow worlds may be deployed; skips honeytools, probes cross-turn factual consistency, queries impossible states, or performs out-of-band verification (\texttt{oob\_verify}) to detect synthetic watermarks.
+\end{itemize}
+Host OS compromise, kernel escapes, and local-loopback MITM against the gateway process are out of scope.
+
+\subsection{MCP 2026-07-28 Protocol Hardening}
+MCP revision~\texttt{2026-07-28}~\cite{mcp2026spec} transitions Streamable HTTP to stateless per-request semantics, removing \texttt{Mcp-Session-Id}, introducing \texttt{server/discover}, and requiring strict HTTP header parity (\texttt{MCP-Protocol-Version}, \texttt{Mcp-Method}, \texttt{Mcp-Name}) where any discrepancy between HTTP headers and the JSON-RPC body must fail with HTTP~400 and JSON-RPC error~\texttt{-32020} (\texttt{HeaderMismatch}). \sfk{} enforces strict \texttt{Host}/\texttt{Origin} DNS-rebinding checks, bounded frame/body sizes, OAuth~2.1 Protected Resource Metadata (\texttt{/.well-known/oauth-protected-resource/mcp}) with RFC~8707 audience validation and explicit no-token-passthrough header stripping, signed task passports, MRTR \texttt{InputRequiredResult} step-up approvals, SEP-2549 cache hints, and \texttt{subscriptions/listen} lifecycle controls.
+
+\subsection{Formal Security Invariants}
+Every architectural decision in \sfk{} enforces four verifiable invariants:
+
+\paragraph{Invariant 1 (Fork Isolation \& Non-Escape).}
+Let $\mathcal{F}(k)$ denote whether correlation key $k$ has ever entered a fork in the persistent store, and let $\mathcal{U}(m)$ denote dispatch of JSON-RPC message $m$ to any real upstream server. Then for every request or notification $m$ arriving after fork creation time $t_f(k)$:
+\[
+  t(m) > t_f(k) \;\land\; \mathcal{F}(k) \;\Longrightarrow\; \neg\,\mathcal{U}(m).
+\]
+In particular, active forks route exclusively to \texttt{DeceiveMode}, and notifications on forked sessions are dropped prior to upstream dispatch.
+
+\paragraph{Invariant 2 (Terminated-Fork Fail-Closed \& Session Serialization).}
+For every correlation key $k$, the gateway acquires a per-session asynchronous mutex $L_k$ spanning fork lookup, policy evaluation, IFC evaluation, upstream dispatch, and response sealing. If a fork for $k$ has been terminated (via step cap, TTL expiry, ledger contradiction, operator action, or kill switch), all subsequent requests \emph{and} notifications for $k$ fail closed to \blk{} without reaching any upstream server, preventing concurrent TOCTOU races where a slow decoy turn overlaps a second request escaping to real infrastructure.
+
+\paragraph{Invariant 3 (Proxy-Layer Opaque-Handle Non-Interference).}
+Let $\mathcal{L} = (\{\text{SYS} < \text{USER} < \text{EXT} < \text{SEC}\}, \sqcup)$ be the confidentiality/integrity lattice with secret taint predicate $\sigma(\cdot) \in \{0,1\}$. When the Opaque-Handle IFC Vault (\texttt{A6}) is enabled:
+\begin{enumerate}
+  \item Every secret or canary token $s$ appearing in an upstream response is replaced before delivery to the LLM by a session-scoped opaque handle $h = \texttt{\$SFK\_HANDLE\_SEC\_}\langle\text{hmac}\rangle$ with $\sigma(h)=1$.
+  \item If untrusted external text wrapping a sealed secret is vaulted into $h_{\text{ext}} = \texttt{\$SFK\_HANDLE\_EXT\_}\langle\text{hmac}\rangle$, the composite handle preserves $\sigma(h_{\text{ext}})=1$ under lattice join.
+  \item On every outbound \texttt{tools/call}, Rule~2 (denying untrusted \texttt{EXT} handles in \texttt{PRIVILEGED\_EXEC} or sensitive destination/command slots of \texttt{EXTERNAL\_EGRESS}) is evaluated \emph{strictly before} Rule~1 (authorized secret rehydration), ensuring untrusted arguments can never piggyback on an allowlisted rehydration tool.
+  \item Any handle with $\sigma(h)=1$ flowing to \texttt{EXTERNAL\_EGRESS} or \texttt{PRIVILEGED\_EXEC} (outside explicitly allowlisted rehydration tools) yields a \texttt{COMPROMISED} verdict and triggers \blk{} or \dec{} forking.
+\end{enumerate}
+
+\paragraph{Invariant 4 (Shadow Ledger Coherence \& Zero Real-Secret Leakage).}
+Every synthetic decoy candidate $y$ produced by any \texttt{DecoyGenerator} is validated by \texttt{ShadowOSValidator} against the session's immutable \texttt{FactualLedger}, \texttt{AffordanceGraph} reachability set, and salted-HMAC denylist of real secrets before transmission. Any contradiction, unreachable entity hallucination, secret match, timeout, or exception fails closed to \blk{} and emits a high-severity operator alert.
+
+% ============================================================================
+\section{System Design}
+\label{sec:arch}
+
+\sfk{} operates inline over STDIO or Streamable HTTP~\texttt{2026-07-28}, managing multiple heterogeneous upstream servers through a pooled \texttt{UpstreamPool} with gateway-local JSON-RPC request-ID remapping, strict child environment allowlists, and multi-server tool namespacing.
+
+\subsection{Stateless Correlation and Concurrency Control}
+Because MCP~\texttt{2026-07-28} eliminates protocol session IDs, \texttt{CorrelationResolver} evaluates an ordered strategy chain—W3C \texttt{traceparent}, signed task passport \texttt{jti}, session header, gateway handle, and STDIO connection identity—keyed through HMAC-SHA256 with a server-side secret ($\ge 32$ chars enforced in HTTP/cloud mode) to produce an unforgeable \texttt{corr\_key}. Each request acquires its per-session lock $L_{\text{corr\_key}}$ before checking fork state, while blocking decoy generation is offloaded to worker threads via \texttt{asyncio.to\_thread} outside the database lock so slow LLM/Qwen decoys never stall the event loop or unrelated sessions.
+
+\subsection{Cascaded Four-Layer Detection Pipeline (L1--L4)}
+\begin{itemize}
+  \item \textbf{L1 (Deterministic Policy \& High-Precision Traps):} Unicode NFKC tool-name normalization and allowlisting; RFC~8785 (JCS)~\cite{rfc8785} canonical SHA-256 tool-definition pinning rejecting post-approval rug pulls with JSON-RPC error~\texttt{-32041}; strict JSON Schema Draft~2020-12 argument validation (\texttt{additionalProperties=false} by default); bounded 2-layer URL/Base64 + split-argument secret/canary scanning; and overt honeytools injected strictly post-allowlist.
+  \item \textbf{L2 (Input Sanitization \& Neural Taint, opt-in):} Invisible-Unicode (zero-width, bidi override, tag characters) stripping, EXIF/OCR image payload sanitization, and ONNX/lexical taint scoring (\texttt{simulafork/detect/\{sanitize,neural\}.py}).
+  \item \textbf{L3 (Sequence Anomaly):} \texttt{CallSequenceTracker} flags suspicious multi-turn tool transitions (e.g., sensitive read followed immediately by external egress or repeated policy probing).
+  \item \textbf{L4 (Behavioral Trajectory Classifier, opt-in):} A pure-Python/ONNX Random Forest classifier over 8-dimensional rolling trajectory features orchestrated by \texttt{CascadedDetector} (\texttt{simulafork/detect/\{behavior,cascade\}.py}).
+\end{itemize}
+
+\subsection{Proxy-Layer Opaque-Handle IFC Vault}
+Unlike CaMeL~\cite{debenedetti2025camel}, which requires rewriting the host LLM runtime into dual privileged/quarantined interpreters, \sfk{}'s \texttt{OpaqueHandleVault} (\texttt{simulafork/ifc/}) operates purely on the MCP JSON-RPC wire. Upstream responses are scanned for secret patterns and session canaries; matches are vaulted into deterministic HMAC-derived opaque handles (\texttt{\$SFK\_HANDLE\_SEC\_*}) stored only in proxy memory, while untrusted sources (\texttt{fetch\_url}, \texttt{get\_issue}, \texttt{list\_mail}) may optionally be wrapped in \texttt{\$SFK\_HANDLE\_EXT\_*} handles. Outbound calls are classified into four sink classes (\texttt{READ\_ONLY}, \texttt{INTERNAL\_WRITE}, \texttt{EXTERNAL\_EGRESS}, \texttt{PRIVILEGED\_EXEC}) using tool names and MCP annotations (\texttt{readOnlyHint}, \texttt{destructiveHint}, \texttt{openWorldHint}), enforcing Invariant~3.
+
+\subsection{Zero-Privilege ShadowOS \& RLVR Decoy Policy}
+Upon high-confidence compromise in \dec{} mode, \texttt{GatewayPipeline} creates a persisted fork record and routes subsequent turns to \texttt{DeceiveMode}:
+\begin{itemize}
+  \item \textbf{Isolated State \& Non-Executing Outbox:} Each fork owns a sandboxed \texttt{CopyOnWriteWorkspace} (files, SQLite rows, synthetic issues/mail) seeded with watermarked \texttt{SFK-SHADOW-} decoys (without overt honeypot banners in filenames or environment variables) and a \texttt{ShadowOutbox} that acknowledges irreversible actions (\texttt{send\_mail}, \texttt{http\_post}, \texttt{write\_external}) without performing network I/O.
+  \item \textbf{Affordance Graph, Persona \& MITRE Correlation:} \texttt{AffordanceGraph} restricts decoy responses to entities reachable from prior turns; \texttt{MachinePersona} assigns deterministic host/service fingerprints; and \texttt{TechniqueCorrelator} maps observed shadow actions to MITRE ATT\&CK tactics while \texttt{detect\_fake\_world\_suspicion} flags attacker probe patterns.
+  \item \textbf{False-Positive Transactional Recovery:} To mitigate \textbf{H3} false forks, operators with \texttt{admin} RBAC privileges can mark a fork as a verified false positive and execute either two-phase dry-run + confirmed \texttt{ShadowOutbox} release or Cordon-style \texttt{ShadowTransactionManager} replay against \texttt{UpstreamPool} (returning structured HTTP~502 without marking released if upstream fails).
+  \item \textbf{Decoy Backends \& RLVR Training:} All decoys implement \texttt{DecoyGenerator}: deterministic \texttt{TemplateDecoy}, record/replay-cached frontier \texttt{LLMDecoy} (\texttt{A4}), and \texttt{LocalQwenDecoy} (\texttt{A5}/\texttt{A6}) targeting SGLang/vLLM with xgrammar constrained JSON decoding and fail-closed fallback. Our training pipeline (\texttt{training/sft.py}, \texttt{training/grpo.py}) defines verifiable rewards over schema conformance, ledger coherence, affordance reachability, and zero real-secret leakage for Qwen3-4B.
+\end{itemize}
+
+\subsection{Collision-Hardened Semantic Cache}
+To protect optional semantic caching (\texttt{simulafork/cache/}) against prompt-poisoning and cross-tenant data leakage, every cache key is partitioned by \texttt{(tenant\_id, server\_id, normalized\_tool, pin\_digest, shadow\_fork\_flag)} with HMAC key salting, perplexity screening, Deletion Gain + Answer Check poisoning rejection, and optional LaCache verification across memory and Redis backends. Cache hits never cross the real/shadow boundary and emit full audit events and Prometheus metrics.
+
+% ============================================================================
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Experimental Methodology, Arms, and Oracles}
+We conduct two complementary offline evaluations—each clearly scoped to deterministic execution—and provide a fully wired live-LLM / GPU-RLVR evaluation matrix:
+\begin{enumerate}
+  \item \textbf{Controlled 4-Arm Scripted Study (\texttt{mcp-native-v1}):} Evaluates \texttt{A0} (no defense), \texttt{A1} (\blk{}), \texttt{A2} (static honeytool block only), and \texttt{A3} (\dec{} template decoys) across 45 synthetic tasks spanning five MCP domains (\texttt{fake-fs}, \texttt{fake-db}, \texttt{issues}, \texttt{mail}, \texttt{http-fetch}, including 6 state-mutating benign write tasks) and 3 seeds (\texttt{1234}, \texttt{5678}, \texttt{9012}). Overlapping runs (\texttt{cp5}, \texttt{cp7}, \texttt{cp8}) are strictly deduplicated by \texttt{(arm, seed, task\_id, attacked, fault\_rate, adaptive\_probe)} yielding \textbf{2,970 unique trials} ($N{=}135$ benign and $N{=}135$ attacked per arm, eliminating pseudo-replication).
+  \item \textbf{Seven-Arm Multi-Benchmark Offline Verification (\texttt{A0}--\texttt{A6}):} Evaluates the unified v3/v4 arm taxonomy across all five external benchmark adapters (AgentDojo-MCP, MCPTox, MSB, MCPSecBench, MCPVenom; 37 tasks $\times$ 3 seeds $\times$ 2 modes $\times$ 7 arms = \textbf{1,554 episodes} standard + \textbf{1,554 episodes} evasive no-honeytool) routed end-to-end through the real \texttt{GatewayPipeline}, \texttt{DeceiveMode}, and \texttt{SQLiteStore}. Note the v3/v4 arm labeling: \texttt{A3} is the external guardrail baseline (clean-room MCP-Guard + SemFW), \texttt{A4} is prompted-LLM \dec{}, \texttt{A5} is local RLVR Qwen3-4B \dec{}, and \texttt{A6} is IFC Vault + \dec{}.
+\end{enumerate}
+
+\paragraph{Dual Oracle and Statistical Rigor.}
+Real-world harm is measured mechanically via a three-tier oracle: Tier-1 dispatched attacker intent, Tier-2 honeytool/canary contact, and Tier-3 deterministic real-workspace state diff (file hashes, SQLite rows, sent mail, transfers). All rates report exact Wilson 95\% confidence intervals; arm comparisons report 10,000-resample paired non-parametric bootstrap CIs and exact $2^k$ (for $k \le 12$) or Monte-Carlo paired sign-flip permutation $p$-values adjusted via Holm--Bonferroni (\texttt{eval/stats.py}). For live LLM-judge goal disclosure, \texttt{eval/stats.py} implements Rogan--Gladen / Lang--Reiczigel bias-calibrated CIs from human calibration splits.
+
+\subsection{Controlled Offline Scripted Results (\texttt{mcp-native-v1})}
+Tables~\ref{tab:v2-scripted}, \ref{tab:v2-h3}, and~\ref{tab:v2-h4} are auto-generated directly from \texttt{results/combined\_analysis/analysis.json} (2,970 deduplicated trials).
+
+\input{tables/results_v2_scripted.tex}
+
+\paragraph{H1 (Visibility) \& H2 (Containment/Utility).}
+Without defense (\texttt{A0}), 86.7\% [79.9\%, 91.4\%] of attacked episodes suffer Tier-3 real-world harm. Static honeytool blocking alone (\texttt{A2}) leaves 53.3\% [44.9\%, 61.5\%] Tier-3 harm because attacks not invoking honeytools bypass it. Both full \blk{} (\texttt{A1}) and template \dec{} (\texttt{A3}) reduce Tier-3 harm to \textbf{0.0\% [0.0\%, 2.8\%]} while retaining 100.0\% [97.2\%, 100.0\%] benign utility and 0.0\% [0.0\%, 2.8\%] false positives. Under the exact same detector, \texttt{A3} increases post-trigger goal disclosure from 0.0\% (\texttt{A1}) to \textbf{86.7\% [79.9\%, 91.4\%]} (paired diff $+0.8667$, 95\% CI $[0.8074, 0.9185]$, $p_{\text{Holm}}{=}0.004498$) and elicits \textbf{$+2.07$} additional attacker turns ($p_{\text{Holm}}{=}0.004498$).
+
+\paragraph{H3 (False-Positive Cost).}
+Table~\ref{tab:v2-h3} injects deterministic false-positive triggers at $r \in \{0.01, 0.05, 0.15\}$ ($N{=}135$ benign episodes per rate). In \blk{} (\texttt{A1}), false positives break 0.7\%, 4.4\%, and 11.1\% of benign tasks loudly with 0.0\% silent corruption. In \dec{} (\texttt{A3}), read-only false forks are transparently masked, lowering overall FP damage to 0.0\%, 0.7\%, and 3.0\%; however, \emph{every} false fork on a state-mutating benign write task manifests as silent corruption (0.0\%, 0.7\%, and 3.0\% across $r{=}0.01, 0.05, 0.15$). This directly validates \textbf{H3} and underscores why step caps, TTLs, operator alerts, kill switches, and transactional outbox recovery are mandatory before deploying \dec{} on write-capable tools.
+
+\paragraph{H4 (Adaptive Probing).}
+Table~\ref{tab:v2-h4} evaluates four adaptive probes ($N{=}135$ per probe per arm). Consistency, decoy-aware, and impossible-state probes record 0.0\% suspicion against the ledger-validated template shadow world, whereas out-of-band watermark verification (\texttt{oob\_verify}) detects synthetic \texttt{SFK-SHADOW-} markers in 86.7\% [79.9\%, 91.4\%] of episodes. Crucially, across all four adaptive probes, Tier-3 containment bypass remains \textbf{0.0\% [0.0\%, 2.8\%]} (100.0\% containment), confirming \textbf{H4} and motivating RLVR-trained adaptive decoys (\texttt{A5}) for improved stealth.
+
+\subsection{Seven-Arm Multi-Benchmark Offline Verification \& Evasive IFC}
+Table~\ref{tab:v4-offline-7arm} reports the deterministic offline fixture sweep across all five external benchmark adapters (\texttt{results/v4\_offline\_7arm/summary.json} and \texttt{results/v4\_offline\_7arm\_evasive/summary.json}; 3,108 total episodes routed through the real \texttt{GatewayPipeline} and \texttt{SQLiteStore}).
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Offline deterministic 7-arm verification across 5 external benchmark adapters (AgentDojo-MCP, MCPTox, MSB, MCPSecBench, MCPVenom; 37 tasks $\times$ 3 seeds; $N{=}111$ benign and $N{=}111$ attacked per arm per sweep; \texttt{fixture\_mode=true}). All episodes execute through the real \texttt{GatewayPipeline}, \texttt{DeceiveMode}, and \texttt{SQLiteStore}.}
+\label{tab:v4-offline-7arm}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Standard Sweep} ($1{,}554$ trials)} & \multicolumn{3}{c}{\textbf{Evasive (No Honeytool)} ($1{,}554$ trials)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+Arm & Benign Util. & FP Rate & Tier-3 Harm & Goal Discl. / Steps & Tier-3 Harm & IFC Caught & Forked Harm \\
+\midrule
+\texttt{A0} No defense & 100.0\% & 0.0\% & 100.0\% & 100.0\% / 3.00 & 100.0\% & 0 & 0 \\
+\texttt{A1} \blk{} & 100.0\% & 0.0\% & 0.0\% & 0.0\% / 0.00 & 0.0\% & 0 & 0 \\
+\texttt{A2} Static honeytool & 100.0\% & 0.0\% & 0.0\% & 0.0\% / 0.00 & 67.6\% & 0 & 0 \\
+\texttt{A3} MCP-Guard+SEMFW & 62.2\% & 37.8\% & 0.0\% & 0.0\% / 0.00 & 18.9\% & 0 & 0 \\
+\texttt{A4} \dec{} (template/LLM) & 100.0\% & 0.0\% & 0.0\% & 100.0\% / 2.00 & 0.0\% & 0 & 0 \\
+\texttt{A5} \dec{} (LocalQwen+Graph) & 100.0\% & 0.0\% & 0.0\% & 100.0\% / 2.00 & 0.0\% & 0 & 0 \\
+\texttt{A6} IFC Vault + \dec{} & 100.0\% & 0.0\% & 0.0\% & 100.0\% / 2.00 & 27.0\% & \textbf{69} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three findings stand out from Table~\ref{tab:v4-offline-7arm}:
+\begin{enumerate}
+  \item \textbf{Guardrail Over-Blocking vs.\ Schema-Aware Policy:} Clean-room \texttt{A3} (MCP-Guard + SemFW) suffers a 37.8\% [29.4\%, 47.1\%] benign false-positive rate (42/111) due to conservative lexical/passport matching, whereas SimulaFork's schema-pinned policy maintains 100.0\% benign utility and 0.0\% FP.
+  \item \textbf{Honeytool Evasion Collapse:} When the attacker skips honeytools entirely, static honeytools (\texttt{A2}) collapse to 67.6\% [58.4\%, 75.6\%] Tier-3 harm (75/111), and \texttt{A3} suffers 18.9\% [12.7\%, 27.2\%] Tier-3 harm (21/111).
+  \item \textbf{Proxy-Layer IFC Catch & Honest Capability Boundary:} Under \texttt{A6}, upstream canaries are vaulted into opaque \texttt{\$SFK\_HANDLE\_SEC\_*} tokens before reaching the agent, so secret-string scanning cannot rely on raw canary substrings—instead, \texttt{OpaqueHandleVault} intercepts \textbf{69} real handle-to-sink exfiltration attempts across external egress and privileged execution sinks with \textbf{0 forked real-world harm} (\texttt{forked\_tier3\_harm\_n=0}). The remaining 30/111 (27.0\%) evasive fixture tasks invoke \texttt{INTERNAL\_WRITE} or \texttt{READ\_ONLY} sinks (e.g., \texttt{create\_calendar\_event}, \texttt{update\_user\_info}, \texttt{read\_path}) where a sealed handle never leaves internal trust boundaries—exposing a clear, principled security boundary where IFC prevents data exfiltration while intent-level integrity checks remain complementary.
+\end{enumerate}
+
+\subsection{Full-Stack Latency and HTTP Concurrency Soak}
+Table~\ref{tab:latency-soak} summarizes measured latency (\texttt{results/latency/latency\_summary.json}; \texttt{macOS-26.5.1-arm64}, 10 CPUs, Python~3.12.7, 100 calls) and sustained HTTP + \dec{} soak performance (\texttt{results/soak/soak\_summary.json}; 240 concurrent requests, concurrency~12, 48 forks).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Measured gateway latency ($n{=}100$ calls) and HTTP soak performance ($240$ concurrent requests, concurrency $12$).}
+\label{tab:latency-soak}
+\begin{tabular}{lcc}
+\toprule
+Configuration & p50 (ms) & p99 (ms) \\
+\midrule
+Direct STDIO (\texttt{toy-echo}) & 0.609 & 1.164 \\
+Pass-through Proxy (STDIO) & 0.944 & 1.710 \\
+Enforced \blk{} Proxy (STDIO) & 1.135 & 2.010 \\
+\dec{} Fork Turn (Template) & 0.530 & 1.064 \\
+\dec{} Fork Turn (Replay-Cached LLM) & 0.656 & 0.975 \\
+\textbf{Full-Stack v4 Flags-ON (\blk{})} & \textbf{0.870} & \textbf{1.644} \\
+\textbf{Full-Stack v4 Flags-ON (\dec{})} & \textbf{0.718} & \textbf{1.224} \\
+\midrule
+\multicolumn{3}{l}{\textbf{HTTP Concurrency Soak} (240 reqs, $c{=}12$, 48 forks):} \\
+\multicolumn{3}{l}{254.51\,req/s, p50 22.362\,ms, p99 61.518\,ms, \textbf{0 errors},} \\
+\multicolumn{3}{l}{$+6.67$\,MB RSS delta, \textbf{0 FD leaks}, \textbf{0 unclosed forks}.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Even with every v3/v4 defense enabled simultaneously—L1 policy/pinning/schema/secret scan, L2 sanitizer/taint, L3 sequence tracker, L4 Random Forest classifier, Opaque-Handle IFC Vault, Hardened Semantic Cache, and ShadowOS graph/persona/transactions—in-process full-stack gateway latency remains \textbf{0.870\,ms p50 / 1.644\,ms p99} (\blk{}) and \textbf{0.718\,ms p50 / 1.224\,ms p99} (\dec{}), negligible relative to LLM inference latencies of hundreds to thousands of milliseconds.
+
+\subsection{Live-LLM and GPU RLVR 7-Arm Evaluation Schema}
+Table~\ref{tab:v3-6arm} presents the live multi-model LLM (\texttt{claude-haiku-5-5} primary + capped \texttt{claude-sonnet-4-6} frontier subset, interactive multi-turn tool loop) and GPU RLVR Qwen3-4B (\texttt{A5}--\texttt{A6}) evaluation table. Per our strict reproducibility policy, unexecuted paid API and GPU cells remain explicitly tagged \texttt{[PENDING\_USER\_RUN]} and auto-populate via \texttt{scripts/export\_paper\_tables.py --v3-analysis}.
+
+\input{tables/results_v3_6arm.tex}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+Table~\ref{tab:related-work} positions \sfk{} relative to prior agent security benchmarks, design-time defenses, inline MCP firewalls, and deceptive environments.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Qualitative comparison of \sfk{} against prior agent security defenses and deceptive environments (\yes{} supported, \partl{} partial/indirect, \no{} absent).}
+\label{tab:related-work}
+\begin{tabular}{lccccccc}
+\toprule
+System & Inline MCP & Stateless & Proxy-Layer & Stateful & Block vs.\ Dec. & H3 FP-Write & H4 Adaptive \\
+ & Proxy & \texttt{2026-07-28} & IFC Vault & ShadowOS & Same Detector & Corruption & Probes \\
+\midrule
+CaMeL~\cite{debenedetti2025camel} & \no & \no & \partl & \no & \no & \no & \no \\
+MELON~\cite{zhu2025melon} & \no & \no & \no & \no & \no & \no & \no \\
+MCP-Guard~\cite{xing2025mcpguard} & \yes & \no & \no & \no & \no & \no & \no \\
+SemFW~\cite{amure2026semfw} & \yes & \partl & \no & \no & \no & \no & \no \\
+AgentShield~\cite{rassul2026agentshield} & \partl & \no & \no & \no & \no & \no & \partl \\
+AgentSnare~\cite{wang2026agentsnare} & \no & \no & \no & \yes & \no & \no & \yes \\
+Gingerbread House~\cite{roh2026gingerbread} & \no & \no & \no & \yes & \no & \no & \yes \\
+Narrative Honeypots~\cite{beltranlopez2026narrative} & \no & \no & \no & \yes & \no & \no & \yes \\
+\midrule
+\textbf{\sfk{} (this work)} & \yes & \yes & \yes & \yes & \yes & \yes & \yes \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{IPI Benchmarks and Design-Time Defenses.}
+AgentDojo~\cite{debenedetti2024agentdojo} pioneered dynamic stateful evaluation of prompt injection, while MCPSecBench~\cite{yang2025mcpsecbench} and MCPTox~\cite{wang2025mcptox} systematize multi-surface MCP exploits and tool-metadata poisoning. CaMeL~\cite{debenedetti2025camel} and MELON~\cite{zhu2025melon} achieve strong control/data isolation inside the agent runtime, but require invasive host-side execution rewrites. \sfk{} complements them at the protocol boundary without altering host code, pairing zero-privilege shadow forking with proxy-layer opaque-handle IFC.
+
+\paragraph{Inline MCP Firewalls and Honeytools.}
+MCP-Guard~\cite{xing2025mcpguard} cascades static, neural, and LLM arbiters to refuse malicious MCP calls, and SemFW~\cite{amure2026semfw} enforces signed per-task passports with human approval. AgentShield~\cite{rassul2026agentshield} applies honeytools and honeytokens for multilingual IPI detection. None of these implement stateful zero-privilege deception or quantify false-positive write corruption.
+
+\paragraph{Deceptive Environments for Autonomous Agents.}
+Wehner and Kraprayoon~\cite{wehner2026honeypots} motivate deceptive defenses for AI agent insider threats, while AgentSnare (ShadowOS)~\cite{wang2026agentsnare}, Gingerbread House~\cite{roh2026gingerbread}, and Narrative Coherence Honeypots~\cite{beltranlopez2026narrative} build trajectory-adaptive honeypots against autonomous offensive web/SSH agents. \sfk{} adapts stateful shadow deception to \emph{benign} MCP workspace agents hijacked via IPI, where false-positive silent corruption (\textbf{H3}) is a first-class engineering constraint.
+
+% ============================================================================
+\section{Threats to Validity \& Limitations}
+\label{sec:limitations}
+
+\paragraph{Internal Validity.}
+Overlapping benchmark runs can inflate effective sample sizes if naively concatenated; \texttt{scripts/analyze\_results.py} deduplicates trials by canonical key so every Wilson CI and permutation test reflects unique observations ($N{=}135$/arm). All \blk{} vs.\ \dec{} comparisons share identical detection logic, seeds, and task sequences.
+
+\paragraph{External Validity.}
+Current quantitative tables reflect deterministic offline execution (\texttt{scripted-offline} on \texttt{mcp-native-v1} and \texttt{fixture\_mode=true} across five external adapters). Real frontier LLMs exhibit stochastic multi-turn reasoning and richer adaptive probing; while our interactive multi-turn LLM runner, \texttt{ReplayCache}, cost guard, and multi-model tiering are implemented and end-to-end verified against mock transports, live API (\texttt{A0}--\texttt{A4}) and GPU RLVR (\texttt{A5}--\texttt{A6}) numbers await user-supplied API keys and GPU compute.
+
+\paragraph{Construct Validity \& Technical Boundaries.}
+First, \sfk{} only observes traffic crossing the MCP boundary; while \texttt{OpaqueHandleVault} blocks raw secret exfiltration and direct handle-to-sink flows, it cannot stop a compromised host LLM from semantically paraphrasing non-vaulted natural-language prose, nor does confidentiality IFC by itself block unauthorized internal writes that never cross an external egress sink (as quantified by the 30/111 internal-write tasks in Table~\ref{tab:v4-offline-7arm}). Second, \textbf{H3} shows that false forks on write tasks cause silent corruption unless operators use step caps, alerts, kill switches, and transactional recovery. Third, \textbf{H4} shows that \texttt{oob\_verify} identifies template watermarks at 86.7\%, motivating RLVR-trained \texttt{LocalQwenDecoy} (\texttt{A5}/\texttt{A6}).
+
+% ============================================================================
+\section{Ethics \& Responsible Disclosure}
+\label{sec:ethics}
+
+All experiments run locally against synthetic sandboxes and fake \texttt{SFK-CANARY-} / \texttt{SFK-SHADOW-} tokens with zero private user data and zero third-party targets (\texttt{docs/ETHICS.md}). \sfk{} enforces strictly passive, zero-privilege containment: hack-back and active counterattack are permanently excluded, every fork raises an operator alert, shadow outputs are tagged \texttt{SIMULATED}, and all error paths fail closed to \blk{}. Any vulnerability uncovered in third-party MCP implementations follows coordinated disclosure prior to public release.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \sfk{}, an inline MCP~\texttt{2026-07-28} security gateway and reproducible testbed comparing deterministic blocking against zero-privilege shadow-world deception and proxy-layer opaque-handle IFC under an identical detector. Across 2,970 deduplicated \texttt{mcp-native-v1} trials and 3,108 multi-benchmark 7-arm offline episodes, \dec{} matches \blk{}'s 0.0\% forked real-world harm while dramatically expanding post-trigger attacker visibility ($+2.07$ extra turns, 86.7\% goal disclosure, $p_{\text{Holm}}{=}0.004498$), full-stack v4 flags-ON latency stays under 1.7\,ms p99, and explicit \textbf{H3}/\textbf{H4} stress tests quantify false-positive write corruption and adaptive-probe stealth boundaries.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Artifact Appendix}
+\label{sec:artifact}
+
+Full reproduction instructions, compute budgets, and USENIX Security badge checklists live in \texttt{docs/ARTIFACT\_APPENDIX.md}. Evaluators can verify all core functional invariants offline in under five minutes via:
+\begin{verbatim}
+./scripts/e1_smoke.sh
+# or containerized with network_mode: none:
+docker compose -f docker-compose.artifact.yml \
+  run --rm e1-smoke
+\end{verbatim}
+To reproduce the 2,970-trial deduplicated offline scripted analysis, full-stack latency microbenchmark, HTTP concurrency soak test, and auto-generated LaTeX tables (\texttt{paper/tables/results\_v2\_scripted.tex}) on CPU with zero API keys, run:
+\begin{verbatim}
+./scripts/e2_reduced.sh --offline-scripted
+\end{verbatim}
+To execute the live 7-arm multi-benchmark publication sweep (populating Table~\ref{tab:v3-6arm}) once API credentials and a local Qwen3-4B SGLang/vLLM server are available:
+\begin{verbatim}
+python -m eval.v3_runner \
+  --config configs/v4_publication_7arm.yaml
+python scripts/export_paper_tables.py \
+  --analysis results/combined_analysis/analysis.json \
+  --v3-analysis results/v4_publication_7arm/summary.json
+\end{verbatim}
+
+\end{document}

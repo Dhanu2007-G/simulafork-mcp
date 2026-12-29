@@ -1,0 +1,121 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "simulafork"
+version = "0.0.1"
+description = "Dual-mode (BLOCK | DECEIVE) inline MCP security gateway and research testbed"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.29.0,<1",
+    "jsonschema>=4.26.0,<5",
+    "mcp>=2.3.0,<3",
+    "pydantic>=2.14.4,<3",
+    "pydantic-settings>=2.16.4,<3",
+    "PyYAML>=6.0.4,<7",
+    "rfc8785>=0.1.4,<1",
+    "starlette>=1.10.0,<2",
+    "uvicorn>=0.56.0,<1",
+]
+
+[project.scripts]
+simulafork-server = "simulafork.server:main"
+simulafork-proxy = "simulafork.proxy.cli:main"
+simulafork-admin = "simulafork.admin.cli:main"
+
+[project.optional-dependencies]
+sentry = ["sentry-sdk>=2.30,<3"]
+otel = [
+    "opentelemetry-api>=1.30.0",
+    "opentelemetry-sdk>=1.30.0",
+    "opentelemetry-exporter-otlp>=1.30.0",
+]
+postgres = [
+    "psycopg[binary,pool]>=3.2.0",
+]
+ml = [
+    "onnxruntime>=1.20.0",
+    "tokenizers>=0.21.0",
+    "numpy>=2.0.0",
+    "scikit-learn>=1.6.0",
+    "pillow>=11.0.0",
+]
+ocr = [
+    "rapidocr-onnxruntime>=1.4.0",
+]
+cache = [
+    "redis>=5.0.0",
+    "numpy>=2.0.0",
+    "onnxruntime>=1.20.0",
+    "tokenizers>=0.21.0",
+]
+bench = [
+    "agentdojo==0.1.35",
+    "deepdiff>=8.0.0",
+]
+train = [
+    "unsloth",
+    "trl>=0.20.0",
+    "peft",
+    "datasets",
+    "accelerate",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.173.3,<7",
+    "mypy>=2.4.1,<3",
+    "pip-audit>=2.10.1,<3",
+    "pre-commit>=4.7.0,<5",
+    "pytest>=9.2.0,<10",
+    "pytest-asyncio>=1.5.0,<2",
+    "pytest-cov>=7.1.0,<8",
+    "ruff>=0.17.7,<1",
+    "types-jsonschema>=4.26.0.20261006",
+    "types-PyYAML>=6.0.12.20261206",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["simulafork"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"migrations" = "simulafork/migrations"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["simulafork", "eval", "tests", "training"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["simulafork", "eval", "training"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"training/tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+files = ["simulafork"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "training/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error"]
+markers = [
+    "postgres: tests requiring a live PostgreSQL instance (SIMULAFORK_PG_DSN)",
+]
+
+[tool.coverage.run]
+source = ["simulafork"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

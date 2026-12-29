@@ -1,0 +1,84 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: simulafork-gateway
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        # SQLite WAL single-writer persistence requires single-instance concurrency unless moved to shared DB
+        autoscaling.knative.dev/maxScale: "1"
+    spec:
+      containerConcurrency: 50
+      containers:
+        - image: ghcr.io/example/simulafork:latest
+          ports:
+            - name: http1
+              containerPort: 8080
+          env:
+            - name: SIMULAFORK_CONFIG
+              value: configs/cloud.yaml
+            - name: SIMULAFORK_HTTP_HOST
+              value: 0.0.0.0
+            - name: SIMULAFORK_HTTP_PORT
+              value: "8080"
+            - name: SIMULAFORK_CLIENT_AUTH_MODE
+              value: jwt
+            # TransportSecurityMiddleware requires exact hostnames (no subdomain wildcards like *.a.run.app).
+            # Replace simulafork-gateway.run.app with your deployed Cloud Run service hostname.
+            - name: SIMULAFORK_ALLOWED_HOSTS
+              value: "127.0.0.1:*,localhost:*,simulafork-gateway.run.app"
+            - name: SIMULAFORK_ADMIN_ALLOWED_HOSTS
+              value: "127.0.0.1,localhost,simulafork-gateway.run.app"
+            - name: SIMULAFORK_ENABLE_LOG_REDACTION
+              value: "true"
+            - name: SIMULAFORK_ENABLE_FAKE_WORLD_DETECTION
+              value: "true"
+            - name: SIMULAFORK_ALERT_AGGREGATION_WINDOW_SEC
+              value: "60"
+            # For horizontal scaling (maxScale > 1), build with EXTRAS=postgres,otel,cache and set:
+            # - name: SIMULAFORK_STORE_BACKEND
+            #   value: postgres
+            # - name: SIMULAFORK_PG_DSN
+            #   valueFrom: {secretKeyRef: {name: simulafork-secrets, key: pg-dsn}}
+            - name: SIMULAFORK_CORRELATION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: simulafork-secrets
+                  key: correlation-secret
+            - name: SIMULAFORK_ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: simulafork-secrets
+                  key: admin-token
+            - name: SIMULAFORK_JWT_PUBLIC_KEY_PEM
+              valueFrom:
+                secretKeyRef:
+                  name: simulafork-secrets
+                  key: jwt-public-key
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: data-vol
+              mountPath: /data
+      volumes:
+        - name: data-vol
+          emptyDir:
+            sizeLimit: "1Gi"

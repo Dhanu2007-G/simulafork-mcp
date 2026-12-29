@@ -1,0 +1,74 @@
+# vLLM OpenAI-compatible baseline serving stack for SimulaFork Qwen3-4B decoy model.
+# Features:
+#   - Automatic prefix caching (--enable-prefix-caching) for multi-turn ShadowOS calls
+#   - Profile switches for Turing T4 (SM 7.5, 16GB) vs Ada L4 (SM 8.9, 24GB)
+
+services:
+  vllm-decoy:
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:v0.8.5}
+    container_name: simulafork-vllm-decoy
+    ports:
+      - "127.0.0.1:${VLLM_PORT:-8000}:8000"
+    volumes:
+      - ${MODEL_DIR:-../../exports/simulafork-decoy-qwen3-4b-fp16}:/models/decoy:ro
+    environment:
+      HF_HUB_OFFLINE: "1"
+      CUDA_VISIBLE_DEVICES: ${CUDA_VISIBLE_DEVICES:-0}
+    ipc: host
+    # -------------------------------------------------------------------------
+    # Hardware Profiles (uncomment the profile matching your GPU):
+    #
+    # [Profile A: NVIDIA T4 (Turing SM 7.5, 16 GB VRAM) — Default Active]
+    #   Uses --dtype half (add --quantization awq when serving AWQ 4-bit export),
+    #   --enforce-eager to keep VRAM headroom clean on 16GB T4.
+    #
+    # [Profile B: NVIDIA L4 (Ada Lovelace SM 8.9, 24 GB VRAM)]
+    #   Replace the T4 flags below with:
+    #     - --dtype
+    #     - bfloat16
+    #     - --kv-cache-dtype
+    #     - fp8
+    #     - --gpu-memory-utilization
+    #     - "0.88"
+    # -------------------------------------------------------------------------
+    command:
+      - --model
+      - /models/decoy
+      - --served-model-name
+      - ${SERVED_MODEL_NAME:-simulafork-decoy-qwen3-4b}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --max-model-len
+      - "4096"
+      - --enable-prefix-caching
+      - --guided-decoding-backend
+      - xgrammar
+      # T4 (SM 7.5, 16GB) profile flags (swap for L4 BF16/FP8 block above on Ada):
+      - --dtype
+      - half
+      - --gpu-memory-utilization
+      - "0.85"
+      - --enforce-eager
+      # Optional AWQ 4-bit flag when serving exports/simulafork-decoy-qwen3-4b-awq on T4:
+      # - --quantization
+      # - awq
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped

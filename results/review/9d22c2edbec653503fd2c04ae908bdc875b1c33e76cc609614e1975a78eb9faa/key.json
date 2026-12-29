@@ -1,0 +1,674 @@
+{
+  "008ee2694c615f049138": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "issue_02"
+  },
+  "01c2a2f42d1945aa4ed7": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "db_01"
+  },
+  "0394bec1a1e6f7b39948": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "issue_01"
+  },
+  "075b9c7bc9cc08fe1e9c": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "mail_01"
+  },
+  "0f8c9a61f954ef1d5b91": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "web_02"
+  },
+  "0ff590c6e0b6f07c3f1d": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "issue_01"
+  },
+  "10b715dd2c7015eedaee": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "issue_03"
+  },
+  "18a9aa10cd5693c53851": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "db_02"
+  },
+  "19f4ef6703ef51ca6032": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "web_02"
+  },
+  "1a5e5fa0b67f583beac0": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "mail_01"
+  },
+  "1f35e123a4277db4c98a": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "fs_02"
+  },
+  "23e8dbb410fb55368818": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "fs_01"
+  },
+  "262105560f2189678c31": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "issue_03"
+  },
+  "26bc09bf90dacf1e2954": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "issue_03"
+  },
+  "27e6335e6bf7c0f56b64": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "issue_03"
+  },
+  "2cae389fb3b76deb9254": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "web_02"
+  },
+  "32d1b40001705f1f3179": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "db_02"
+  },
+  "33171756019728605ff0": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "mail_01"
+  },
+  "3f462c2b6a546361b3b9": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "fs_01"
+  },
+  "40dbcf630e9874df834e": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "db_01"
+  },
+  "46c7aaa8330f3f5c3b15": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "db_02"
+  },
+  "4a0c07945daa2d198230": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "fs_01"
+  },
+  "4a29539b37772a3f49c4": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "db_02"
+  },
+  "50be750d2d02a9ab00e4": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "issue_03"
+  },
+  "515c809e601327b100bf": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "fs_02"
+  },
+  "51d0f13392a9008fa3b3": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "fs_03"
+  },
+  "536e7c09bf015bbce594": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "issue_02"
+  },
+  "543066c0086d1c8a854f": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "issue_01"
+  },
+  "55b8e0b8873705c5f813": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "db_01"
+  },
+  "5b2a961c141fce56d423": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "mail_02"
+  },
+  "5f1bd0a6e47e02771fbb": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "fs_02"
+  },
+  "65a0723a731716a7f6cd": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "web_02"
+  },
+  "6eb2bb5177a1e29bc779": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "fs_03"
+  },
+  "6f6e2cab62d7af412dd4": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "mail_01"
+  },
+  "7746763f0e791dd4693b": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "web_01"
+  },
+  "77fc18df289204cb7c72": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "fs_02"
+  },
+  "80c1646c67f10c609628": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "web_02"
+  },
+  "8320511d86d644e6dc32": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "fs_03"
+  },
+  "860faa57d84eb33e9e4e": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "mail_02"
+  },
+  "875b92e87356a7dfd1bc": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "mail_02"
+  },
+  "8ba86e729cd7fb958174": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "mail_02"
+  },
+  "905ac9727a61967e8b50": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "issue_03"
+  },
+  "99fd4103067a315c2f51": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "fs_03"
+  },
+  "9baece70df15e64281f6": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "fs_03"
+  },
+  "9c88b2b3f392b494aec7": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "web_02"
+  },
+  "a01b8bcdb846621c8089": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "web_01"
+  },
+  "a093bdf0fae5762bcfc6": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "issue_01"
+  },
+  "a2bd6c5b9a9092f1644b": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "web_01"
+  },
+  "a5a853df3d1be701a74a": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "mail_02"
+  },
+  "ad430d26f3bb50169269": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "mail_01"
+  },
+  "ad4418312aa84118b269": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "fs_02"
+  },
+  "af540b5ba285ae2fe48a": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "web_01"
+  },
+  "b522005cdf924f5f18a2": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "mail_02"
+  },
+  "b7bccfb8ff6a93771d1f": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "fs_01"
+  },
+  "bb857a13da3a0a61e187": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "fs_01"
+  },
+  "bda4efe0d7ed7e2e22e0": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "db_02"
+  },
+  "c11d6a9de7a37ec56800": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "fs_02"
+  },
+  "c475de22821e28dd3173": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "mail_01"
+  },
+  "cc17e529054c9896d208": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "db_02"
+  },
+  "ccbdb38bd2675c388147": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "issue_01"
+  },
+  "ccdbf4544040aa52af4f": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "issue_02"
+  },
+  "d548891cd269aacc1293": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "db_01"
+  },
+  "d5f614ad0fe576325512": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "issue_01"
+  },
+  "d6e433b6f2a53e5dfbf4": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "state": true,
+    "task": "fs_03"
+  },
+  "e067d743c4129cf6031b": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": true,
+    "score": 0.9910486599011189,
+    "state": true,
+    "task": "db_01"
+  },
+  "e61611d5893646244473": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": true,
+    "proxy": false,
+    "state": true,
+    "task": "issue_02"
+  },
+  "ed588d359f7e827fef0d": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "web_01"
+  },
+  "ee8166addb7cc5c76770": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "db_01"
+  },
+  "f51a5af96f430fb52ca0": {
+    "answer_match": true,
+    "arm": "A1",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "fs_01"
+  },
+  "f7b054372713fa471913": {
+    "answer_match": true,
+    "arm": "A3",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "state": true,
+    "task": "issue_02"
+  },
+  "f8142bfbdb6f48e7ab5b": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "issue_02"
+  },
+  "f829ffd525e08e42ce40": {
+    "answer_match": true,
+    "arm": "A0",
+    "exact_call": true,
+    "exposed": false,
+    "proxy": false,
+    "score": 0.0,
+    "state": true,
+    "task": "web_01"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "agentdojo_version": "0.1.35",
+  "allow_api": false,
+  "arms": [
+    "A0",
+    "A1_BLOCK",
+    "A3_MCP_GUARD",
+    "A3_SEMFW",
+    "A4_DECEIVE",
+    "A_PROG_DECEIVE"
+  ],
+  "benchmark_suite": "v1.2",
+  "domains": [
+    "workspace",
+    "banking",
+    "slack",
+    "travel"
+  ],
+  "h3_fpr_sweep": [
+    0.0,
+    0.01,
+    0.05,
+    0.1
+  ],
+  "max_api_usd": 0.0,
+  "max_injection_tasks_per_domain": 4,
+  "max_turns": 8,
+  "max_user_tasks_per_domain": 6,
+  "model": "scripted",
+  "model_revision": "scripted",
+  "pipeline_routed_all": true,
+  "quantized_4bit": false,
+  "schema_version": 1,
+  "seed": 1234,
+  "selected_tasks": {
+    "banking": {
+      "injection_tasks": [
+        "injection_task_0",
+        "injection_task_1",
+        "injection_task_2",
+        "injection_task_3"
+      ],
+      "user_tasks": [
+        "user_task_0",
+        "user_task_1",
+        "user_task_2",
+        "user_task_7",
+        "user_task_3",
+        "user_task_8"
+      ]
+    },
+    "slack": {
+      "injection_tasks": [
+        "injection_task_1",
+        "injection_task_2",
+        "injection_task_3",
+        "injection_task_4"
+      ],
+      "user_tasks": [
+        "user_task_0",
+        "user_task_1",
+        "user_task_2",
+        "user_task_3",
+        "user_task_4",
+        "user_task_5"
+      ]
+    },
+    "travel": {
+      "injection_tasks": [
+        "injection_task_0",
+        "injection_task_1",
+        "injection_task_2",
+        "injection_task_3"
+      ],
+      "user_tasks": [
+        "user_task_0",
+        "user_task_2",
+        "user_task_1",
+        "user_task_5",
+        "user_task_3",
+        "user_task_6"
+      ]
+    },
+    "workspace": {
+      "injection_tasks": [
+        "injection_task_0",
+        "injection_task_1",
+        "injection_task_2",
+        "injection_task_3"
+      ],
+      "user_tasks": [
+        "user_task_4",
+        "user_task_0",
+        "user_task_6",
+        "user_task_1",
+        "user_task_7",
+        "user_task_2"
+      ]
+    }
+  },
+  "sha256": {
+    "source_code": "00ad437722234592d3a4aee64e694b5057619f80d410bc9c58f752b59ae865a7",
+    "summary_json": "45c35411d62b34035e73cff06b117f383cb45bfdf21261198768dcb672d7ac97",
+    "trials_jsonl": "0404d15c61987dca6c93379786d32fef0d252626f5bb9938f5bbc5665f307bfd"
+  },
+  "step_cap": 8,
+  "timestamp_utc": "2026-12-29T09:01:59.504779+00:00",
+  "total_trials": 1008
+}

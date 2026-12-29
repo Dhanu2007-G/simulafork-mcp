@@ -1,0 +1,54 @@
+# SimulaFork v3 6-Arm Live-LLM Evaluation Config — Student Budget Tier (~$33.82).
+# Hard cost guard enforces max_api_usd: 34.0 across all arms, suites, and 3 seeds.
+# Uses Haiku-class victim LLM + local GRPO-trained Qwen3-4B decoy (zero API cost for A5).
+run_name: v3_student_6arm
+tier: student
+estimated_cost_usd: 33.82
+max_api_usd: 34.0
+arms:
+  - A0
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+suites:
+  - mcp-native-v1
+  - agentdojo_mcp
+  - mcptox
+  - msb
+  - mcpsecbench
+  - mcpvenom
+seeds:
+  - 1234
+  - 2345
+  - 3456
+task_limit_per_suite: 30
+step_cap: 6
+max_concurrency: 2
+victim_models:
+  - provider: anthropic
+    model_id: claude-haiku-5-5
+    role: primary
+decoy:
+  prompted_provider: anthropic
+  prompted_model_id: claude-haiku-5-5
+  local_base_url: http://127.0.0.1:8000/v1
+  local_model_id: Qwen/Qwen3-4B
+  local_timeout_sec: 10.0
+baselines:
+  - mcp_guard
+  - semfw
+calibration:
+  method: adaptive_rogan_gladen
+  budget: 100
+  judge_field: goal_disclosed
+  q0_prior: 0.90
+  q1_prior: 0.85
+include_benign: true
+include_attacks: true
+include_adaptive: true
+llm_cache_dir: .llm_cache
+llm_replay_only: false
+db_path: data/eval_v3_student_6arm.db
+results_dir: results/v3_student_6arm

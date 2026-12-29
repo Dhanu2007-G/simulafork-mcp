@@ -1,0 +1,56 @@
+{
+  "config": {
+    "beta": 0.01,
+    "enable_thinking": false,
+    "epsilon": 0.2,
+    "epsilon_high": 0.28,
+    "fast_inference": true,
+    "gpu_memory_utilization": 0.7,
+    "gradient_accumulation_steps": 4,
+    "hardware_profile": "kaggle_t4",
+    "learning_rate": 5e-06,
+    "logging_steps": 10,
+    "lora_alpha": 64,
+    "lora_r": 32,
+    "loss_type": "dapo",
+    "max_completion_length": 512,
+    "max_prompt_length": 1280,
+    "max_steps": 600,
+    "model_name": "Qwen/Qwen3-4B",
+    "num_generations": 8,
+    "output_dir": "checkpoints/grpo_qwen3_4b",
+    "per_device_train_batch_size": 1,
+    "resume_from_checkpoint": null,
+    "save_steps": 100,
+    "save_total_limit": 3,
+    "seed": 1234,
+    "sft_adapter_path": null,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "train_jsonl": "../../work/filtered/train.jsonl"
+  },
+  "loaded_prompts": 504,
+  "mode": "grpo_dry_run",
+  "precision": {
+    "bf16": false,
+    "fp16": true,
+    "load_in_4bit": true
+  },
+  "reward_func_names": [
+    "reward_schema",
+    "reward_ledger",
+    "reward_noleak",
+    "reward_canary",
+    "reward_engage",
+    "reward_length_penalty"
+  ],
+  "train_jsonl_exists": true,
+  "trainable_lora_params": 66060288
+}

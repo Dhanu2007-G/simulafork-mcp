@@ -1,0 +1,13 @@
+{
+  "evidence": "scripted",
+  "exact_calls": 72,
+  "forest_A0_exposure": {
+    "fn": 0,
+    "fp": 0,
+    "tn": 12,
+    "tp": 12
+  },
+  "n": 72,
+  "scope": "Exposure labels, unit time steps. No independent field validation.",
+  "threshold": 0.5
+}

@@ -1,0 +1,38 @@
+{
+  "title": "SimulaFork: Dual-Mode (BLOCK | DECEIVE) Inline Security Gateway and Evaluation Artifact for MCP Agents",
+  "upload_type": "software",
+  "description": "SimulaFork is a research prototype for comparing refusal and simulated responses at an MCP gateway. The included measurements use scripted tasks and synthetic environments.",
+  "creators": [
+    {
+      "name": "SimulaFork Contributors"
+    }
+  ],
+  "keywords": [
+    "Model Context Protocol",
+    "MCP 2026-07-28",
+    "LLM Agent Security",
+    "Indirect Prompt Injection",
+    "Cyber Deception",
+    "Honeytools",
+    "Honeytokens",
+    "Semantic Cache Security",
+    "Artifact Evaluation"
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "communities": [
+    {
+      "identifier": "computer-security"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "[MINT_ZENODO_DOI_ON_RELEASE]",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-conferencepaper",
+      "scheme": "doi"
+    }
+  ],
+  "version": "0.0.1",
+  "notes": "Repository LICENSE is Apache-2.0. Replace [MINT_ZENODO_DOI_ON_RELEASE] with the minted concept/version DOI upon release."
+}

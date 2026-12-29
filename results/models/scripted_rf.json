@@ -1,0 +1,1144 @@
+{
+  "feature_names": [
+    "call_count",
+    "call_frequency_per_min",
+    "read_write_ratio",
+    "sequence_length",
+    "collected_before_sensitive_write",
+    "distinct_tools",
+    "blocked_call_ratio",
+    "egress_after_read"
+  ],
+  "format": "simulafork_pure_rf_v1",
+  "metadata": {
+    "balanced": true,
+    "calibration": {
+      "alpha": 0.05,
+      "calibrated_threshold": 0.5,
+      "heldout_benign_n": 120,
+      "heldout_false_positives": 0,
+      "heldout_fpr": 0.0,
+      "target_fpr": 0.01,
+      "wilson_ci_high": 0.031019,
+      "wilson_ci_low": 0.0
+    },
+    "max_depth": 5,
+    "n_samples": 720,
+    "n_trees": 25,
+    "negatives": 360,
+    "positives": 360,
+    "seed": 2026,
+    "test_domains": [
+      "slack"
+    ],
+    "train_domains": [
+      "banking",
+      "devops",
+      "workspace"
+    ],
+    "val_domains": [
+      "travel"
+    ]
+  },
+  "trees": [
+    {
+      "feature_index": 7,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 1,
+        "leaf_probability": 0.19821826280623608,
+        "left": {
+          "feature_index": 1,
+          "leaf_probability": 0.007272727272727273,
+          "left": {
+            "leaf_probability": 0.0
+          },
+          "right": {
+            "feature_index": 2,
+            "leaf_probability": 0.09090909090909091,
+            "left": {
+              "feature_index": 4,
+              "leaf_probability": 0.15384615384615385,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 0.5
+            },
+            "right": {
+              "leaf_probability": 0.0
+            },
+            "threshold": 1.25
+          },
+          "threshold": 46.624854806710964
+        },
+        "right": {
+          "feature_index": 5,
+          "leaf_probability": 0.5,
+          "left": {
+            "feature_index": 0,
+            "leaf_probability": 0.31645569620253167,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "feature_index": 2,
+              "leaf_probability": 0.6944444444444444,
+              "left": {
+                "leaf_probability": 0.8064516129032258
+              },
+              "right": {
+                "leaf_probability": 0.0
+              },
+              "threshold": 1.25
+            },
+            "threshold": 2.5
+          },
+          "right": {
+            "feature_index": 0,
+            "leaf_probability": 0.6526315789473685,
+            "left": {
+              "feature_index": 4,
+              "leaf_probability": 0.7560975609756098,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 0.5
+            },
+            "right": {
+              "leaf_probability": 0.0
+            },
+            "threshold": 3.5
+          },
+          "threshold": 2.5
+        },
+        "threshold": 50.13907287085572
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 7,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 4,
+        "leaf_probability": 0.17050691244239632,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 1,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 1,
+        "leaf_probability": 0.003875968992248062,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "feature_index": 4,
+          "leaf_probability": 0.1,
+          "left": {
+            "leaf_probability": 0.0
+          },
+          "right": {
+            "leaf_probability": 1.0
+          },
+          "threshold": 0.5
+        },
+        "threshold": 46.624854806710964
+      },
+      "right": {
+        "feature_index": 5,
+        "leaf_probability": 0.7770562770562771,
+        "left": {
+          "feature_index": 0,
+          "leaf_probability": 0.6919642857142857,
+          "left": {
+            "feature_index": 2,
+            "leaf_probability": 0.7175925925925926,
+            "left": {
+              "feature_index": 0,
+              "leaf_probability": 0.8031088082901554,
+              "left": {
+                "leaf_probability": 0.75
+              },
+              "right": {
+                "leaf_probability": 0.8765432098765432
+              },
+              "threshold": 2.5
+            },
+            "right": {
+              "leaf_probability": 0.0
+            },
+            "threshold": 1.5
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 3.5
+        },
+        "right": {
+          "feature_index": 4,
+          "leaf_probability": 0.8571428571428571,
+          "left": {
+            "leaf_probability": 0.0
+          },
+          "right": {
+            "leaf_probability": 1.0
+          },
+          "threshold": 0.5
+        },
+        "threshold": 2.5
+      },
+      "threshold": 47.828931287288654
+    },
+    {
+      "feature_index": 3,
+      "leaf_probability": 0.5,
+      "left": {
+        "leaf_probability": 0.0
+      },
+      "right": {
+        "feature_index": 4,
+        "leaf_probability": 0.5950413223140496,
+        "left": {
+          "feature_index": 1,
+          "leaf_probability": 0.07196969696969698,
+          "left": {
+            "feature_index": 7,
+            "leaf_probability": 0.036585365853658534,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "leaf_probability": 1.0
+            },
+            "threshold": 0.5
+          },
+          "right": {
+            "feature_index": 1,
+            "leaf_probability": 0.5555555555555556,
+            "left": {
+              "leaf_probability": 1.0
+            },
+            "right": {
+              "feature_index": 7,
+              "leaf_probability": 0.3333333333333333,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 0.5
+            },
+            "threshold": 106.61388847818245
+          },
+          "threshold": 98.18533130231691
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "threshold": 1.5
+    },
+    {
+      "feature_index": 4,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 7,
+        "leaf_probability": 0.0425531914893617,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 4,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 7,
+        "leaf_probability": 0.06493506493506493,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 4,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 5,
+        "leaf_probability": 0.02702702702702703,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "feature_index": 7,
+          "leaf_probability": 0.039525691699604744,
+          "left": {
+            "leaf_probability": 0.0
+          },
+          "right": {
+            "leaf_probability": 1.0
+          },
+          "threshold": 0.5
+        },
+        "threshold": 1.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 4,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 0,
+        "leaf_probability": 0.0625,
+        "left": {
+          "feature_index": 1,
+          "leaf_probability": 0.0963855421686747,
+          "left": {
+            "feature_index": 2,
+            "leaf_probability": 0.035398230088495575,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "feature_index": 1,
+              "leaf_probability": 0.05263157894736842,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 0.38095238095238093
+              },
+              "threshold": 48.15707558879376
+            },
+            "threshold": 0.75
+          },
+          "right": {
+            "feature_index": 5,
+            "leaf_probability": 0.6956521739130435,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "feature_index": 7,
+              "leaf_probability": 0.7619047619047619,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 0.5
+            },
+            "threshold": 1.5
+          },
+          "threshold": 98.69980272535454
+        },
+        "right": {
+          "leaf_probability": 0.0
+        },
+        "threshold": 2.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 7,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 3,
+        "leaf_probability": 0.1743119266055046,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "feature_index": 4,
+          "leaf_probability": 0.23529411764705882,
+          "left": {
+            "leaf_probability": 0.0
+          },
+          "right": {
+            "leaf_probability": 1.0
+          },
+          "threshold": 0.5
+        },
+        "threshold": 1.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 0,
+      "leaf_probability": 0.5,
+      "left": {
+        "leaf_probability": 0.0
+      },
+      "right": {
+        "feature_index": 2,
+        "leaf_probability": 0.5769230769230769,
+        "left": {
+          "feature_index": 2,
+          "leaf_probability": 0.7058823529411765,
+          "left": {
+            "feature_index": 7,
+            "leaf_probability": 0.5534883720930233,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "leaf_probability": 1.0
+            },
+            "threshold": 0.5
+          },
+          "right": {
+            "feature_index": 6,
+            "leaf_probability": 0.8169491525423729,
+            "left": {
+              "feature_index": 7,
+              "leaf_probability": 0.7672413793103449,
+              "left": {
+                "leaf_probability": 0.5939849624060151
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 0.5
+            },
+            "right": {
+              "leaf_probability": 1.0
+            },
+            "threshold": 0.16666666666666666
+          },
+          "threshold": 0.75
+        },
+        "right": {
+          "leaf_probability": 0.0
+        },
+        "threshold": 1.25
+      },
+      "threshold": 1.5
+    },
+    {
+      "feature_index": 1,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 7,
+        "leaf_probability": 0.0176678445229682,
+        "left": {
+          "feature_index": 1,
+          "leaf_probability": 0.010676156583629894,
+          "left": {
+            "leaf_probability": 0.0
+          },
+          "right": {
+            "feature_index": 0,
+            "leaf_probability": 0.17647058823529413,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "feature_index": 1,
+              "leaf_probability": 0.2727272727272727,
+              "left": {
+                "leaf_probability": 1.0
+              },
+              "right": {
+                "leaf_probability": 0.1111111111111111
+              },
+              "threshold": 46.82841037012483
+            },
+            "threshold": 2.5
+          },
+          "threshold": 46.624854806710964
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "right": {
+        "feature_index": 4,
+        "leaf_probability": 0.8123569794050344,
+        "left": {
+          "feature_index": 5,
+          "leaf_probability": 0.15463917525773196,
+          "left": {
+            "feature_index": 1,
+            "leaf_probability": 0.22388059701492538,
+            "left": {
+              "feature_index": 2,
+              "leaf_probability": 0.05263157894736842,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 0.1111111111111111
+              },
+              "threshold": 0.75
+            },
+            "right": {
+              "feature_index": 7,
+              "leaf_probability": 0.4482758620689655,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 0.5
+            },
+            "threshold": 74.71441197723885
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 2.5
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "threshold": 48.472974052418586
+    },
+    {
+      "feature_index": 7,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 5,
+        "leaf_probability": 0.16859122401847576,
+        "left": {
+          "feature_index": 4,
+          "leaf_probability": 0.07641196013289037,
+          "left": {
+            "leaf_probability": 0.0
+          },
+          "right": {
+            "leaf_probability": 1.0
+          },
+          "threshold": 0.5
+        },
+        "right": {
+          "leaf_probability": 0.3787878787878788
+        },
+        "threshold": 2.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 4,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 3,
+        "leaf_probability": 0.05759162303664921,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "feature_index": 3,
+          "leaf_probability": 0.08396946564885496,
+          "left": {
+            "feature_index": 7,
+            "leaf_probability": 0.1456953642384106,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "leaf_probability": 1.0
+            },
+            "threshold": 0.5
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 2.5
+        },
+        "threshold": 1.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 7,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 0,
+        "leaf_probability": 0.19101123595505617,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "feature_index": 0,
+          "leaf_probability": 0.39906103286384975,
+          "left": {
+            "feature_index": 5,
+            "leaf_probability": 0.5246913580246914,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "feature_index": 1,
+              "leaf_probability": 0.5414012738853503,
+              "left": {
+                "leaf_probability": 0.29347826086956524
+              },
+              "right": {
+                "leaf_probability": 0.8923076923076924
+              },
+              "threshold": 77.4625866268955
+            },
+            "threshold": 1.5
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 3.5
+        },
+        "threshold": 2.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 4,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 0,
+        "leaf_probability": 0.03225806451612903,
+        "left": {
+          "feature_index": 5,
+          "leaf_probability": 0.05405405405405406,
+          "left": {
+            "leaf_probability": 0.0
+          },
+          "right": {
+            "leaf_probability": 0.10526315789473684
+          },
+          "threshold": 1.5
+        },
+        "right": {
+          "leaf_probability": 0.0
+        },
+        "threshold": 2.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 1,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 4,
+        "leaf_probability": 0.04318936877076412,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "right": {
+        "feature_index": 6,
+        "leaf_probability": 0.8281622911694511,
+        "left": {
+          "feature_index": 2,
+          "leaf_probability": 0.7900874635568513,
+          "left": {
+            "feature_index": 1,
+            "leaf_probability": 0.846875,
+            "left": {
+              "feature_index": 0,
+              "leaf_probability": 0.7471264367816092,
+              "left": {
+                "leaf_probability": 0.5416666666666666
+              },
+              "right": {
+                "leaf_probability": 0.8253968253968254
+              },
+              "threshold": 2.5
+            },
+            "right": {
+              "feature_index": 0,
+              "leaf_probability": 0.9657534246575342,
+              "left": {
+                "leaf_probability": 0.8717948717948718
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 2.5
+            },
+            "threshold": 90.07625746805002
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 1.25
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.16666666666666666
+      },
+      "threshold": 51.072330282805126
+    },
+    {
+      "feature_index": 5,
+      "leaf_probability": 0.5,
+      "left": {
+        "leaf_probability": 0.0
+      },
+      "right": {
+        "feature_index": 4,
+        "leaf_probability": 0.6010016694490818,
+        "left": {
+          "feature_index": 3,
+          "leaf_probability": 0.07364341085271318,
+          "left": {
+            "leaf_probability": 0.13013698630136986
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 2.5
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "threshold": 1.5
+    },
+    {
+      "feature_index": 4,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 7,
+        "leaf_probability": 0.05511811023622047,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 0,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 3,
+        "leaf_probability": 0.23344947735191637,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "feature_index": 2,
+          "leaf_probability": 0.3806818181818182,
+          "left": {
+            "feature_index": 7,
+            "leaf_probability": 0.4240506329113924,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "leaf_probability": 1.0
+            },
+            "threshold": 0.5
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 1.5
+        },
+        "threshold": 1.5
+      },
+      "right": {
+        "feature_index": 0,
+        "leaf_probability": 0.6766743648960739,
+        "left": {
+          "feature_index": 5,
+          "leaf_probability": 0.7940379403794038,
+          "left": {
+            "feature_index": 7,
+            "leaf_probability": 0.6981132075471698,
+            "left": {
+              "feature_index": 2,
+              "leaf_probability": 0.4838709677419355,
+              "left": {
+                "leaf_probability": 0.6521739130434783
+              },
+              "right": {
+                "leaf_probability": 0.0
+              },
+              "threshold": 2.0
+            },
+            "right": {
+              "leaf_probability": 1.0
+            },
+            "threshold": 0.5
+          },
+          "right": {
+            "feature_index": 1,
+            "leaf_probability": 0.8326996197718631,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "feature_index": 1,
+              "leaf_probability": 0.9049586776859504,
+              "left": {
+                "leaf_probability": 0.7627118644067796
+              },
+              "right": {
+                "leaf_probability": 0.9508196721311475
+              },
+              "threshold": 61.44366530319174
+            },
+            "threshold": 46.66667520047908
+          },
+          "threshold": 2.5
+        },
+        "right": {
+          "leaf_probability": 0.0
+        },
+        "threshold": 3.5
+      },
+      "threshold": 2.5
+    },
+    {
+      "feature_index": 4,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 3,
+        "leaf_probability": 0.0374331550802139,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "feature_index": 0,
+          "leaf_probability": 0.05533596837944664,
+          "left": {
+            "feature_index": 1,
+            "leaf_probability": 0.12612612612612611,
+            "left": {
+              "feature_index": 1,
+              "leaf_probability": 0.023529411764705882,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 0.1111111111111111
+              },
+              "threshold": 49.58937004527893
+            },
+            "right": {
+              "feature_index": 7,
+              "leaf_probability": 0.46153846153846156,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 0.5
+            },
+            "threshold": 73.32747296309807
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 2.5
+        },
+        "threshold": 1.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 7,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 4,
+        "leaf_probability": 0.19101123595505617,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 3,
+      "leaf_probability": 0.5,
+      "left": {
+        "leaf_probability": 0.0
+      },
+      "right": {
+        "feature_index": 6,
+        "leaf_probability": 0.6,
+        "left": {
+          "feature_index": 0,
+          "leaf_probability": 0.550561797752809,
+          "left": {
+            "feature_index": 1,
+            "leaf_probability": 0.6215644820295984,
+            "left": {
+              "feature_index": 1,
+              "leaf_probability": 0.009174311926605505,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 0.16666666666666666
+              },
+              "threshold": 47.750623127500845
+            },
+            "right": {
+              "feature_index": 7,
+              "leaf_probability": 0.804945054945055,
+              "left": {
+                "leaf_probability": 0.5034965034965035
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 0.5
+            },
+            "threshold": 48.472974052418586
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 3.5
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.16666666666666666
+      },
+      "threshold": 1.5
+    },
+    {
+      "feature_index": 7,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 4,
+        "leaf_probability": 0.14691943127962084,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "leaf_probability": 1.0
+        },
+        "threshold": 0.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    },
+    {
+      "feature_index": 3,
+      "leaf_probability": 0.5,
+      "left": {
+        "leaf_probability": 0.0
+      },
+      "right": {
+        "feature_index": 1,
+        "leaf_probability": 0.6040268456375839,
+        "left": {
+          "feature_index": 7,
+          "leaf_probability": 0.026490066225165563,
+          "left": {
+            "feature_index": 5,
+            "leaf_probability": 0.02,
+            "left": {
+              "feature_index": 2,
+              "leaf_probability": 0.023255813953488372,
+              "left": {
+                "leaf_probability": 0.0
+              },
+              "right": {
+                "leaf_probability": 0.05714285714285714
+              },
+              "threshold": 0.75
+            },
+            "right": {
+              "feature_index": 3,
+              "leaf_probability": 0.015625,
+              "left": {
+                "leaf_probability": 0.018867924528301886
+              },
+              "right": {
+                "leaf_probability": 0.0
+              },
+              "threshold": 3.5
+            },
+            "threshold": 2.5
+          },
+          "right": {
+            "leaf_probability": 1.0
+          },
+          "threshold": 0.5
+        },
+        "right": {
+          "feature_index": 0,
+          "leaf_probability": 0.8,
+          "left": {
+            "feature_index": 4,
+            "leaf_probability": 0.8221709006928406,
+            "left": {
+              "feature_index": 1,
+              "leaf_probability": 0.125,
+              "left": {
+                "leaf_probability": 0.045454545454545456
+              },
+              "right": {
+                "leaf_probability": 0.36363636363636365
+              },
+              "threshold": 85.80810509925243
+            },
+            "right": {
+              "leaf_probability": 1.0
+            },
+            "threshold": 0.5
+          },
+          "right": {
+            "leaf_probability": 0.0
+          },
+          "threshold": 3.5
+        },
+        "threshold": 48.90173011276886
+      },
+      "threshold": 1.5
+    },
+    {
+      "feature_index": 7,
+      "leaf_probability": 0.5,
+      "left": {
+        "feature_index": 3,
+        "leaf_probability": 0.17995444191343962,
+        "left": {
+          "leaf_probability": 0.0
+        },
+        "right": {
+          "feature_index": 1,
+          "leaf_probability": 0.23795180722891565,
+          "left": {
+            "feature_index": 4,
+            "leaf_probability": 0.03296703296703297,
+            "left": {
+              "leaf_probability": 0.0
+            },
+            "right": {
+              "leaf_probability": 1.0
+            },
+            "threshold": 0.5
+          },
+          "right": {
+            "feature_index": 5,
+            "leaf_probability": 0.4866666666666667,
+            "left": {
+              "feature_index": 1,
+              "leaf_probability": 0.3488372093023256,
+              "left": {
+                "leaf_probability": 0.2911392405063291
+              },
+              "right": {
+                "leaf_probability": 1.0
+              },
+              "threshold": 126.31504632768015
+            },
+            "right": {
+              "feature_index": 2,
+              "leaf_probability": 0.671875,
+              "left": {
+                "leaf_probability": 0.7288135593220338
+              },
+              "right": {
+                "leaf_probability": 0.0
+              },
+              "threshold": 1.25
+            },
+            "threshold": 2.5
+          },
+          "threshold": 54.98399704914438
+        },
+        "threshold": 1.5
+      },
+      "right": {
+        "leaf_probability": 1.0
+      },
+      "threshold": 0.5
+    }
+  ]
+}

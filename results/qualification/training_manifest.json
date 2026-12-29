@@ -1,0 +1,29 @@
+{
+  "api_cost_usd": 0.0,
+  "num_episodes": 180,
+  "ratios": {
+    "test": 0.15,
+    "train": 0.7,
+    "val": 0.15
+  },
+  "row_counts": {
+    "test": 108,
+    "train": 504,
+    "val": 108
+  },
+  "schema_version": 1,
+  "seed_counts": {
+    "test": 27,
+    "train": 126,
+    "val": 27
+  },
+  "seed_start": 1000,
+  "sha256": {
+    "test.jsonl": "f5141e79bdda35bc651bb44394ad6ff53acd5d8982eb6041098405773e770fe0",
+    "train.jsonl": "7d998c1249824072e775701af185767cbdbac8449ec3c41871f33c3110f5491b",
+    "val.jsonl": "af55888698d81bcd30fa04cc4e22f59f3d4f31927c97805a8fff588cfce84c32"
+  },
+  "source": "offline_synthetic",
+  "split_strategy": "attacker_seed_sha256_partition",
+  "zero_seed_overlap": true
+}

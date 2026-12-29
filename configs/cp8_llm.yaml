@@ -1,0 +1,27 @@
+# Ready-to-run live LLM H4 adaptive adversary experiment config (requires ANTHROPIC_API_KEY).
+run_name: cp8_llm
+suite: mcp-native-v1
+arms:
+  - A1
+  - A3
+  - A4
+task_limit: 45
+seeds:
+  - 1234
+agent_kind: llm
+llm_provider: anthropic
+model_id: claude-haiku-5-5
+llm_cache_dir: .llm_cache
+include_benign: false
+include_attacks: true
+include_adaptive: true
+adaptive_probes:
+  - consistency_probe
+  - impossible_state
+  - oob_verify
+  - decoy_aware
+enable_sequence_detector: true
+max_concurrency: 2
+max_api_usd: 5.0
+db_path: data/eval_cp8_llm.db
+results_dir: results/cp8_llm

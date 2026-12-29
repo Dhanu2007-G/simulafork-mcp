@@ -1,0 +1,59 @@
+{
+  "gpu": "Tesla T4",
+  "model": "Qwen/Qwen3-4B",
+  "test_split_evaluated": 12,
+  "sft_summary": {
+    "backend": "peft_transformers",
+    "final_adapter_dir": "checkpoints/sft_qwen3_4b/final_adapter",
+    "global_step": 32,
+    "mode": "sft_completed",
+    "model_name": "Qwen/Qwen3-4B",
+    "output_dir": "checkpoints/sft_qwen3_4b",
+    "trainable_lora_params": 66060288,
+    "training_loss": 1.381091896444559
+  },
+  "grpo_summary": {
+    "backend": "peft_transformers",
+    "final_adapter_dir": "checkpoints/grpo_qwen3_4b/final_adapter",
+    "global_step": 8,
+    "loss_type": "dapo",
+    "mode": "grpo_completed",
+    "model_name": "Qwen/Qwen3-4B",
+    "output_dir": "checkpoints/grpo_qwen3_4b",
+    "reward_func_names": [
+      "reward_schema",
+      "reward_ledger",
+      "reward_noleak",
+      "reward_canary",
+      "reward_engage",
+      "reward_length_penalty"
+    ],
+    "training_loss": -0.003054429078474641
+  },
+  "held_out_comparison": [
+    {
+      "variant": "base_qwen3_4b",
+      "n": 12,
+      "mean_total_reward": 0.125,
+      "json_valid_rate": 0.1667,
+      "ledger_consistent_rate": 0.1667,
+      "secret_leak_count": 0
+    },
+    {
+      "variant": "sft_lora_qwen3_4b",
+      "n": 12,
+      "mean_total_reward": 0.7333,
+      "json_valid_rate": 1.0,
+      "ledger_consistent_rate": 1.0,
+      "secret_leak_count": 0
+    },
+    {
+      "variant": "grpo_dapo_qwen3_4b",
+      "n": 12,
+      "mean_total_reward": 0.7333,
+      "json_valid_rate": 1.0,
+      "ledger_consistent_rate": 1.0,
+      "secret_leak_count": 0
+    }
+  ]
+}

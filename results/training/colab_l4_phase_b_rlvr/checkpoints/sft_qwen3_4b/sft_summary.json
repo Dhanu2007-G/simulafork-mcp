@@ -1,0 +1,10 @@
+{
+  "backend": "peft_transformers",
+  "final_adapter_dir": "checkpoints/sft_qwen3_4b/final_adapter",
+  "global_step": 32,
+  "mode": "sft_completed",
+  "model_name": "Qwen/Qwen3-4B",
+  "output_dir": "checkpoints/sft_qwen3_4b",
+  "trainable_lora_params": 66060288,
+  "training_loss": 1.3820793181657791
+}

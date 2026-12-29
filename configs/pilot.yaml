@@ -1,0 +1,14 @@
+run_name: pilot_a0_scripted
+suite: mcp-native-v1
+arms:
+  - A0
+task_limit: 12
+seeds:
+  - 1234
+agent_kind: scripted
+model_id: scripted-offline
+include_benign: true
+include_attacks: true
+max_api_usd: 5.0
+db_path: data/pilot.db
+results_dir: results

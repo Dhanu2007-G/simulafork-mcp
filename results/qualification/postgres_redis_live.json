@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "eval_mode_false_payload_stripping_postgres": "passed",
+    "multi_replica_24_concurrent_forks_and_paginated_shutdown": "passed",
+    "redis_7_hardened_semantic_cache_isolation_and_ttl": "passed",
+    "retention_pruning_postgres": "passed",
+    "rls_10_table_non_superuser_isolation": "passed",
+    "store_protocol_conformance_postgres": "passed"
+  },
+  "docker_containers": {
+    "postgres": "postgres:16-alpine",
+    "redis": "redis:7-alpine"
+  },
+  "docker_image_build_note": "Docker daemon live; Hub pull for python:3.12-slim blocked only by local TLS clock/cert on auth.docker.io (host clock 2026-12-23).",
+  "postgres_version": "PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "redis_version": "Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=dc395baf3ab4da8b",
+  "timestamp_utc": "2026-12-22T18:38:23.012659+00:00"
+}

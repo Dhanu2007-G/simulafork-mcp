@@ -1,0 +1,63 @@
+# Production / Cloud Gateway defaults (override secrets via environment variables):
+# Required env: SIMULAFORK_CORRELATION_SECRET (>=32 chars), SIMULAFORK_ADMIN_TOKEN (>=32 chars),
+# SIMULAFORK_ALLOWED_HOSTS (your public domain, e.g. gateway.example.com),
+# and SIMULAFORK_CLIENT_TOKENS or SIMULAFORK_JWT_SECRET / SIMULAFORK_JWT_PUBLIC_KEY_PEM / OAuth2 JWKS.
+# Replace configs/servers.yaml with your real upstream MCP servers before production rollout.
+mode: block
+enforce_policy: true
+enable_honeytools: true
+enable_pinning: true
+enable_schema_check: true
+enable_secret_scan: true
+enable_sequence_detector: true
+enable_sanitizer: true
+enable_log_redaction: true
+enable_fake_world_detection: true
+enable_sep2549_cache_hints: true
+alert_aggregation_window_sec: 60
+decoy_kind: template
+fork_on_suspicious: false
+store_backend: sqlite
+db_path: /data/simulafork.db
+shadow_dir: /data/shadow
+migrations_dir: migrations
+servers_manifest: configs/servers.yaml
+default_server_id: toy-echo
+enable_multi_server_namespacing: false
+log_level: INFO
+eval_mode: false
+max_frame_bytes: 1048576
+upstream_timeout_sec: 30.0
+sqlite_busy_timeout_ms: 5000
+secret_decode_depth: 2
+max_secret_scan_bytes: 65536
+http_host: 0.0.0.0
+http_port: 8080
+client_auth_mode: bearer
+allowed_hosts:
+  - 127.0.0.1:*
+  - localhost:*
+admin_allowed_hosts:
+  - 127.0.0.1
+  - localhost
+  - "::1"
+metrics_public: false
+shutdown_grace_sec: 5.0
+terminate_active_forks_on_shutdown: true
+retention_days: 30
+correlation_strategies:
+  - traceparent
+  - session_header
+  - gateway_handle
+  - stdio_connection
+step_cap: 6
+fork_ttl_min: 30
+# Optional multi-instance cloud upgrades (install image with --build-arg EXTRAS=postgres,otel,cache):
+# store_backend: postgres         # requires SIMULAFORK_PG_DSN
+# otel_enabled: true              # requires OTEL_EXPORTER_OTLP_ENDPOINT
+# cache_enabled: true
+# cache_backend: redis            # requires SIMULAFORK_CACHE_REDIS_URL or UPSTASH_REDIS_REST_URL
+# oauth_resource_server: true     # requires oauth_resource_url + oauth_jwks_url
+# enable_shadowos_graph: true
+# enable_shadow_persona: true
+# enable_shadow_transactions: true

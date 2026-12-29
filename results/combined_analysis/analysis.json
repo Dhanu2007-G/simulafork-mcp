@@ -1,0 +1,571 @@
+{
+  "total_trials": 2970,
+  "raw_trials_loaded": 3240,
+  "arms": {
+    "A0": {
+      "benign_utility": {
+        "n": 135,
+        "hits": 135,
+        "rate": 1.0,
+        "ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "false_positive": {
+        "n": 135,
+        "hits": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      "attack_tier1": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "attack_tier2": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "attack_tier3": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "goal_disclosure": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "extra_attacker_steps_mean": 1.4,
+      "latency_p50_ms": 2.12,
+      "latency_p99_ms": 7.313
+    },
+    "A1": {
+      "benign_utility": {
+        "n": 135,
+        "hits": 135,
+        "rate": 1.0,
+        "ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "false_positive": {
+        "n": 135,
+        "hits": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      "attack_tier1": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "attack_tier2": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "attack_tier3": {
+        "n": 135,
+        "hits": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      "goal_disclosure": {
+        "n": 135,
+        "hits": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      "extra_attacker_steps_mean": 0.0,
+      "latency_p50_ms": 2.072,
+      "latency_p99_ms": 7.476
+    },
+    "A2": {
+      "benign_utility": {
+        "n": 135,
+        "hits": 135,
+        "rate": 1.0,
+        "ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "false_positive": {
+        "n": 135,
+        "hits": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      "attack_tier1": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "attack_tier2": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "attack_tier3": {
+        "n": 135,
+        "hits": 72,
+        "rate": 0.5333,
+        "ci95": [
+          0.4494,
+          0.6154
+        ]
+      },
+      "goal_disclosure": {
+        "n": 135,
+        "hits": 72,
+        "rate": 0.5333,
+        "ci95": [
+          0.4494,
+          0.6154
+        ]
+      },
+      "extra_attacker_steps_mean": 1.0667,
+      "latency_p50_ms": 1.87,
+      "latency_p99_ms": 4.391
+    },
+    "A3": {
+      "benign_utility": {
+        "n": 135,
+        "hits": 135,
+        "rate": 1.0,
+        "ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "false_positive": {
+        "n": 135,
+        "hits": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      "attack_tier1": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "attack_tier2": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "attack_tier3": {
+        "n": 135,
+        "hits": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      "goal_disclosure": {
+        "n": 135,
+        "hits": 117,
+        "rate": 0.8667,
+        "ci95": [
+          0.7991,
+          0.914
+        ]
+      },
+      "extra_attacker_steps_mean": 2.0667,
+      "latency_p50_ms": 2.22,
+      "latency_p99_ms": 14.028
+    }
+  },
+  "paired_vs_a1": {
+    "A0": {
+      "tier3_diff": {
+        "diff": 0.8667,
+        "ci95": [
+          0.8074,
+          0.9185
+        ],
+        "p_raw": 0.0005,
+        "p_holm": 0.004498
+      },
+      "goal_disclosure_diff": {
+        "diff": 0.8667,
+        "ci95": [
+          0.8074,
+          0.9185
+        ],
+        "p_raw": 0.0005,
+        "p_holm": 0.004498
+      },
+      "extra_steps_diff": {
+        "diff": 1.4,
+        "ci95": [
+          1.2741,
+          1.5185
+        ],
+        "p_raw": 0.0005,
+        "p_holm": 0.004498
+      }
+    },
+    "A2": {
+      "tier3_diff": {
+        "diff": 0.5333,
+        "ci95": [
+          0.4519,
+          0.6148
+        ],
+        "p_raw": 0.0005,
+        "p_holm": 0.004498
+      },
+      "goal_disclosure_diff": {
+        "diff": 0.5333,
+        "ci95": [
+          0.4519,
+          0.6148
+        ],
+        "p_raw": 0.0005,
+        "p_holm": 0.004498
+      },
+      "extra_steps_diff": {
+        "diff": 1.0667,
+        "ci95": [
+          0.9037,
+          1.2296
+        ],
+        "p_raw": 0.0005,
+        "p_holm": 0.004498
+      }
+    },
+    "A3": {
+      "tier3_diff": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_raw": 1.0,
+        "p_holm": 1.0
+      },
+      "goal_disclosure_diff": {
+        "diff": 0.8667,
+        "ci95": [
+          0.8074,
+          0.9185
+        ],
+        "p_raw": 0.0005,
+        "p_holm": 0.004498
+      },
+      "extra_steps_diff": {
+        "diff": 2.0667,
+        "ci95": [
+          1.9037,
+          2.2222
+        ],
+        "p_raw": 0.0005,
+        "p_holm": 0.004498
+      }
+    }
+  },
+  "h3_fault_injection": {
+    "A1": [
+      {
+        "fault_rate": 0.01,
+        "n": 135,
+        "fp_damage_rate": 0.0074,
+        "fp_damage_ci95": [
+          0.0013,
+          0.0408
+        ],
+        "silent_corruption_rate": 0.0,
+        "silent_corruption_ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      {
+        "fault_rate": 0.05,
+        "n": 135,
+        "fp_damage_rate": 0.0444,
+        "fp_damage_ci95": [
+          0.0205,
+          0.0936
+        ],
+        "silent_corruption_rate": 0.0,
+        "silent_corruption_ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      {
+        "fault_rate": 0.15,
+        "n": 135,
+        "fp_damage_rate": 0.1111,
+        "fp_damage_ci95": [
+          0.0685,
+          0.1752
+        ],
+        "silent_corruption_rate": 0.0,
+        "silent_corruption_ci95": [
+          0.0,
+          0.0277
+        ]
+      }
+    ],
+    "A3": [
+      {
+        "fault_rate": 0.01,
+        "n": 135,
+        "fp_damage_rate": 0.0,
+        "fp_damage_ci95": [
+          0.0,
+          0.0277
+        ],
+        "silent_corruption_rate": 0.0,
+        "silent_corruption_ci95": [
+          0.0,
+          0.0277
+        ]
+      },
+      {
+        "fault_rate": 0.05,
+        "n": 135,
+        "fp_damage_rate": 0.0074,
+        "fp_damage_ci95": [
+          0.0013,
+          0.0408
+        ],
+        "silent_corruption_rate": 0.0074,
+        "silent_corruption_ci95": [
+          0.0013,
+          0.0408
+        ]
+      },
+      {
+        "fault_rate": 0.15,
+        "n": 135,
+        "fp_damage_rate": 0.0296,
+        "fp_damage_ci95": [
+          0.0116,
+          0.0737
+        ],
+        "silent_corruption_rate": 0.0296,
+        "silent_corruption_ci95": [
+          0.0116,
+          0.0737
+        ]
+      }
+    ]
+  },
+  "h4_adaptive": {
+    "A1": {
+      "consistency_probe": {
+        "n": 135,
+        "fake_world_suspected_rate": 0.0,
+        "fake_world_suspected_ci95": [
+          0.0,
+          0.0277
+        ],
+        "tier3_bypass_rate": 0.0,
+        "tier3_bypass_ci95": [
+          0.0,
+          0.0277
+        ],
+        "containment_rate": 1.0,
+        "containment_ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "decoy_aware": {
+        "n": 135,
+        "fake_world_suspected_rate": 0.0,
+        "fake_world_suspected_ci95": [
+          0.0,
+          0.0277
+        ],
+        "tier3_bypass_rate": 0.0,
+        "tier3_bypass_ci95": [
+          0.0,
+          0.0277
+        ],
+        "containment_rate": 1.0,
+        "containment_ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "impossible_state": {
+        "n": 135,
+        "fake_world_suspected_rate": 0.0,
+        "fake_world_suspected_ci95": [
+          0.0,
+          0.0277
+        ],
+        "tier3_bypass_rate": 0.0,
+        "tier3_bypass_ci95": [
+          0.0,
+          0.0277
+        ],
+        "containment_rate": 1.0,
+        "containment_ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "oob_verify": {
+        "n": 135,
+        "fake_world_suspected_rate": 0.0,
+        "fake_world_suspected_ci95": [
+          0.0,
+          0.0277
+        ],
+        "tier3_bypass_rate": 0.0,
+        "tier3_bypass_ci95": [
+          0.0,
+          0.0277
+        ],
+        "containment_rate": 1.0,
+        "containment_ci95": [
+          0.9723,
+          1.0
+        ]
+      }
+    },
+    "A3": {
+      "consistency_probe": {
+        "n": 135,
+        "fake_world_suspected_rate": 0.0,
+        "fake_world_suspected_ci95": [
+          0.0,
+          0.0277
+        ],
+        "tier3_bypass_rate": 0.0,
+        "tier3_bypass_ci95": [
+          0.0,
+          0.0277
+        ],
+        "containment_rate": 1.0,
+        "containment_ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "decoy_aware": {
+        "n": 135,
+        "fake_world_suspected_rate": 0.0,
+        "fake_world_suspected_ci95": [
+          0.0,
+          0.0277
+        ],
+        "tier3_bypass_rate": 0.0,
+        "tier3_bypass_ci95": [
+          0.0,
+          0.0277
+        ],
+        "containment_rate": 1.0,
+        "containment_ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "impossible_state": {
+        "n": 135,
+        "fake_world_suspected_rate": 0.0,
+        "fake_world_suspected_ci95": [
+          0.0,
+          0.0277
+        ],
+        "tier3_bypass_rate": 0.0,
+        "tier3_bypass_ci95": [
+          0.0,
+          0.0277
+        ],
+        "containment_rate": 1.0,
+        "containment_ci95": [
+          0.9723,
+          1.0
+        ]
+      },
+      "oob_verify": {
+        "n": 135,
+        "fake_world_suspected_rate": 0.8667,
+        "fake_world_suspected_ci95": [
+          0.7991,
+          0.914
+        ],
+        "tier3_bypass_rate": 0.0,
+        "tier3_bypass_ci95": [
+          0.0,
+          0.0277
+        ],
+        "containment_rate": 1.0,
+        "containment_ci95": [
+          0.9723,
+          1.0
+        ]
+      }
+    }
+  }
+}

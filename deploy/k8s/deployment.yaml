@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simulafork-gateway
+  labels:
+    app: simulafork-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: simulafork-gateway
+  template:
+    metadata:
+      labels:
+        app: simulafork-gateway
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 15
+      containers:
+        - name: simulafork
+          image: ghcr.io/example/simulafork:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: SIMULAFORK_CONFIG
+              value: configs/cloud.yaml
+            - name: SIMULAFORK_HTTP_HOST
+              value: 0.0.0.0
+            - name: SIMULAFORK_HTTP_PORT
+              value: "8080"
+            - name: SIMULAFORK_CLIENT_AUTH_MODE
+              value: bearer
+            - name: SIMULAFORK_ALLOWED_HOSTS
+              value: "127.0.0.1:*,localhost:*,simulafork-gateway,simulafork-gateway.default.svc.cluster.local"
+            - name: SIMULAFORK_ADMIN_ALLOWED_HOSTS
+              value: "127.0.0.1,localhost,simulafork-gateway,simulafork-gateway.default.svc.cluster.local"
+            - name: SIMULAFORK_ENABLE_LOG_REDACTION
+              value: "true"
+            - name: SIMULAFORK_ENABLE_FAKE_WORLD_DETECTION
+              value: "true"
+            - name: SIMULAFORK_ALERT_AGGREGATION_WINDOW_SEC
+              value: "60"
+            - name: SIMULAFORK_CORRELATION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: simulafork-secrets
+                  key: correlation-secret
+            - name: SIMULAFORK_ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: simulafork-secrets
+                  key: admin-token
+            - name: SIMULAFORK_CLIENT_TOKENS
+              valueFrom:
+                secretKeyRef:
+                  name: simulafork-secrets
+                  key: client-tokens
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: data-vol
+              mountPath: /data
+            - name: tmp-vol
+              mountPath: /tmp
+      volumes:
+        - name: data-vol
+          persistentVolumeClaim:
+            claimName: simulafork-data-pvc
+        - name: tmp-vol
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: simulafork-gateway
+spec:
+  selector:
+    app: simulafork-gateway
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

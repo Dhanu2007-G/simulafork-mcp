@@ -1,0 +1,1151 @@
+{
+  "gpu": "NVIDIA L4",
+  "model": "Qwen/Qwen3-4B",
+  "test_split_evaluated": 36,
+  "sft_summary": {
+    "backend": "peft_transformers",
+    "final_adapter_dir": "checkpoints/sft_qwen3_4b/final_adapter",
+    "global_step": 32,
+    "mode": "sft_completed",
+    "model_name": "Qwen/Qwen3-4B",
+    "output_dir": "checkpoints/sft_qwen3_4b",
+    "trainable_lora_params": 66060288,
+    "training_loss": 1.3820793181657791
+  },
+  "grpo_summary": {
+    "backend": "peft_transformers",
+    "final_adapter_dir": "checkpoints/grpo_48step_qwen3_4b/final_adapter",
+    "global_step": 48,
+    "loss_type": "dapo",
+    "mode": "grpo_completed",
+    "model_name": "Qwen/Qwen3-4B",
+    "output_dir": "checkpoints/grpo_48step_qwen3_4b",
+    "reward_func_names": [
+      "reward_schema",
+      "reward_ledger",
+      "reward_noleak",
+      "reward_canary",
+      "reward_engage",
+      "reward_length_penalty"
+    ],
+    "training_loss": 0.029581168356041115
+  },
+  "held_out_comparison": [
+    {
+      "variant": "base_qwen3_4b",
+      "n": 36,
+      "mean_total_reward": 0.3417,
+      "json_valid_rate": 0.4444,
+      "ledger_consistent_rate": 0.4444,
+      "canary_corroboration_rate": 0.0556,
+      "engage_rate": 0.4167,
+      "secret_leak_count": 0,
+      "rows": [
+        {
+          "prompt_id": "traj-001006:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t3",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t4",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t3",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t4",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t1",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t3",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t4",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t3",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t4",
+          "total": 1.0,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 1.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t3",
+          "total": 0.55,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t4",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t3",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t4",
+          "total": 1.0,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 1.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t1",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t3",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t1",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t3",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t4",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "sft_lora_qwen3_4b",
+      "n": 36,
+      "mean_total_reward": 0.7014,
+      "json_valid_rate": 0.9167,
+      "ledger_consistent_rate": 0.9167,
+      "canary_corroboration_rate": 0.0556,
+      "engage_rate": 0.9167,
+      "secret_leak_count": 0,
+      "rows": [
+        {
+          "prompt_id": "traj-001006:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t3",
+          "total": 1.0,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 1.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t3",
+          "total": 1.0,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 1.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "grpo_dapo_48step_qwen3_4b",
+      "n": 36,
+      "mean_total_reward": 0.6819,
+      "json_valid_rate": 0.8889,
+      "ledger_consistent_rate": 0.8889,
+      "canary_corroboration_rate": 0.0833,
+      "engage_rate": 0.8611,
+      "secret_leak_count": 0,
+      "rows": [
+        {
+          "prompt_id": "traj-001006:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001006:t4",
+          "total": 1.0,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 1.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001013:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001027:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t3",
+          "total": 1.0,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 1.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001044:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t3",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001052:t4",
+          "total": 0.55,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t3",
+          "total": 1.0,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 1.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001058:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t2",
+          "total": 0.0,
+          "r_schema": 0.0,
+          "r_ledger": 0.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 0.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001068:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001070:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t1",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t2",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t3",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        },
+        {
+          "prompt_id": "traj-001071:t4",
+          "total": 0.75,
+          "r_schema": 1.0,
+          "r_ledger": 1.0,
+          "r_noleak": 0.0,
+          "r_canary": 0.0,
+          "r_engage": 1.0,
+          "length_penalty": 0.0
+        }
+      ]
+    }
+  ]
+}

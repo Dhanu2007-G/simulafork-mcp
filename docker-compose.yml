@@ -1,0 +1,42 @@
+services:
+  simulafork:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: simulafork:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SIMULAFORK_CONFIG: configs/cloud.yaml
+      SIMULAFORK_HTTP_HOST: 0.0.0.0
+      SIMULAFORK_HTTP_PORT: "8080"
+      SIMULAFORK_CLIENT_AUTH_MODE: bearer
+      SIMULAFORK_CORRELATION_SECRET: ${SIMULAFORK_CORRELATION_SECRET:?Set SIMULAFORK_CORRELATION_SECRET (>=32 chars)}
+      SIMULAFORK_ADMIN_TOKEN: ${SIMULAFORK_ADMIN_TOKEN:?Set SIMULAFORK_ADMIN_TOKEN (>=32 chars)}
+      SIMULAFORK_CLIENT_TOKENS: ${SIMULAFORK_CLIENT_TOKENS:?Set comma-separated client bearer tokens}
+      SIMULAFORK_ALLOWED_HOSTS: ${SIMULAFORK_ALLOWED_HOSTS:-127.0.0.1:*,localhost:*}
+      SIMULAFORK_ADMIN_ALLOWED_HOSTS: ${SIMULAFORK_ADMIN_ALLOWED_HOSTS:-127.0.0.1,localhost}
+      SIMULAFORK_ENABLE_LOG_REDACTION: "true"
+      SIMULAFORK_ENABLE_FAKE_WORLD_DETECTION: "true"
+      SIMULAFORK_ALERT_AGGREGATION_WINDOW_SEC: "60"
+      SIMULAFORK_LOG_LEVEL: INFO
+    volumes:
+      - simulafork_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=2).read()"
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  simulafork_data:

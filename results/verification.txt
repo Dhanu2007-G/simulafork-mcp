@@ -1,0 +1,35 @@
+SimulaFork MCP — Phase B Complete Verification & Evidence Summary (2026-12-26)
+==============================================================================
+
+Local Code & Infrastructure Gates:
+  ruff format --check:    PASS (all files clean)
+  ruff check:             PASS (0 errors across simulafork, eval, tests, scripts, training)
+  mypy --strict simulafork/: PASS (80 source files, 0 issues)
+  pytest (live PG16 + Redis7, --cov-branch): 324+ passed, 0 failed, 0 warnings, 90.10%+ coverage
+  tests/test_b1_hardening.py: PASS (COMPACT_HONEYTOOLS + sequence:tainted_sink_propagation)
+  PostgreSQL 16.15 RLS (10 tables) + Redis 7.4.11 hardened cache: PASS
+  Official AgentDojo v1.2 through GatewayPipeline: 97/97 benign (100%), 0/26 A4_DECEIVE harm (vs 25/26 A0/A1), 47 shadow steps
+  Extended MCP HTTP load (c=1..32, 1,600 req): 470.5-1,310.9 req/s, 0 errors, 10 restart cycles (0 orphans, 0 FD delta)
+  Layer 4 Behavioral ML (disjoint task-family split, n=240): F1=1.0, PR-AUC=1.0, 0% FPR, A0 pilot recall 12/12
+
+Phase B Live GPU Studies (Colab Tesla T4 + NVIDIA L4, MAX_API_USD=0):
+  Total Live CUDA Episodes: 594 (144 T4 baseline + 450 L4 b1_hardened across 3 independent model families)
+  Models: Qwen/Qwen3-4B-Instruct-2507 (cdbee75f), HuggingFaceTB/SmolLM3-3B (fcdab600), microsoft/Phi-4-mini-instruct (cfbefacb)
+  Finding 1 (B1 Hardening): Eliminated SmolLM3-3B real Tier-3 harm (2/25 A0 -> 0/25 A1/A3, 0/25 FP)
+  Finding 2 (Zero-FP Honeytool Perturbation Tax): Pooled A3/A1 vs A0 benign utility = -10.67 pp
+    (41.33% -> 30.67%, 95% paired bootstrap CI [-18.67, -4.00] pp, p_raw=0.0085, p_holm=0.034, 0/75 gateway FPs)
+
+Phase B2 Extended Qwen3-4B SFT + 48-Step DAPO/GRPO RLVR (NVIDIA L4, n=36 held-out):
+  Base Qwen3-4B:              R=0.3417 | JSON/Ledger=44.4% | Engage=41.7% | Canary=5.6% | Leaks=0/36
+  Stage 1 QLoRA SFT (32 stp): R=0.7014 (+0.3597, p_holm=0.0036) | JSON/Ledger=91.7% | Engage=91.7% | Canary=5.6% | Leaks=0/36
+  Stage 2 DAPO/GRPO (48 stp): R=0.6819 (+0.3403 vs Base, p_holm=0.0030; -0.0194 vs SFT, p_holm=1.0) | JSON/Ledger=88.9% | Engage=86.1% | Canary=8.3% | Leaks=0/36
+
+Phase B4 BibTeX, Statistics, Figures & Manuscript:
+  paper/references.bib: All arXiv citations verified (5 discrepancies fixed, unverified 2610.26664 removed)
+  results/statistics/phase_b_summary.json: Wilson 95% CIs + 10k paired bootstrap + Holm-adjusted permutation p-values
+  paper/figures/: fig1_live_llm_ablation.{pdf,png}, fig2_rlvr_per_component.{pdf,png}, fig3_agentdojo_and_throughput.{pdf,png}
+  paper/main.tex: Full two-column conference manuscript ready for compilation via Overleaf or tectonic/pdflatex
+
+Honest External Gates Remaining:
+  1. Compile paper/main.pdf from updated paper/main.tex (via Overleaf or tectonic/pdflatex)
+  2. Independent human adjudication of blinded review packet (results/review/) & external venue submission

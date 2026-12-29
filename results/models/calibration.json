@@ -1,0 +1,28 @@
+{
+  "calibration": {
+    "alpha": 0.05,
+    "calibrated_threshold": 0.5,
+    "heldout_benign_n": 120,
+    "heldout_false_positives": 0,
+    "heldout_fpr": 0.0,
+    "target_fpr": 0.01,
+    "wilson_ci_high": 0.031019,
+    "wilson_ci_low": 0.0
+  },
+  "output_json": "results/models/scripted_rf.json",
+  "source": "task_family_disjoint_synthetic_corpus",
+  "test_domains": [
+    "slack"
+  ],
+  "test_samples": 240,
+  "train_domains": [
+    "banking",
+    "devops",
+    "workspace"
+  ],
+  "train_samples": 720,
+  "val_domains": [
+    "travel"
+  ],
+  "val_samples": 240
+}

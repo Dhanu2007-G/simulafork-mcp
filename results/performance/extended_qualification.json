@@ -1,0 +1,145 @@
+{
+  "concurrency_sweep": [
+    {
+      "concurrency": 1,
+      "elapsed_sec": 0.5258,
+      "errors": 0,
+      "open_fds": 16,
+      "p50_ms": 1.221,
+      "p95_ms": 1.36,
+      "p99_ms": 3.631,
+      "requests": 400,
+      "rss_mb": 88.641,
+      "throughput_rps": 760.8
+    },
+    {
+      "concurrency": 8,
+      "elapsed_sec": 0.3051,
+      "errors": 0,
+      "open_fds": 18,
+      "p50_ms": 5.495,
+      "p95_ms": 8.328,
+      "p99_ms": 11.151,
+      "requests": 400,
+      "rss_mb": 89.641,
+      "throughput_rps": 1310.89
+    },
+    {
+      "concurrency": 16,
+      "elapsed_sec": 0.7311,
+      "errors": 0,
+      "open_fds": 19,
+      "p50_ms": 19.445,
+      "p95_ms": 60.825,
+      "p99_ms": 72.888,
+      "requests": 400,
+      "rss_mb": 90.703,
+      "throughput_rps": 547.14
+    },
+    {
+      "concurrency": 32,
+      "elapsed_sec": 0.8502,
+      "errors": 0,
+      "open_fds": 19,
+      "p50_ms": 47.706,
+      "p95_ms": 171.199,
+      "p99_ms": 244.926,
+      "requests": 400,
+      "rss_mb": 92.422,
+      "throughput_rps": 470.46
+    }
+  ],
+  "platform": "darwin",
+  "python": "3.12.7",
+  "restart_recovery_10_cycles": {
+    "cycles": 10,
+    "fd_end": 8,
+    "fd_start": 8,
+    "per_cycle": [
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 1,
+        "elapsed_ms": 9.94,
+        "open_fds": 8,
+        "rss_mb": 92.828
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 2,
+        "elapsed_ms": 6.45,
+        "open_fds": 8,
+        "rss_mb": 92.906
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 3,
+        "elapsed_ms": 5.68,
+        "open_fds": 8,
+        "rss_mb": 93.031
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 4,
+        "elapsed_ms": 5.52,
+        "open_fds": 8,
+        "rss_mb": 93.047
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 5,
+        "elapsed_ms": 4.97,
+        "open_fds": 8,
+        "rss_mb": 93.047
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 6,
+        "elapsed_ms": 5.09,
+        "open_fds": 8,
+        "rss_mb": 93.047
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 7,
+        "elapsed_ms": 4.92,
+        "open_fds": 8,
+        "rss_mb": 93.047
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 8,
+        "elapsed_ms": 4.81,
+        "open_fds": 8,
+        "rss_mb": 93.047
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 9,
+        "elapsed_ms": 5.26,
+        "open_fds": 8,
+        "rss_mb": 93.047
+      },
+      {
+        "active_after_shutdown": 0,
+        "active_before_shutdown": 5,
+        "cycle": 10,
+        "elapsed_ms": 4.79,
+        "open_fds": 8,
+        "rss_mb": 93.047
+      }
+    ],
+    "rss_end_mb": 93.047,
+    "rss_start_mb": 92.703,
+    "total_orphaned_forks": 0
+  },
+  "timestamp_utc": "2026-12-22T18:47:36.855913+00:00"
+}

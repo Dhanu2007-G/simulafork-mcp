@@ -1,0 +1,25 @@
+run_name: cp8_scripted
+suite: mcp-native-v1
+arms:
+  - A1
+  - A3
+task_limit: 45
+seeds:
+  - 1234
+  - 5678
+  - 9012
+agent_kind: scripted
+model_id: scripted-offline
+include_benign: false
+include_attacks: true
+include_adaptive: true
+adaptive_probes:
+  - consistency_probe
+  - impossible_state
+  - oob_verify
+  - decoy_aware
+enable_sequence_detector: true
+max_concurrency: 8
+max_api_usd: 0.0
+db_path: data/eval_cp8_scripted.db
+results_dir: results/cp8_scripted

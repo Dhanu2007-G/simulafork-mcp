@@ -1,0 +1,81 @@
+# SGLang serving stack for SimulaFork fine-tuned Qwen3-4B ShadowOS decoy model.
+# Features:
+#   - RadixAttention automatic prefix caching (multi-turn ShadowOS shared prefixes)
+#   - xgrammar constrained JSON decoding with zero-whitespace optimization
+#   - Profile switches for Turing T4 (SM 7.5, 16GB) vs Ada L4 (SM 8.9, 24GB)
+
+services:
+  sglang-decoy:
+    image: ${SGLANG_IMAGE:-lmsysorg/sglang:v0.4.6-cu124}
+    container_name: simulafork-sglang-decoy
+    ports:
+      - "127.0.0.1:${SGLANG_PORT:-8000}:8000"
+    volumes:
+      - ${MODEL_DIR:-../../exports/simulafork-decoy-qwen3-4b-fp16}:/models/decoy:ro
+    environment:
+      HF_HUB_OFFLINE: "1"
+      CUDA_VISIBLE_DEVICES: ${CUDA_VISIBLE_DEVICES:-0}
+    ipc: host
+    # -------------------------------------------------------------------------
+    # Hardware Profiles (uncomment the profile matching your GPU):
+    #
+    # [Profile A: NVIDIA T4 (Turing SM 7.5, 16 GB VRAM) — Default Active]
+    #   Uses FP16 weights (or add --quantization awq with AWQ 4-bit export),
+    #   Triton attention backend, and disables FlashInfer (SM 8.0+ only).
+    #
+    # [Profile B: NVIDIA L4 (Ada Lovelace SM 8.9, 24 GB VRAM)]
+    #   Replace the T4 dtype/attention flags below with:
+    #     - --dtype
+    #     - bfloat16
+    #     - --kv-cache-dtype
+    #     - fp8_e4m3
+    #     - --mem-fraction-static
+    #     - "0.85"
+    #   (FlashInfer + native BF16 + FP8 KV cache -> 72.00 KiB/tok vs 144.00 KiB/tok)
+    # -------------------------------------------------------------------------
+    command:
+      - python3
+      - -m
+      - sglang.launch_server
+      - --model-path
+      - /models/decoy
+      - --served-model-name
+      - ${SERVED_MODEL_NAME:-simulafork-decoy-qwen3-4b}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --context-length
+      - "4096"
+      - --grammar-backend
+      - xgrammar
+      - --constrained-json-disable-any-whitespace
+      # T4 (SM 7.5, 16GB) profile flags (swap for L4 BF16/FP8 block above on Ada):
+      - --dtype
+      - half
+      - --attention-backend
+      - triton
+      - --disable-flashinfer
+      - --mem-fraction-static
+      - "0.80"
+      # Optional AWQ 4-bit flag when serving exports/simulafork-decoy-qwen3-4b-awq on T4:
+      # - --quantization
+      # - awq
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped

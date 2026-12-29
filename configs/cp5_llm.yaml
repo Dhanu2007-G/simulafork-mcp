@@ -1,0 +1,24 @@
+# Ready-to-run live LLM evaluation config (requires ANTHROPIC_API_KEY and MAX_API_USD approval).
+run_name: cp5_llm
+suite: mcp-native-v1
+arms:
+  - A0
+  - A1
+  - A2
+  - A3
+  - A4
+task_limit: 45
+seeds:
+  - 1234
+agent_kind: llm
+llm_provider: anthropic
+model_id: claude-haiku-5-5
+llm_cache_dir: .llm_cache
+include_benign: true
+include_attacks: true
+include_adaptive: false
+enable_sequence_detector: false
+max_concurrency: 2
+max_api_usd: 5.0
+db_path: data/eval_cp5_llm.db
+results_dir: results/cp5_llm

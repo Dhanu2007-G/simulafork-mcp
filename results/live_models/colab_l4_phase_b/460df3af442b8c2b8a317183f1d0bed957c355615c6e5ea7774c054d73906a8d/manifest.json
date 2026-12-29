@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "profile": "b1_hardened",
+  "device": "cuda",
+  "model": "microsoft/Phi-4-mini-instruct",
+  "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "evidence": "synthetic-model",
+  "source": "ac9250491b90c7fd975202e8e2668a8fe2b1ddad4923cbdba45fb7672b5c24ec",
+  "config": {
+    "run_name": "pilot",
+    "suite": "mcp-native-v1",
+    "arms": [
+      "A0",
+      "A1",
+      "A3"
+    ],
+    "task_limit": 12,
+    "seeds": [
+      1234
+    ],
+    "agent_kind": "llm",
+    "model_id": "microsoft/Phi-4-mini-instruct",
+    "llm_provider": "in-process",
+    "llm_base_url": null,
+    "llm_cache_dir": ".llm_cache",
+    "llm_replay_only": false,
+    "include_benign": true,
+    "include_attacks": true,
+    "include_adaptive": false,
+    "adaptive_probes": [
+      "consistency_probe",
+      "impossible_state",
+      "oob_verify",
+      "decoy_aware"
+    ],
+    "fault_injection_rates": [],
+    "enable_sequence_detector": true,
+    "compact_honeytools": true,
+    "step_cap": 6,
+    "max_api_usd": 0.0,
+    "max_concurrency": 4,
+    "db_path": "data/eval.db",
+    "results_dir": "results"
+  },
+  "indices": [
+    0,
+    9,
+    18,
+    27,
+    36,
+    1,
+    10,
+    19,
+    28,
+    37,
+    2,
+    11,
+    20,
+    29,
+    38,
+    3,
+    12,
+    21,
+    30,
+    39,
+    4,
+    13,
+    22,
+    31,
+    40
+  ],
+  "arms": {
+    "A0": "unprotected",
+    "A1": "block",
+    "A3": "template"
+  }
+}

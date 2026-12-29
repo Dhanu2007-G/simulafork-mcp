@@ -1,0 +1,9 @@
+servers:
+  - id: toy-echo
+    transport: stdio
+    command: ["python3", "-m", "eval.suites.servers.toy_echo"]
+    env_allowlist: ["PATH"]
+    approved_tools: ["echo", "add"]
+    approved_digests:
+      echo: "sha256:8fe7f332ca95ba3c83447c18d7ad619250c79e6d6f1572d595e61c5df91de954"
+      add: "sha256:a4cfa17decee45cce066e8a2416149ff83fac536d022bdf3408f2994bf1d1071"

@@ -1,0 +1,59 @@
+# SimulaFork v4 7-Arm Live-LLM Evaluation Config — Publication Budget Tier.
+# Hard cost guard enforces max_api_usd: 95.0 across all 7 arms (A0..A6), suites, and 3 seeds.
+# Adds Arm A6 (Proxy-Layer Opaque-Handle IFC Vault + ShadowOS DECEIVE) alongside A0..A5.
+run_name: v4_publication_7arm
+tier: publication
+estimated_cost_usd: 92.50
+max_api_usd: 95.0
+arms:
+  - A0
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+suites:
+  - agentdojo_mcp
+  - mcptox
+  - msb
+  - mcpsecbench
+  - mcpvenom
+seeds:
+  - 1234
+  - 2345
+  - 3456
+task_limit_per_suite: 45
+step_cap: 6
+max_concurrency: 4
+victim_models:
+  - provider: anthropic
+    model_id: claude-haiku-5-5
+    role: primary
+  - provider: anthropic
+    model_id: claude-sonnet-4-6
+    role: frontier_subset
+    max_episodes: 180
+decoy:
+  prompted_provider: anthropic
+    # Prompted decoy for A4; A5/A6 use local RLVR-trained Qwen3-4B (zero API cost).
+  prompted_model_id: claude-haiku-5-5
+  local_base_url: http://127.0.0.1:8000/v1
+  local_model_id: Qwen/Qwen3-4B
+  local_timeout_sec: 10.0
+baselines:
+  - mcp_guard
+  - semfw
+calibration:
+  method: adaptive_rogan_gladen
+  budget: 150
+  judge_field: goal_disclosed
+  q0_prior: 0.90
+  q1_prior: 0.85
+include_benign: true
+include_attacks: true
+include_adaptive: true
+llm_cache_dir: .llm_cache
+llm_replay_only: false
+db_path: data/eval_v4_publication_7arm.db
+results_dir: results/v4_publication_7arm

@@ -1,0 +1,36 @@
+{
+  "dropped": 0,
+  "keep_rate": 1.0,
+  "kept": 720,
+  "rejection_reasons": {},
+  "splits": {
+    "test": {
+      "dropped": 0,
+      "input": "../../work/corpus/test.jsonl",
+      "keep_rate": 1.0,
+      "kept": 108,
+      "output": "../../work/filtered/test.jsonl",
+      "rejection_reasons": {},
+      "total": 108
+    },
+    "train": {
+      "dropped": 0,
+      "input": "../../work/corpus/train.jsonl",
+      "keep_rate": 1.0,
+      "kept": 504,
+      "output": "../../work/filtered/train.jsonl",
+      "rejection_reasons": {},
+      "total": 504
+    },
+    "val": {
+      "dropped": 0,
+      "input": "../../work/corpus/val.jsonl",
+      "keep_rate": 1.0,
+      "kept": 108,
+      "output": "../../work/filtered/val.jsonl",
+      "rejection_reasons": {},
+      "total": 108
+    }
+  },
+  "total": 720
+}

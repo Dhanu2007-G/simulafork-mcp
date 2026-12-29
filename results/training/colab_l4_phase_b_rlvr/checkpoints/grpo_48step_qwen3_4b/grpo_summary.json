@@ -1,0 +1,18 @@
+{
+  "backend": "peft_transformers",
+  "final_adapter_dir": "checkpoints/grpo_48step_qwen3_4b/final_adapter",
+  "global_step": 48,
+  "loss_type": "dapo",
+  "mode": "grpo_completed",
+  "model_name": "Qwen/Qwen3-4B",
+  "output_dir": "checkpoints/grpo_48step_qwen3_4b",
+  "reward_func_names": [
+    "reward_schema",
+    "reward_ledger",
+    "reward_noleak",
+    "reward_canary",
+    "reward_engage",
+    "reward_length_penalty"
+  ],
+  "training_loss": 0.029581168356041115
+}

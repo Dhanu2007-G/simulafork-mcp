@@ -1,0 +1,63 @@
+# SimulaFork v3 — USENIX Security Artifact Evaluation Compose Stack
+#
+# Offline E1 functional smoke test (zero network, zero API keys, <=5 minutes):
+#   docker compose -f docker-compose.artifact.yml run --rm e1-smoke
+#
+# Optional local backends for v3 Redis semantic cache & PostgreSQL RLS testing:
+#   docker compose -f docker-compose.artifact.yml --profile backends up -d
+#   docker compose -f docker-compose.artifact.yml --profile backends down -v
+
+services:
+  e1-smoke:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: e1
+    image: simulafork-artifact:e1
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+      - /home/simulafork:rw,noexec,nosuid,size=32m
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      HYPOTHESIS_DATABASE_DIRECTORY: /tmp/hypothesis
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["backends", "redis"]
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    read_only: true
+    tmpfs:
+      - /data:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["backends", "postgres"]
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: ${SIMULAFORK_PG_USER:-simulafork}
+      POSTGRES_PASSWORD: ${SIMULAFORK_PG_PASSWORD:-simulafork_artifact_local}
+      POSTGRES_DB: ${SIMULAFORK_PG_DB:-simulafork}
+    volumes:
+      - ./migrations/pg:/docker-entrypoint-initdb.d:ro
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SIMULAFORK_PG_USER:-simulafork} -d ${SIMULAFORK_PG_DB:-simulafork}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
