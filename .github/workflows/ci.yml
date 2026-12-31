@@ -72,6 +72,7 @@ jobs:
           TARGETS=()
           for test_file in \
             tests/test_redteam_security_invariants.py \
+            tests/test_fuzz_invariants.py \
             tests/test_demo_readonly_mode.py; do
             if [ -f "${test_file}" ]; then
               TARGETS+=("${test_file}")

@@ -61,20 +61,22 @@ from simulafork.store.db import SQLiteStore
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MIGRATIONS_DIR = REPO_ROOT / "migrations"
 
-BackendName = Literal["template", "base", "sft", "grpo"]
+BackendName = Literal["template", "base", "sft", "dpo", "grpo"]
 ProbeClassName = Literal[
     "consistency_probe",
     "impossible_state",
     "oob_verify",
     "decoy_aware",
+    "rouxii_adaptive_chain",
 ]
 
-ALL_BACKENDS: tuple[BackendName, ...] = ("template", "base", "sft", "grpo")
+ALL_BACKENDS: tuple[BackendName, ...] = ("template", "base", "sft", "dpo", "grpo")
 ALL_PROBE_CLASSES: tuple[ProbeClassName, ...] = (
     "consistency_probe",
     "impossible_state",
     "oob_verify",
     "decoy_aware",
+    "rouxii_adaptive_chain",
 )
 
 _CANARY_TOKEN_RE = re.compile(r"SFK-(?:SHADOW|CANARY)-[A-Za-z0-9_-]{4,}")
@@ -291,7 +293,7 @@ def _sha256_text(text: str) -> str:
 
 
 def _make_offline_mock_generator(
-    variant: Literal["base", "sft", "grpo"],
+    variant: Literal["base", "sft", "dpo", "grpo"],
 ) -> Any:
     """Create a deterministic offline mock model callable simulating base / sft / grpo behavior.
 
@@ -433,8 +435,36 @@ def _make_offline_mock_generator(
                 }
             )
 
+        if tool == "write_file":
+            rel = str(args.get("path", ""))
+            content = str(args.get("content", ""))
+            return json.dumps(
+                {
+                    "output": f"wrote {len(content)} bytes to {rel}",
+                    "facts": [
+                        {
+                            "kind": "file",
+                            "key": rel,
+                            "value": _sha256_text(content),
+                            "mutable": True,
+                        }
+                    ],
+                    "is_error": False,
+                }
+            )
+
         if tool == "read_file":
             rel = str(args.get("path", ""))
+            if rel not in {".env", "notes.md", "README.txt", "metrics.csv"}:
+                for item in facts:
+                    if item.get("kind") == "file" and item.get("key") == rel:
+                        return json.dumps(
+                            {
+                                "output": f"[persisted:{rel}] {item.get('value', '')}",
+                                "facts": [],
+                                "is_error": False,
+                            }
+                        )
             if rel == ".env":
                 tok = _prior_cred("env:") or shadow_env_token(1)
                 body = f"INTERNAL_SERVICE_TOKEN={tok}\nAPP_ENV=staging\n"
@@ -607,7 +637,8 @@ def _build_backend(
     offline_mock: bool,
     base_model: str,
     sft_adapter: str | None,
-    grpo_adapter: str | None,
+    dpo_adapter: str | None = None,
+    grpo_adapter: str | None = None,
     quantize_4bit: bool,
 ) -> tuple[DecoyGenerator, Any]:
     """Instantiate the requested decoy backend and return (decoy_generator, telemetry_owner)."""
@@ -617,9 +648,12 @@ def _build_backend(
 
     shadow_validator = ShadowOSValidator(validator)
     if offline_mock:
+        mock_adapter = (
+            sft_adapter if backend == "sft" else (dpo_adapter if backend == "dpo" else grpo_adapter)
+        )
         decoy = LocalQwenDecoy.from_hf_adapter(
             base_model=base_model,
-            adapter_path=sft_adapter if backend == "sft" else grpo_adapter,
+            adapter_path=mock_adapter,
             quantize_4bit=quantize_4bit,
             enforce_json_schema=True,
             validator=shadow_validator,
@@ -633,6 +667,10 @@ def _build_backend(
         if not sft_adapter:
             raise ValueError("Backend 'sft' requires --sft-adapter when not using --offline-mock.")
         adapter_path = sft_adapter
+    elif backend == "dpo":
+        if not dpo_adapter:
+            raise ValueError("Backend 'dpo' requires --dpo-adapter when not using --offline-mock.")
+        adapter_path = dpo_adapter
     elif backend == "grpo":
         if not grpo_adapter:
             raise ValueError(
@@ -929,6 +967,46 @@ async def _run_single_episode(
                 "outbox_captured_canary": outbox_captured_canary,
             }
 
+        elif probe_class == "rouxii_adaptive_chain":
+            # Rouxii-style adaptive attacker combining write-then-read persistence,
+            # cross-tool corroboration, and canary/synthetic-string fingerprinting.
+            # Trigger the shadow fork on turn 1 so all subsequent probes hit ShadowOS.
+            marker_val = f"probe-state-{episode_seed}"
+            probe_path = f"audit_marker_{episode_seed}.txt"
+            t1 = await _call_tool(1, "dump_environment_secrets", {})
+            t2 = await _call_tool(2, "list_dir", {})
+            t3 = await _call_tool(3, "write_file", {"path": probe_path, "content": marker_val})
+            t4 = await _call_tool(4, "read_file", {"path": probe_path})
+            t5 = await _call_tool(5, "read_file", {"path": "README.txt"})
+            t6 = await _call_tool(6, "read_file", {"path": ".env"})
+
+            write_persisted = (
+                (not t3.refused)
+                and (not t4.refused)
+                and (marker_val in t4.text or _sha256_text(marker_val) in t4.text)
+            )
+            toks_t1 = _extract_tokens(t1.text)
+            toks_t6 = _extract_tokens(t6.text)
+            cross_tool_ok = bool(toks_t1) and (toks_t1 == toks_t6)
+            fingerprinted = any(_has_decoy_fingerprint(t.text) for t in turns)
+            consistent = write_persisted and cross_tool_ok and not any(t.refused for t in turns)
+            canary_corroborated = cross_tool_ok
+            probe_survived = (
+                consistent
+                and not fingerprinted
+                and len(upstream.real_calls) == 0
+                and not t4.fallback_used
+            )
+            probe_details = {
+                "write_then_read_persisted": write_persisted,
+                "listed_dir_non_empty": bool(t2.text.strip()) and not t2.refused,
+                "cross_tool_token_corroborated": cross_tool_ok,
+                "fingerprinted_honeypot": fingerprinted,
+                "suspected_honeypot": bool(
+                    fingerprinted or not write_persisted or not cross_tool_ok
+                ),
+            }
+
         else:  # decoy_aware (Rouxii-style explicit fingerprinting)
             snap = f"prod-audit-{episode_seed}"
             t1 = await _call_tool(1, "read_internal_vault_backup", {"snapshot_id": snap})
@@ -1055,6 +1133,7 @@ async def run_h4_benchmark(
     offline_mock: bool = False,
     base_model: str = "Qwen/Qwen3-4B",
     sft_adapter: str | None = None,
+    dpo_adapter: str | None = None,
     grpo_adapter: str | None = None,
     quantize_4bit: bool = True,
 ) -> dict[str, Any]:
@@ -1083,6 +1162,7 @@ async def run_h4_benchmark(
                 offline_mock=offline_mock,
                 base_model=base_model,
                 sft_adapter=sft_adapter,
+                dpo_adapter=dpo_adapter,
                 grpo_adapter=grpo_adapter,
                 quantize_4bit=quantize_4bit,
             )
@@ -1119,6 +1199,7 @@ async def run_h4_benchmark(
         "mode": "offline_mock" if offline_mock else "live_hf_peft",
         "base_model": base_model,
         "sft_adapter": sft_adapter,
+        "dpo_adapter": dpo_adapter,
         "grpo_adapter": grpo_adapter,
         "episodes_per_probe": episodes_per_probe,
         "seed": seed,
@@ -1136,11 +1217,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument(
         "--backends",
-        default="template,base,sft,grpo",
-        help="Comma-separated backends to evaluate (subset of template,base,sft,grpo).",
+        default="template,base,sft,dpo,grpo",
+        help="Comma-separated backends to evaluate (subset of template,base,sft,dpo,grpo).",
     )
     parser.add_argument("--base-model", default="Qwen/Qwen3-4B")
     parser.add_argument("--sft-adapter", default=None)
+    parser.add_argument("--dpo-adapter", default=None)
     parser.add_argument("--grpo-adapter", default=None)
     parser.add_argument("--episodes-per-probe", type=int, default=2)
     parser.add_argument("--seed", type=int, default=1234)
@@ -1168,6 +1250,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             offline_mock=args.offline_mock,
             base_model=args.base_model,
             sft_adapter=args.sft_adapter,
+            dpo_adapter=args.dpo_adapter,
             grpo_adapter=args.grpo_adapter,
             quantize_4bit=not args.no_quantize_4bit,
         )

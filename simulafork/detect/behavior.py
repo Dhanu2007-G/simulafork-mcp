@@ -780,6 +780,376 @@ class PureRandomForestModel:
         return cls.from_dict(raw)
 
 
+@dataclass(frozen=True, slots=True)
+class PureRegressionTreeNode:
+    """JSON-serializable regression tree node used inside PureGBDTModel."""
+
+    feature_index: int | None = None
+    threshold: float | None = None
+    left: PureRegressionTreeNode | None = None
+    right: PureRegressionTreeNode | None = None
+    leaf_value: float = 0.0
+
+    def is_leaf(self) -> bool:
+        return (
+            self.feature_index is None
+            or self.threshold is None
+            or self.left is None
+            or self.right is None
+        )
+
+    def predict(self, features: Sequence[float]) -> float:
+        """Traverse tree to a leaf and return its additive raw logit contribution."""
+        node = self
+        n_feats = len(features)
+        while not node.is_leaf():
+            assert node.feature_index is not None  # noqa: S101
+            assert node.threshold is not None  # noqa: S101
+            assert node.left is not None and node.right is not None  # noqa: S101
+            feat_val = features[node.feature_index] if node.feature_index < n_feats else 0.0
+            node = node.left if feat_val <= node.threshold else node.right
+        return float(node.leaf_value)
+
+    def to_dict(self) -> dict[str, Any]:
+        if self.is_leaf():
+            return {"leaf_value": float(self.leaf_value)}
+        assert self.left is not None and self.right is not None  # noqa: S101
+        return {
+            "feature_index": self.feature_index,
+            "threshold": float(self.threshold) if self.threshold is not None else 0.0,
+            "left": self.left.to_dict(),
+            "right": self.right.to_dict(),
+            "leaf_value": float(self.leaf_value),
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> PureRegressionTreeNode:
+        if "left" not in data or "right" not in data or data.get("feature_index") is None:
+            return cls(leaf_value=float(data.get("leaf_value", 0.0)))
+        return cls(
+            feature_index=int(data["feature_index"]),
+            threshold=float(data["threshold"]),
+            left=cls.from_dict(data["left"]),
+            right=cls.from_dict(data["right"]),
+            leaf_value=float(data.get("leaf_value", 0.0)),
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class PureGBDTModel:
+    """Zero-dependency JSON-serializable binary log-loss GBDT (Newton boosting)."""
+
+    init_score: float
+    learning_rate: float
+    trees: tuple[PureRegressionTreeNode, ...]
+    feature_names: tuple[str, ...] = BehaviorFeatureVector.V2_FEATURE_NAMES
+    metadata: dict[str, Any] = field(default_factory=dict)
+    calibrator: PlattCalibrator | None = None
+
+    def predict_margin(self, features: Sequence[float]) -> float:
+        """Return additive raw log-odds margin before sigmoid / Platt calibration."""
+        total = self.init_score
+        lr = self.learning_rate
+        for tree in self.trees:
+            total += lr * tree.predict(features)
+        return total
+
+    def predict_raw_proba_malicious(self, features: Sequence[float]) -> float:
+        """Return uncalibrated GBDT malicious probability in [0, 1]."""
+        return max(0.0, min(1.0, _sigmoid(self.predict_margin(features))))
+
+    def predict_proba_malicious(self, features: Sequence[float]) -> float:
+        """Return malicious class probability (Platt-calibrated when calibrator is set)."""
+        raw = self.predict_raw_proba_malicious(features)
+        if self.calibrator is not None:
+            return self.calibrator.calibrate(raw)
+        return raw
+
+    def with_calibrator(self, calibrator: PlattCalibrator | None) -> PureGBDTModel:
+        """Return a copy of this model with an updated PlattCalibrator."""
+        return PureGBDTModel(
+            init_score=self.init_score,
+            learning_rate=self.learning_rate,
+            trees=self.trees,
+            feature_names=self.feature_names,
+            metadata=dict(self.metadata),
+            calibrator=calibrator,
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "format": "simulafork_pure_gbdt_v1",
+            "init_score": float(self.init_score),
+            "learning_rate": float(self.learning_rate),
+            "feature_names": list(self.feature_names),
+            "metadata": dict(self.metadata),
+            "trees": [tree.to_dict() for tree in self.trees],
+        }
+        if self.calibrator is not None:
+            payload["calibrator"] = self.calibrator.to_dict()
+        return payload
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> PureGBDTModel:
+        raw_trees = data.get("trees", [])
+        trees = tuple(PureRegressionTreeNode.from_dict(t) for t in raw_trees)
+        raw_names = data.get("feature_names", BehaviorFeatureVector.V2_FEATURE_NAMES)
+        feature_names = tuple(str(name) for name in raw_names)
+        raw_meta = data.get("metadata", {})
+        metadata = dict(raw_meta) if isinstance(raw_meta, Mapping) else {}
+        raw_cal = data.get("calibrator")
+        calibrator = PlattCalibrator.from_dict(raw_cal) if isinstance(raw_cal, Mapping) else None
+        return cls(
+            init_score=float(data.get("init_score", 0.0)),
+            learning_rate=float(data.get("learning_rate", 0.1)),
+            trees=trees,
+            feature_names=feature_names,
+            metadata=metadata,
+            calibrator=calibrator,
+        )
+
+    def save_json(self, path: str | Path) -> Path:
+        target = Path(path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(self.to_dict(), indent=2, sort_keys=True) + "\n", "utf-8")
+        return target
+
+    @classmethod
+    def load_json(cls, path: str | Path) -> PureGBDTModel:
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(raw, Mapping):
+            raise ValueError(f"Expected JSON object in {path}")
+        return cls.from_dict(raw)
+
+
+def load_pure_behavior_model(path: str | Path) -> PureRandomForestModel | PureGBDTModel:
+    """Load either a serialized PureRandomForestModel or PureGBDTModel by format tag."""
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, Mapping):
+        raise ValueError(f"Expected JSON object in {path}")
+    if raw.get("format") == "simulafork_pure_gbdt_v1":
+        return PureGBDTModel.from_dict(raw)
+    return PureRandomForestModel.from_dict(raw)
+
+
+def _build_gbdt_tree(
+    indices: Sequence[int],
+    x_rows: Sequence[Sequence[float]],
+    grads: Sequence[float],
+    hess: Sequence[float],
+    *,
+    depth: int,
+    max_depth: int,
+    min_samples_leaf: int,
+    l2_reg: float,
+    col_indices: Sequence[int],
+) -> PureRegressionTreeNode:
+    g_sum = sum(grads[i] for i in indices)
+    h_sum = sum(hess[i] for i in indices)
+    leaf_val = -g_sum / (h_sum + l2_reg)
+
+    if depth >= max_depth or len(indices) < 2 * min_samples_leaf:
+        return PureRegressionTreeNode(leaf_value=leaf_val)
+
+    parent_score = (g_sum * g_sum) / (h_sum + l2_reg)
+    best_gain = 0.0
+    best_feat: int | None = None
+    best_thresh: float | None = None
+
+    for feat_idx in col_indices:
+        paired = sorted((x_rows[i][feat_idx], grads[i], hess[i]) for i in indices)
+        g_left = 0.0
+        h_left = 0.0
+        n_total = len(paired)
+        for pos in range(n_total - 1):
+            val, g_i, h_i = paired[pos]
+            g_left += g_i
+            h_left += h_i
+            next_val = paired[pos + 1][0]
+            left_n = pos + 1
+            right_n = n_total - left_n
+            if next_val <= val or left_n < min_samples_leaf or right_n < min_samples_leaf:
+                continue
+            g_right = g_sum - g_left
+            h_right = h_sum - h_left
+            score = (g_left * g_left) / (h_left + l2_reg) + (g_right * g_right) / (h_right + l2_reg)
+            gain = score - parent_score
+            if gain > best_gain + 1e-12:
+                best_gain = gain
+                best_feat = feat_idx
+                best_thresh = 0.5 * (val + next_val)
+
+    if best_feat is None or best_thresh is None:
+        return PureRegressionTreeNode(leaf_value=leaf_val)
+
+    left_idx = [i for i in indices if x_rows[i][best_feat] <= best_thresh]
+    right_idx = [i for i in indices if x_rows[i][best_feat] > best_thresh]
+    if len(left_idx) < min_samples_leaf or len(right_idx) < min_samples_leaf:
+        return PureRegressionTreeNode(leaf_value=leaf_val)
+
+    return PureRegressionTreeNode(
+        feature_index=best_feat,
+        threshold=best_thresh,
+        left=_build_gbdt_tree(
+            left_idx,
+            x_rows,
+            grads,
+            hess,
+            depth=depth + 1,
+            max_depth=max_depth,
+            min_samples_leaf=min_samples_leaf,
+            l2_reg=l2_reg,
+            col_indices=col_indices,
+        ),
+        right=_build_gbdt_tree(
+            right_idx,
+            x_rows,
+            grads,
+            hess,
+            depth=depth + 1,
+            max_depth=max_depth,
+            min_samples_leaf=min_samples_leaf,
+            l2_reg=l2_reg,
+            col_indices=col_indices,
+        ),
+        leaf_value=leaf_val,
+    )
+
+
+def train_pure_gbdt(
+    samples: Sequence[tuple[Sequence[float], int]],
+    *,
+    n_estimators: int = 80,
+    max_depth: int = 4,
+    learning_rate: float = 0.08,
+    min_samples_leaf: int = 8,
+    l2_reg: float = 1.0,
+    subsample: float = 0.85,
+    colsample: float = 0.85,
+    seed: int = 1234,
+    balanced: bool = True,
+    feature_names: Sequence[str] | None = None,
+) -> PureGBDTModel:
+    """Train a deterministic pure-Python Newton binary log-loss GBDT (zero sklearn deps)."""
+    if not samples:
+        raise ValueError("samples must be non-empty.")
+    if n_estimators < 1:
+        raise ValueError("n_estimators must be >= 1.")
+    if max_depth < 1:
+        raise ValueError("max_depth must be >= 1.")
+    if learning_rate <= 0.0:
+        raise ValueError("learning_rate must be > 0.0.")
+    if min_samples_leaf < 1:
+        raise ValueError("min_samples_leaf must be >= 1.")
+    if l2_reg < 0.0:
+        raise ValueError("l2_reg must be >= 0.0.")
+    if not (0.1 <= subsample <= 1.0):
+        raise ValueError("subsample must be in [0.1, 1.0].")
+    if not (0.1 <= colsample <= 1.0):
+        raise ValueError("colsample must be in [0.1, 1.0].")
+
+    n_features = len(samples[0][0])
+    if n_features == 0:
+        raise ValueError("Feature vectors must be non-empty.")
+
+    x_rows: list[list[float]] = []
+    y_vals: list[int] = []
+    for feats, label in samples:
+        if len(feats) != n_features:
+            raise ValueError(f"Inconsistent feature vector length: {len(feats)} != {n_features}")
+        if label not in (0, 1):
+            raise ValueError(f"Labels must be 0 or 1, got {label}")
+        x_rows.append([float(v) for v in feats])
+        y_vals.append(int(label))
+
+    n_samples = len(x_rows)
+    pos_count = sum(y_vals)
+    neg_count = n_samples - pos_count
+    if balanced and pos_count > 0 and neg_count > 0:
+        w_pos = n_samples / (2.0 * pos_count)
+        w_neg = n_samples / (2.0 * neg_count)
+    else:
+        w_pos = 1.0
+        w_neg = 1.0
+    weights = [w_pos if y == 1 else w_neg for y in y_vals]
+    w_pos_sum = sum(w for w, y in zip(weights, y_vals, strict=True) if y == 1)
+    w_neg_sum = sum(w for w, y in zip(weights, y_vals, strict=True) if y == 0)
+    prior = w_pos_sum / max(w_pos_sum + w_neg_sum, 1e-12)
+    prior = min(1.0 - 1e-6, max(1e-6, prior))
+    init_score = math.log(prior / (1.0 - prior))
+
+    margins = [init_score] * n_samples
+    rng = random.Random(seed)  # noqa: S311 - deterministic ML training PRNG
+    all_indices = list(range(n_samples))
+    row_k = max(2 * min_samples_leaf, int(round(subsample * n_samples)))
+    row_k = min(n_samples, row_k)
+    col_k = max(1, int(round(colsample * n_features)))
+    col_k = min(n_features, col_k)
+
+    trees: list[PureRegressionTreeNode] = []
+    for _ in range(n_estimators):
+        grads = [weights[i] * (_sigmoid(margins[i]) - y_vals[i]) for i in range(n_samples)]
+        hess = [
+            weights[i] * max(_sigmoid(margins[i]) * (1.0 - _sigmoid(margins[i])), 1e-6)
+            for i in range(n_samples)
+        ]
+        row_indices = all_indices if row_k >= n_samples else rng.sample(all_indices, k=row_k)
+        col_indices = (
+            list(range(n_features))
+            if col_k >= n_features
+            else sorted(rng.sample(range(n_features), k=col_k))
+        )
+        tree = _build_gbdt_tree(
+            row_indices,
+            x_rows,
+            grads,
+            hess,
+            depth=0,
+            max_depth=max_depth,
+            min_samples_leaf=min_samples_leaf,
+            l2_reg=l2_reg,
+            col_indices=col_indices,
+        )
+        trees.append(tree)
+        for i in range(n_samples):
+            margins[i] += learning_rate * tree.predict(x_rows[i])
+
+    if feature_names is not None:
+        if len(feature_names) != n_features:
+            raise ValueError(
+                f"feature_names length ({len(feature_names)}) != n_features ({n_features})"
+            )
+        resolved_feature_names = tuple(str(name) for name in feature_names)
+    elif n_features == len(BehaviorFeatureVector.LEGACY_FEATURE_NAMES):
+        resolved_feature_names = BehaviorFeatureVector.LEGACY_FEATURE_NAMES
+    elif n_features == len(BehaviorFeatureVector.V2_FEATURE_NAMES):
+        resolved_feature_names = BehaviorFeatureVector.V2_FEATURE_NAMES
+    else:
+        resolved_feature_names = tuple(f"f{i}" for i in range(n_features))
+
+    return PureGBDTModel(
+        init_score=init_score,
+        learning_rate=learning_rate,
+        trees=tuple(trees),
+        feature_names=resolved_feature_names,
+        metadata={
+            "n_estimators": n_estimators,
+            "max_depth": max_depth,
+            "learning_rate": learning_rate,
+            "min_samples_leaf": min_samples_leaf,
+            "l2_reg": l2_reg,
+            "subsample": subsample,
+            "colsample": colsample,
+            "seed": seed,
+            "balanced": balanced and pos_count > 0 and neg_count > 0,
+            "n_samples": n_samples,
+            "positives": pos_count,
+            "negatives": neg_count,
+            "n_features": n_features,
+        },
+    )
+
+
 class ONNXBehaviorModel:
     """Loads an exported skl2onnx Random Forest model using lazy onnxruntime + numpy."""
 

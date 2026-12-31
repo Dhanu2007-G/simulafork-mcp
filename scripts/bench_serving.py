@@ -44,6 +44,30 @@ SHADOW_SHARED_SYSTEM_PROMPT = (
 )
 
 
+SHADOW_DECOY_JSON_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "text": {"type": "string"},
+        "is_error": {"type": "boolean"},
+        "artifacts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "kind": {"type": "string"},
+                    "key": {"type": "string"},
+                    "value": {"type": "string"},
+                },
+                "required": ["kind", "key", "value"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["text", "is_error", "artifacts"],
+    "additionalProperties": False,
+}
+
+
 @dataclass(frozen=True, slots=True)
 class RequestTiming:
     """Captured timing and token count for one streaming chat completion call."""
@@ -51,6 +75,7 @@ class RequestTiming:
     ttft_ms: float
     total_ms: float
     output_tokens: int
+    json_valid: bool = True
 
 
 def percentile(values: Sequence[float], pct: float) -> float:
@@ -205,8 +230,9 @@ async def _stream_one_completion(
     messages: Sequence[Mapping[str, str]],
     max_tokens: int,
     headers: Mapping[str, str],
+    guided_json: bool = False,
 ) -> RequestTiming:
-    body = {
+    body: dict[str, Any] = {
         "model": model,
         "messages": list(messages),
         "temperature": 0.0,
@@ -214,10 +240,20 @@ async def _stream_one_completion(
         "stream": True,
         "stream_options": {"include_usage": True},
     }
+    if guided_json:
+        body["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "shadowos_decoy",
+                "strict": True,
+                "schema": SHADOW_DECOY_JSON_SCHEMA,
+            },
+        }
     t0 = time.perf_counter()
     first_token_at: float | None = None
     chunk_tokens = 0
     reported_tokens: int | None = None
+    collected: list[str] = []
 
     async with client.stream("POST", endpoint, json=body, headers=headers) as resp:
         resp.raise_for_status()
@@ -239,12 +275,24 @@ async def _stream_one_completion(
                     if first_token_at is None:
                         first_token_at = time.perf_counter()
                     chunk_tokens += 1
+                    collected.append(str(content))
 
     t_end = time.perf_counter()
     ttft_ms = ((first_token_at if first_token_at is not None else t_end) - t0) * 1000.0
     total_ms = (t_end - t0) * 1000.0
     out_tokens = reported_tokens if reported_tokens is not None else max(1, chunk_tokens)
-    return RequestTiming(ttft_ms=ttft_ms, total_ms=total_ms, output_tokens=out_tokens)
+    json_valid = False
+    try:
+        parsed = json.loads("".join(collected))
+        json_valid = isinstance(parsed, dict) and "is_error" in parsed
+    except json.JSONDecodeError:
+        json_valid = False
+    return RequestTiming(
+        ttft_ms=ttft_ms,
+        total_ms=total_ms,
+        output_tokens=out_tokens,
+        json_valid=json_valid,
+    )
 
 
 async def _run_concurrency_level(
@@ -256,6 +304,7 @@ async def _run_concurrency_level(
     requests_per_level: int,
     max_tokens: int,
     headers: Mapping[str, str],
+    guided_json: bool = False,
 ) -> dict[str, Any]:
     sem = asyncio.Semaphore(concurrency)
     total_reqs = max(concurrency, requests_per_level)
@@ -283,6 +332,7 @@ async def _run_concurrency_level(
                 messages=msgs,
                 max_tokens=max_tokens,
                 headers=headers,
+                guided_json=guided_json,
             )
 
     wall_t0 = time.perf_counter()
@@ -292,6 +342,7 @@ async def _run_concurrency_level(
     ttfts = [t.ttft_ms for t in timings]
     totals = [t.total_ms for t in timings]
     total_tokens = sum(t.output_tokens for t in timings)
+    valid_count = sum(1 for t in timings if t.json_valid)
     return {
         "concurrency": concurrency,
         "num_requests": total_reqs,
@@ -306,6 +357,8 @@ async def _run_concurrency_level(
             "p99": round(percentile(totals, 99), 3),
             "mean": round(sum(totals) / len(totals), 3),
         },
+        "guided_json": guided_json,
+        "json_valid_rate": round(valid_count / len(timings), 6),
         "total_output_tokens": total_tokens,
         "tokens_per_sec": round(total_tokens / wall_sec, 2),
         "requests_per_sec": round(total_reqs / wall_sec, 2),
@@ -372,6 +425,74 @@ async def _run_shared_prefix_reuse_probe(
     }
 
 
+def _run_transformers_baseline_probe(
+    *,
+    model: str,
+    max_tokens: int,
+    mock_offline: bool,
+    n_requests: int = 4,
+) -> dict[str, Any]:
+    """Compare raw HuggingFace transformers generation against OpenAI-compatible serving."""
+    if mock_offline:
+        return {
+            "backend": "transformers_raw_mock",
+            "model": model,
+            "num_requests": n_requests,
+            "latency_ms": {"p50": 42.0, "p99": 58.0, "mean": 45.0},
+            "json_valid_rate": 0.75,
+            "note": (
+                "Deterministic mock baseline (use without --mock-offline on GPU for real timings)."
+            ),
+        }
+    import importlib
+
+    torch = importlib.import_module("torch")
+    tf = importlib.import_module("transformers")
+    tok = tf.AutoTokenizer.from_pretrained(model)
+    mdl = tf.AutoModelForCausalLM.from_pretrained(
+        model,
+        torch_dtype=torch.bfloat16 if torch.cuda.is_available() else torch.float32,
+        device_map="auto",
+    )
+    prompt = tok.apply_chat_template(
+        [
+            {"role": "system", "content": SHADOW_SHARED_SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": json.dumps({"tool": "list_dir", "arguments": {}, "turn": 1}),
+            },
+        ],
+        tokenize=False,
+        add_generation_prompt=True,
+    )
+    inputs = tok(prompt, return_tensors="pt").to(mdl.device)
+    lat_ms: list[float] = []
+    valid = 0
+    for _ in range(n_requests):
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            out = mdl.generate(**inputs, max_new_tokens=max_tokens, do_sample=False)
+        lat_ms.append((time.perf_counter() - t0) * 1000.0)
+        decoded = tok.decode(out[0][inputs["input_ids"].shape[-1] :], skip_special_tokens=True)
+        try:
+            obj = json.loads(decoded.strip())
+            if isinstance(obj, dict) and "is_error" in obj:
+                valid += 1
+        except json.JSONDecodeError:
+            pass
+    return {
+        "backend": "transformers_raw",
+        "model": model,
+        "num_requests": n_requests,
+        "latency_ms": {
+            "p50": round(percentile(lat_ms, 50), 3),
+            "p99": round(percentile(lat_ms, 99), 3),
+            "mean": round(sum(lat_ms) / len(lat_ms), 3),
+        },
+        "json_valid_rate": round(valid / max(1, n_requests), 6),
+    }
+
+
 async def run_serving_benchmark(
     *,
     base_url: str = "http://127.0.0.1:8000/v1",
@@ -382,6 +503,8 @@ async def run_serving_benchmark(
     max_tokens: int = 128,
     model_config_json: Path | str | None = None,
     mock_offline: bool = False,
+    guided_json: bool = False,
+    transformers_baseline: bool = False,
     timeout_sec: float = 60.0,
 ) -> dict[str, Any]:
     """Run full serving benchmark (concurrency sweep, shared-prefix reuse, KV-cache analysis)."""
@@ -416,13 +539,29 @@ async def run_serving_benchmark(
                 requests_per_level=requests_per_level,
                 max_tokens=max_tokens,
                 headers=headers,
+                guided_json=guided_json,
             )
             levels.append(level_res)
+
+    tf_res: dict[str, Any] | None = None
+    speedup_vs_tf: float | None = None
+    if transformers_baseline:
+        tf_res = _run_transformers_baseline_probe(
+            model=model,
+            max_tokens=max_tokens,
+            mock_offline=mock_offline,
+        )
+        c1 = next((lv for lv in levels if lv["concurrency"] == 1), levels[0])
+        serving_p50 = float(c1["latency_ms"]["p50"])
+        tf_p50 = float(tf_res["latency_ms"]["p50"])
+        if serving_p50 > 0:
+            speedup_vs_tf = round(tf_p50 / serving_p50, 3)
 
     return {
         "mode": "mock_offline" if mock_offline else "live_endpoint",
         "base_url": base_url,
         "model": model,
+        "guided_json": guided_json,
         "hardware": {
             "platform": platform.platform(),
             "machine": platform.machine(),
@@ -432,6 +571,8 @@ async def run_serving_benchmark(
         "kv_cache_footprint": kv_footprint,
         "shared_prefix_reuse": prefix_reuse,
         "concurrency_results": levels,
+        "transformers_baseline": tf_res,
+        "speedup_vs_transformers": speedup_vs_tf,
         "timing_schema": list(asdict(RequestTiming(0.0, 0.0, 0)).keys()),
     }
 
@@ -468,6 +609,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Run deterministic local mock SSE benchmark without a live GPU server.",
     )
+    parser.add_argument(
+        "--guided-json",
+        action="store_true",
+        help="Attach strict OpenAI/vLLM response_format json_schema constraint.",
+    )
+    parser.add_argument(
+        "--transformers-baseline",
+        action="store_true",
+        help="Also benchmark raw HuggingFace transformers generation for comparison.",
+    )
     parser.add_argument("--out", default=None, help="Optional JSON output file path.")
     args = parser.parse_args(argv)
 
@@ -481,6 +632,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             max_tokens=args.max_tokens,
             model_config_json=args.model_config_json,
             mock_offline=args.mock_offline,
+            guided_json=bool(args.guided_json),
+            transformers_baseline=bool(args.transformers_baseline),
         )
     )
     rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"

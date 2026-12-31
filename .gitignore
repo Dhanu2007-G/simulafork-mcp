@@ -31,7 +31,10 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
-data/
+data/*
+!data/external/
+!data/external/mcptox/
+!data/external/mcptox/**
 .llm_cache/
 .DS_Store
 *.db

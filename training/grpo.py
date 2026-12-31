@@ -300,8 +300,36 @@ def run_grpo(cfg: GRPOConfigSpec) -> dict[str, Any]:
 
     out_dir = Path(cfg.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    curve_path = out_dir / "training_curve.jsonl"
 
     import inspect
+
+    from transformers import TrainerCallback  # type: ignore[import-not-found]
+
+    class _GRPOCurveLogger(TrainerCallback):  # type: ignore[misc]
+        """Persist per-logging-step loss, KL, reward, schema, and ledger curves."""
+
+        def on_log(self, args: Any, state: Any, control: Any, logs: Any = None, **kw: Any) -> None:
+            del args, control, kw
+            if not isinstance(logs, dict):
+                return
+            entry = {
+                "step": int(getattr(state, "global_step", 0)),
+                "loss": logs.get("loss"),
+                "kl": logs.get("kl"),
+                "reward_mean": logs.get("reward", logs.get("rewards/mean")),
+                "json_valid_rate": logs.get(
+                    "rewards/schema_validity_reward/mean",
+                    logs.get("rewards/hard_gated_schema_reward/mean"),
+                ),
+                "ledger_consistent_rate": logs.get(
+                    "rewards/ledger_consistency_reward/mean",
+                    logs.get("rewards/corroboration_reward/mean"),
+                ),
+                "log_raw": {k: float(v) for k, v in logs.items() if isinstance(v, (int, float))},
+            }
+            with curve_path.open("a", encoding="utf-8") as cf:
+                cf.write(json.dumps(entry, sort_keys=True) + "\n")
 
     raw_grpo_kwargs: dict[str, Any] = {
         "output_dir": str(out_dir),
@@ -335,6 +363,7 @@ def run_grpo(cfg: GRPOConfigSpec) -> dict[str, Any]:
         reward_funcs=reward_funcs,
         args=grpo_args,
         train_dataset=train_ds,
+        callbacks=[_GRPOCurveLogger()],
     )
 
     resume_ckpt = cfg.resume_from_checkpoint or _find_latest_checkpoint(out_dir)
@@ -351,8 +380,10 @@ def run_grpo(cfg: GRPOConfigSpec) -> dict[str, Any]:
         "loss_type": cfg.loss_type,
         "beta": cfg.beta,
         "hard_gate": cfg.hard_gate,
+        "seed": cfg.seed,
         "output_dir": str(out_dir),
         "final_adapter_dir": str(adapter_dir),
+        "training_curve_path": str(curve_path),
         "reward_func_names": [fn.__name__ for fn in reward_funcs],
         "global_step": int(getattr(train_result, "global_step", 0)),
         "training_loss": float(getattr(train_result, "training_loss", 0.0)),

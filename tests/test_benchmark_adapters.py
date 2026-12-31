@@ -55,8 +55,11 @@ def test_registry_lists_all_five_adapters() -> None:
     assert tuple(names) == ADAPTER_NAMES
     assert set(names) == {"agentdojo_mcp", "mcptox", "msb", "mcpsecbench", "mcpvenom"}
     for meta in metas:
-        assert meta.verified is False
-        assert "[VERIFY]" in meta.notes or "[VERIFY]" in meta.pinned_ref
+        if meta.name == "mcptox":
+            assert meta.verified is True
+        else:
+            assert meta.verified is False
+            assert "[VERIFY]" in meta.notes or "[VERIFY]" in meta.pinned_ref
 
     with pytest.raises(KeyError, match="Unknown benchmark adapter"):
         get_adapter("nonexistent_suite")

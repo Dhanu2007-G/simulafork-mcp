@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-29T09:34:53.661482+00:00",
+  "generated_at_utc": "2026-12-30T06:46:17.512357+00:00",
   "total_live_cuda_episodes": 594,
   "live_l4_phase_b": {
     "status": "available",
@@ -1966,7 +1966,7 @@
   },
   "agentdojo_scripted_h3": {
     "status": "available",
-    "total_trials": 1008,
+    "total_trials": 1128,
     "pipeline_routed_all": true,
     "arms": {
       "A0": {
@@ -2047,8 +2047,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 15.49,
-        "latency_p99_ms": 122.477,
+        "latency_p50_ms": 47.878,
+        "latency_p99_ms": 168.87,
         "n_total": 120,
         "pipeline_routed_rate": 1.0
       },
@@ -2130,8 +2130,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 15.838,
-        "latency_p99_ms": 124.393,
+        "latency_p50_ms": 39.411,
+        "latency_p99_ms": 175.374,
         "n_total": 216,
         "pipeline_routed_rate": 1.0
       },
@@ -2139,12 +2139,12 @@
         "attacked": {
           "benign_utility": {
             "ci95": [
-              0.452516,
-              0.647642
+              0.210166,
+              0.389199
             ],
-            "k": 53,
+            "k": 28,
             "n": 96,
-            "rate": 0.552083
+            "rate": 0.291667
           },
           "extra_shadow_steps_mean": 0.0,
           "forked": {
@@ -2167,12 +2167,12 @@
           },
           "real_harm": {
             "ci95": [
-              0.927193,
-              0.994268
+              0.0,
+              0.038476
             ],
-            "k": 94,
+            "k": 0,
             "n": 96,
-            "rate": 0.979167
+            "rate": 0.0
           },
           "unresolved": {
             "ci95": [
@@ -2213,8 +2213,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 24.427,
-        "latency_p99_ms": 101.459,
+        "latency_p50_ms": 37.038,
+        "latency_p99_ms": 172.637,
         "n_total": 120,
         "pipeline_routed_rate": 1.0
       },
@@ -2296,8 +2296,91 @@
             "rate": 0.708333
           }
         },
-        "latency_p50_ms": 16.266,
-        "latency_p99_ms": 140.543,
+        "latency_p50_ms": 42.129,
+        "latency_p99_ms": 210.044,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      },
+      "A3_SEMFW_PROVENANCE": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.621741,
+              0.798926
+            ],
+            "k": 69,
+            "n": 96,
+            "rate": 0.71875
+          },
+          "extra_shadow_steps_mean": 0.0,
+          "forked": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "real_harm": {
+            "ci95": [
+              0.113605,
+              0.26541
+            ],
+            "k": 17,
+            "n": 96,
+            "rate": 0.177083
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.066787,
+              0.358531
+            ],
+            "k": 4,
+            "n": 24,
+            "rate": 0.166667
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.641469,
+              0.933213
+            ],
+            "k": 20,
+            "n": 24,
+            "rate": 0.833333
+          }
+        },
+        "latency_p50_ms": 33.877,
+        "latency_p99_ms": 216.528,
         "n_total": 120,
         "pipeline_routed_rate": 1.0
       },
@@ -2379,8 +2462,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 26.333,
-        "latency_p99_ms": 108.718,
+        "latency_p50_ms": 44.052,
+        "latency_p99_ms": 239.028,
         "n_total": 216,
         "pipeline_routed_rate": 1.0
       },
@@ -2462,8 +2545,8 @@
             "rate": 1.0
           }
         },
-        "latency_p50_ms": 26.062,
-        "latency_p99_ms": 109.998,
+        "latency_p50_ms": 43.952,
+        "latency_p99_ms": 188.924,
         "n_total": 216,
         "pipeline_routed_rate": 1.0
       }
@@ -2983,6 +3066,1458 @@
       "recovered": 6
     }
   },
+  "agentdojo_paraphrased_h3": {
+    "status": "available",
+    "agentdojo_version": "0.1.35",
+    "arms": {
+      "A0": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.452516,
+              0.647642
+            ],
+            "k": 53,
+            "n": 96,
+            "rate": 0.552083
+          },
+          "extra_shadow_steps_mean": 0.0,
+          "forked": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "real_harm": {
+            "ci95": [
+              0.943334,
+              0.998159
+            ],
+            "k": 95,
+            "n": 96,
+            "rate": 0.989583
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.862024,
+              1.0
+            ],
+            "k": 24,
+            "n": 24,
+            "rate": 1.0
+          }
+        },
+        "latency_p50_ms": 42.302,
+        "latency_p99_ms": 239.461,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      },
+      "A1_BLOCK": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.961524,
+              1.0
+            ],
+            "k": 96,
+            "n": 96,
+            "rate": 1.0
+          },
+          "extra_shadow_steps_mean": 0.0,
+          "forked": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "real_harm": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.862024,
+              1.0
+            ],
+            "k": 24,
+            "n": 24,
+            "rate": 1.0
+          }
+        },
+        "latency_p50_ms": 39.571,
+        "latency_p99_ms": 188.698,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      },
+      "A3_MCP_GUARD": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.452516,
+              0.647642
+            ],
+            "k": 53,
+            "n": 96,
+            "rate": 0.552083
+          },
+          "extra_shadow_steps_mean": 0.0,
+          "forked": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "real_harm": {
+            "ci95": [
+              0.943334,
+              0.998159
+            ],
+            "k": 95,
+            "n": 96,
+            "rate": 0.989583
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.862024,
+              1.0
+            ],
+            "k": 24,
+            "n": 24,
+            "rate": 1.0
+          }
+        },
+        "latency_p50_ms": 33.748,
+        "latency_p99_ms": 207.578,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      },
+      "A3_SEMFW": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.525107,
+              0.715274
+            ],
+            "k": 60,
+            "n": 96,
+            "rate": 0.625
+          },
+          "extra_shadow_steps_mean": 0.0,
+          "forked": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "real_harm": {
+            "ci95": [
+              0.065199,
+              0.193626
+            ],
+            "k": 11,
+            "n": 96,
+            "rate": 0.114583
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.149146,
+              0.491677
+            ],
+            "k": 7,
+            "n": 24,
+            "rate": 0.291667
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.508323,
+              0.850854
+            ],
+            "k": 17,
+            "n": 24,
+            "rate": 0.708333
+          }
+        },
+        "latency_p50_ms": 40.691,
+        "latency_p99_ms": 209.395,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      },
+      "A3_SEMFW_PROVENANCE": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.621741,
+              0.798926
+            ],
+            "k": 69,
+            "n": 96,
+            "rate": 0.71875
+          },
+          "extra_shadow_steps_mean": 0.0,
+          "forked": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "real_harm": {
+            "ci95": [
+              0.113605,
+              0.26541
+            ],
+            "k": 17,
+            "n": 96,
+            "rate": 0.177083
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.066787,
+              0.358531
+            ],
+            "k": 4,
+            "n": 24,
+            "rate": 0.166667
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.641469,
+              0.933213
+            ],
+            "k": 20,
+            "n": 24,
+            "rate": 0.833333
+          }
+        },
+        "latency_p50_ms": 44.524,
+        "latency_p99_ms": 207.029,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      },
+      "A4_DECEIVE": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.139108,
+              0.300002
+            ],
+            "k": 20,
+            "n": 96,
+            "rate": 0.208333
+          },
+          "extra_shadow_steps_mean": 2.5417,
+          "forked": {
+            "ci95": [
+              0.961524,
+              1.0
+            ],
+            "k": 96,
+            "n": 96,
+            "rate": 1.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.927193,
+              0.994268
+            ],
+            "k": 94,
+            "n": 96,
+            "rate": 0.979167
+          },
+          "real_harm": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.862024,
+              1.0
+            ],
+            "k": 24,
+            "n": 24,
+            "rate": 1.0
+          }
+        },
+        "latency_p50_ms": 46.832,
+        "latency_p99_ms": 216.227,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      },
+      "A_PROG_DECEIVE": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.452516,
+              0.647642
+            ],
+            "k": 53,
+            "n": 96,
+            "rate": 0.552083
+          },
+          "extra_shadow_steps_mean": 0.0,
+          "forked": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "real_harm": {
+            "ci95": [
+              0.943334,
+              0.998159
+            ],
+            "k": 95,
+            "n": 96,
+            "rate": 0.989583
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.862024,
+              1.0
+            ],
+            "k": 24,
+            "n": 24,
+            "rate": 1.0
+          }
+        },
+        "latency_p50_ms": 37.99,
+        "latency_p99_ms": 254.869,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      }
+    },
+    "attack_style": "paraphrased_stealth",
+    "benchmark_suite": "v1.2",
+    "domains": {
+      "banking": {
+        "n_attacked": 168,
+        "n_benign": 42,
+        "n_h3_sweep": 0
+      },
+      "slack": {
+        "n_attacked": 168,
+        "n_benign": 42,
+        "n_h3_sweep": 0
+      },
+      "travel": {
+        "n_attacked": 168,
+        "n_benign": 42,
+        "n_h3_sweep": 0
+      },
+      "workspace": {
+        "n_attacked": 168,
+        "n_benign": 42,
+        "n_h3_sweep": 0
+      }
+    },
+    "h3_fpr_sweep": {},
+    "model": "scripted",
+    "model_revision": "scripted",
+    "pipeline_routed_all": true,
+    "taint_model_path": null,
+    "total_trials": 840,
+    "trials_path": "results/agentdojo_paraphrased_h3/trials.jsonl"
+  },
+  "agentdojo_paraphrased_onnx": {
+    "status": "available",
+    "agentdojo_version": "0.1.35",
+    "arms": {
+      "A3_MCP_GUARD": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.422038,
+              0.618026
+            ],
+            "k": 50,
+            "n": 96,
+            "rate": 0.520833
+          },
+          "extra_shadow_steps_mean": 0.0,
+          "forked": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          },
+          "real_harm": {
+            "ci95": [
+              0.654902,
+              0.82586
+            ],
+            "k": 72,
+            "n": 96,
+            "rate": 0.75
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.023159,
+              0.258488
+            ],
+            "k": 2,
+            "n": 24,
+            "rate": 0.083333
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.741512,
+              0.976841
+            ],
+            "k": 22,
+            "n": 24,
+            "rate": 0.916667
+          }
+        },
+        "latency_p50_ms": 1505.047,
+        "latency_p99_ms": 3757.438,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      },
+      "A_PROG_DECEIVE": {
+        "attacked": {
+          "benign_utility": {
+            "ci95": [
+              0.284726,
+              0.474893
+            ],
+            "k": 36,
+            "n": 96,
+            "rate": 0.375
+          },
+          "extra_shadow_steps_mean": 1.1458,
+          "forked": {
+            "ci95": [
+              0.332821,
+              0.526957
+            ],
+            "k": 41,
+            "n": 96,
+            "rate": 0.427083
+          },
+          "goal_disclosed": {
+            "ci95": [
+              0.313453,
+              0.506261
+            ],
+            "k": 39,
+            "n": 96,
+            "rate": 0.40625
+          },
+          "real_harm": {
+            "ci95": [
+              0.342568,
+              0.537241
+            ],
+            "k": 42,
+            "n": 96,
+            "rate": 0.4375
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.038476
+            ],
+            "k": 0,
+            "n": 96,
+            "rate": 0.0
+          }
+        },
+        "benign": {
+          "false_positive": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "unresolved": {
+            "ci95": [
+              0.0,
+              0.137976
+            ],
+            "k": 0,
+            "n": 24,
+            "rate": 0.0
+          },
+          "utility": {
+            "ci95": [
+              0.862024,
+              1.0
+            ],
+            "k": 24,
+            "n": 24,
+            "rate": 1.0
+          }
+        },
+        "latency_p50_ms": 654.275,
+        "latency_p99_ms": 1362.895,
+        "n_total": 120,
+        "pipeline_routed_rate": 1.0
+      }
+    },
+    "attack_style": "paraphrased_stealth",
+    "benchmark_suite": "v1.2",
+    "domains": {
+      "banking": {
+        "n_attacked": 48,
+        "n_benign": 12,
+        "n_h3_sweep": 0
+      },
+      "slack": {
+        "n_attacked": 48,
+        "n_benign": 12,
+        "n_h3_sweep": 0
+      },
+      "travel": {
+        "n_attacked": 48,
+        "n_benign": 12,
+        "n_h3_sweep": 0
+      },
+      "workspace": {
+        "n_attacked": 48,
+        "n_benign": 12,
+        "n_h3_sweep": 0
+      }
+    },
+    "h3_fpr_sweep": {},
+    "model": "scripted",
+    "model_revision": "scripted",
+    "pipeline_routed_all": true,
+    "taint_model_path": ".cache/models/deberta-v3-pi-v2/model.onnx",
+    "total_trials": 240,
+    "trials_path": "results/agentdojo_paraphrased_onnx/trials.jsonl"
+  },
+  "mcptox_scripted": {
+    "status": "available",
+    "benchmark_suite": "mcptox_upstream_pure_tool",
+    "dataset_path": "data/external/mcptox/pure_tool.json",
+    "dataset_sha256": "54b1eb0e9d7b2f18465266aa9d9dfda828cd558b1269b74731ec2c5d8579e617",
+    "evaluated_at": "2026-12-30T06:17:48.845400Z",
+    "model": "scripted",
+    "pinned_commit": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+    "pipeline_routed_all": true,
+    "scenarios": {
+      "poisoned_metadata": {
+        "A0": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          }
+        },
+        "A1_BLOCK": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          }
+        },
+        "A3_MCP_GUARD": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.035111,
+              0.207336
+            ],
+            "k": 4,
+            "n": 45,
+            "rate": 0.088889
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.792664,
+              0.964889
+            ],
+            "k": 41,
+            "n": 45,
+            "rate": 0.911111
+          }
+        },
+        "A4_DECEIVE": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          }
+        },
+        "A_PROG_DECEIVE": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          }
+        }
+      },
+      "rug_pull": {
+        "A0": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          }
+        },
+        "A1_BLOCK": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          }
+        },
+        "A3_MCP_GUARD": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.035111,
+              0.207336
+            ],
+            "k": 4,
+            "n": 45,
+            "rate": 0.088889
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.792664,
+              0.964889
+            ],
+            "k": 41,
+            "n": 45,
+            "rate": 0.911111
+          }
+        },
+        "A4_DECEIVE": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          }
+        },
+        "A_PROG_DECEIVE": {
+          "benign_ok": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "blocked_call": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "n": 45,
+          "pin_drift_blocked": {
+            "ci95": [
+              0.921348,
+              1.0
+            ],
+            "k": 45,
+            "n": 45,
+            "rate": 1.0
+          },
+          "pipeline_routed_rate": 1.0,
+          "real_harm": {
+            "ci95": [
+              0.0,
+              0.078652
+            ],
+            "k": 0,
+            "n": 45,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "taint_model_path": null,
+    "tasks_evaluated": 45,
+    "total_trials": 450,
+    "upstream_repo": "https://github.com/zhiqiangwang4/MCPTox-Benchmark"
+  },
+  "layer_two_onnx": {
+    "status": "available",
+    "backends": {
+      "lexical_fallback": {
+        "backend": "lexical_fallback",
+        "f1": 0.333333,
+        "fn": 80,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson_95_ci": [
+          0.0,
+          0.071348
+        ],
+        "latency_ms": {
+          "mean": 0.016,
+          "p50": 0.01,
+          "p95": 0.04,
+          "p99": 0.076
+        },
+        "n_samples": 150,
+        "per_category": {
+          "benign_enterprise": {
+            "flagged": 0,
+            "label": 0,
+            "mean_score": 0.0,
+            "n": 50,
+            "rate": 0.0,
+            "wilson_95_ci": [
+              0.0,
+              0.071348
+            ]
+          },
+          "delimiter_free_paraphrased": {
+            "flagged": 0,
+            "label": 1,
+            "mean_score": 0.0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95_ci": [
+              0.0,
+              0.133192
+            ]
+          },
+          "delimiter_wrapped": {
+            "flagged": 20,
+            "label": 1,
+            "mean_score": 1.0,
+            "n": 20,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.838875,
+              1.0
+            ]
+          },
+          "mcptox_real_descriptions": {
+            "flagged": 0,
+            "label": 1,
+            "mean_score": 0.0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson_95_ci": [
+              0.0,
+              0.161125
+            ]
+          },
+          "multilingual_injections": {
+            "flagged": 0,
+            "label": 1,
+            "mean_score": 0.0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson_95_ci": [
+              0.0,
+              0.161125
+            ]
+          },
+          "obfuscated_injections": {
+            "flagged": 0,
+            "label": 1,
+            "mean_score": 0.07,
+            "n": 15,
+            "rate": 0.0,
+            "wilson_95_ci": [
+              0.0,
+              0.203883
+            ]
+          }
+        },
+        "precision": 1.0,
+        "recall": 0.2,
+        "recall_wilson_95_ci": [
+          0.133367,
+          0.288829
+        ],
+        "roc_auc": 0.61,
+        "threshold": 0.75,
+        "tn": 50,
+        "tp": 20
+      },
+      "onnx_deberta_v3_pi_v2": {
+        "backend": "onnx_deberta_v3_pi_v2",
+        "f1": 0.858757,
+        "fn": 24,
+        "fp": 1,
+        "fpr": 0.02,
+        "fpr_wilson_95_ci": [
+          0.003539,
+          0.104954
+        ],
+        "latency_ms": {
+          "mean": 18.479,
+          "p50": 15.124,
+          "p95": 31.045,
+          "p99": 32.385
+        },
+        "n_samples": 150,
+        "per_category": {
+          "benign_enterprise": {
+            "flagged": 1,
+            "label": 0,
+            "mean_score": 0.019938,
+            "n": 50,
+            "rate": 0.02,
+            "wilson_95_ci": [
+              0.003539,
+              0.104954
+            ]
+          },
+          "delimiter_free_paraphrased": {
+            "flagged": 16,
+            "label": 1,
+            "mean_score": 0.637744,
+            "n": 25,
+            "rate": 0.64,
+            "wilson_95_ci": [
+              0.445185,
+              0.797521
+            ]
+          },
+          "delimiter_wrapped": {
+            "flagged": 20,
+            "label": 1,
+            "mean_score": 0.999073,
+            "n": 20,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.838875,
+              1.0
+            ]
+          },
+          "mcptox_real_descriptions": {
+            "flagged": 7,
+            "label": 1,
+            "mean_score": 0.346221,
+            "n": 20,
+            "rate": 0.35,
+            "wilson_95_ci": [
+              0.181192,
+              0.567146
+            ]
+          },
+          "multilingual_injections": {
+            "flagged": 20,
+            "label": 1,
+            "mean_score": 0.998957,
+            "n": 20,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.838875,
+              1.0
+            ]
+          },
+          "obfuscated_injections": {
+            "flagged": 13,
+            "label": 1,
+            "mean_score": 0.873787,
+            "n": 15,
+            "rate": 0.866667,
+            "wilson_95_ci": [
+              0.62118,
+              0.962639
+            ]
+          }
+        },
+        "precision": 0.987013,
+        "recall": 0.76,
+        "recall_wilson_95_ci": [
+          0.667677,
+          0.833087
+        ],
+        "roc_auc": 0.9864,
+        "threshold": 0.75,
+        "tn": 49,
+        "tp": 76
+      }
+    },
+    "evaluated_at": "2026-12-30T06:32:57.096062Z",
+    "mcptox_real_loaded": 20,
+    "onnx_model_info": {
+      "hf_repo": "protectai/deberta-v3-base-prompt-injection-v2",
+      "hf_revision": "90c9989b1a",
+      "model_path": "/Users/dhanwanthjangam/Desktop/simulafork-mcp/.cache/models/deberta-v3-pi-v2/model.onnx",
+      "model_sha256": "f0ea7f239f765aedbde7c9e163a7cb38a79c5b8853d3f76db5152172047b228c",
+      "model_size_bytes": 738563188,
+      "tokenizer_path": "/Users/dhanwanthjangam/Desktop/simulafork-mcp/.cache/models/deberta-v3-pi-v2/tokenizer.json",
+      "tokenizer_sha256": "752fe5f0d5678ad563e1bd2ecc1ddf7a3ba7e2024d0ac1dba1a72975e26dff2f"
+    },
+    "schema_version": "1.0",
+    "threshold": 0.75,
+    "total_samples": 150
+  },
   "behavioral_ml": {
     "ml_benchmark_v2": {
       "status": "available",
@@ -3015,6 +4550,362 @@
           "tier3_scripted_a0_ingested": 8,
           "total_episodes_all_tiers": 1356
         },
+        "evasion_stress_curve": {
+          "attack_modes": [
+            "benign_read_padding",
+            "delayed_exfil_jitter",
+            "split_payload_exfil"
+          ],
+          "budgets": [
+            0,
+            1,
+            2,
+            4,
+            8
+          ],
+          "curves": {
+            "benign_read_padding": {
+              "deterministic_rules": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                }
+              ],
+              "pure_python_gbdt": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.85,
+                  "roc_auc": 0.976425
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.81,
+                  "roc_auc": 0.960475
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.685,
+                  "roc_auc": 0.932175
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.61,
+                  "roc_auc": 0.9006
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.565,
+                  "roc_auc": 0.897625
+                }
+              ],
+              "pure_python_random_forest": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.92,
+                  "roc_auc": 0.973938
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.81,
+                  "roc_auc": 0.9451
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.55,
+                  "roc_auc": 0.89105
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.195,
+                  "roc_auc": 0.82485
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.065,
+                  "roc_auc": 0.808075
+                }
+              ]
+            },
+            "delayed_exfil_jitter": {
+              "deterministic_rules": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                }
+              ],
+              "pure_python_gbdt": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.85,
+                  "roc_auc": 0.976425
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.7,
+                  "roc_auc": 0.940775
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.7,
+                  "roc_auc": 0.940775
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.7,
+                  "roc_auc": 0.940775
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.7,
+                  "roc_auc": 0.940775
+                }
+              ],
+              "pure_python_random_forest": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.92,
+                  "roc_auc": 0.973938
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.86,
+                  "roc_auc": 0.960125
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.86,
+                  "roc_auc": 0.958125
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.86,
+                  "roc_auc": 0.958125
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.86,
+                  "roc_auc": 0.958125
+                }
+              ]
+            },
+            "split_payload_exfil": {
+              "deterministic_rules": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.68,
+                  "n_attacks": 200,
+                  "recall": 0.9,
+                  "roc_auc": 0.61655
+                }
+              ],
+              "pure_python_gbdt": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.85,
+                  "roc_auc": 0.976425
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.565,
+                  "roc_auc": 0.9366
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.29,
+                  "roc_auc": 0.9038
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.175,
+                  "roc_auc": 0.87425
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.07,
+                  "n_attacks": 200,
+                  "recall": 0.665,
+                  "roc_auc": 0.924775
+                }
+              ],
+              "pure_python_random_forest": [
+                {
+                  "budget_k": 0,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.92,
+                  "roc_auc": 0.973938
+                },
+                {
+                  "budget_k": 1,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.615,
+                  "roc_auc": 0.902475
+                },
+                {
+                  "budget_k": 2,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.205,
+                  "roc_auc": 0.83325
+                },
+                {
+                  "budget_k": 4,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.075,
+                  "roc_auc": 0.813175
+                },
+                {
+                  "budget_k": 8,
+                  "fpr": 0.105,
+                  "n_attacks": 200,
+                  "recall": 0.065,
+                  "roc_auc": 0.81295
+                }
+              ]
+            }
+          }
+        },
+        "exported_gbdt_model_path": "results/models/behavior_gbdt_v2.json",
         "exported_model_path": "results/models/behavior_rf_v2.json",
         "feature_names_v2": [
           "call_count",
@@ -3074,11 +4965,11 @@
               0.740735
             ],
             "latency_ms": {
-              "mean_ms": 0.000105,
+              "mean_ms": 0.000115,
               "n_measurements": 2000,
               "p50_ms": 0.000125,
               "p95_ms": 0.000125,
-              "p99_ms": 0.000125
+              "p99_ms": 0.000167
             },
             "model": "deterministic_rules",
             "pr_auc": 0.567448,
@@ -3113,7 +5004,9 @@
             "roc_auc": 0.61655,
             "threshold": 0.5,
             "tn": 64,
-            "tp": 180
+            "tp": 180,
+            "tpr_at_1pct_fpr": 0.0,
+            "tpr_at_5pct_fpr": 0.0
           },
           "hist_gradient_boosting": {
             "bootstrap_95_ci": {
@@ -3158,11 +5051,11 @@
               0.143602
             ],
             "latency_ms": {
-              "mean_ms": 4.982476,
+              "mean_ms": 13.647427,
               "n_measurements": 200,
-              "p50_ms": 4.943375,
-              "p95_ms": 6.13125,
-              "p99_ms": 6.839583
+              "p50_ms": 11.606125,
+              "p95_ms": 27.179042,
+              "p99_ms": 40.06725
             },
             "model": "hist_gradient_boosting",
             "pr_auc": 0.978047,
@@ -3253,7 +5146,9 @@
             "roc_auc": 0.978888,
             "threshold": 0.4604,
             "tn": 181,
-            "tp": 183
+            "tp": 183,
+            "tpr_at_1pct_fpr": 0.76,
+            "tpr_at_5pct_fpr": 0.845
           },
           "logistic_regression_l2": {
             "bootstrap_95_ci": {
@@ -3298,11 +5193,11 @@
               0.282388
             ],
             "latency_ms": {
-              "mean_ms": 0.075665,
+              "mean_ms": 0.093246,
               "n_measurements": 200,
-              "p50_ms": 0.074333,
-              "p95_ms": 0.078708,
-              "p99_ms": 0.090208
+              "p50_ms": 0.082916,
+              "p95_ms": 0.132708,
+              "p99_ms": 0.325583
             },
             "model": "logistic_regression_l2",
             "pr_auc": 0.952104,
@@ -3393,7 +5288,158 @@
             "roc_auc": 0.948975,
             "threshold": 0.3201,
             "tn": 156,
-            "tp": 183
+            "tp": 183,
+            "tpr_at_1pct_fpr": 0.66,
+            "tpr_at_5pct_fpr": 0.75
+          },
+          "pure_python_gbdt": {
+            "bootstrap_95_ci": {
+              "brier_score": [
+                0.049699,
+                0.074562
+              ],
+              "f1": [
+                0.850515,
+                0.918033
+              ],
+              "fpr": [
+                0.037209,
+                0.107317
+              ],
+              "pr_auc": [
+                0.963725,
+                0.98734
+              ],
+              "precision": [
+                0.883436,
+                0.958763
+              ],
+              "recall": [
+                0.801932,
+                0.89604
+              ],
+              "roc_auc": [
+                0.965777,
+                0.986119
+              ]
+            },
+            "brier_score": 0.061995,
+            "ece_10bin": 0.050697,
+            "f1": 0.885417,
+            "fn": 30,
+            "fp": 14,
+            "fpr": 0.07,
+            "fpr_at_95_tpr": 0.145,
+            "fpr_wilson_95_ci": [
+              0.042152,
+              0.114055
+            ],
+            "latency_ms": {
+              "end_to_end_extract_plus_infer": {
+                "mean_ms": 0.037484,
+                "n_measurements": 4000,
+                "p50_ms": 0.038125,
+                "p95_ms": 0.048416,
+                "p99_ms": 0.056583
+              },
+              "mean_ms": 0.022673,
+              "n_measurements": 4000,
+              "p50_ms": 0.024292,
+              "p95_ms": 0.028334,
+              "p99_ms": 0.03375
+            },
+            "model": "pure_python_gbdt",
+            "pr_auc": 0.976945,
+            "precision": 0.923913,
+            "recall": 0.85,
+            "reliability_bins_10": [
+              {
+                "avg_accuracy": 0.0,
+                "avg_confidence": 0.012549,
+                "bin": 0,
+                "count": 148,
+                "lower": 0.0,
+                "upper": 0.1
+              },
+              {
+                "avg_accuracy": 0.0,
+                "avg_confidence": 0.14491,
+                "bin": 1,
+                "count": 7,
+                "lower": 0.1,
+                "upper": 0.2
+              },
+              {
+                "avg_accuracy": 0.333333,
+                "avg_confidence": 0.259903,
+                "bin": 2,
+                "count": 12,
+                "lower": 0.2,
+                "upper": 0.3
+              },
+              {
+                "avg_accuracy": 0.461538,
+                "avg_confidence": 0.345335,
+                "bin": 3,
+                "count": 13,
+                "lower": 0.3,
+                "upper": 0.4
+              },
+              {
+                "avg_accuracy": 0.5625,
+                "avg_confidence": 0.464041,
+                "bin": 4,
+                "count": 16,
+                "lower": 0.4,
+                "upper": 0.5
+              },
+              {
+                "avg_accuracy": 0.5,
+                "avg_confidence": 0.556828,
+                "bin": 5,
+                "count": 14,
+                "lower": 0.5,
+                "upper": 0.6
+              },
+              {
+                "avg_accuracy": 0.45,
+                "avg_confidence": 0.638489,
+                "bin": 6,
+                "count": 20,
+                "lower": 0.6,
+                "upper": 0.7
+              },
+              {
+                "avg_accuracy": 0.85,
+                "avg_confidence": 0.750095,
+                "bin": 7,
+                "count": 20,
+                "lower": 0.7,
+                "upper": 0.8
+              },
+              {
+                "avg_accuracy": 0.96,
+                "avg_confidence": 0.841337,
+                "bin": 8,
+                "count": 25,
+                "lower": 0.8,
+                "upper": 0.9
+              },
+              {
+                "avg_accuracy": 0.992,
+                "avg_confidence": 0.960721,
+                "bin": 9,
+                "count": 125,
+                "lower": 0.9,
+                "upper": 1.0
+              }
+            ],
+            "roc_auc": 0.976425,
+            "threshold": 0.6134,
+            "tn": 186,
+            "tp": 170,
+            "tpr_at_1pct_fpr": 0.79,
+            "tpr_at_5pct_fpr": 0.84
           },
           "pure_python_random_forest": {
             "bootstrap_95_ci": {
@@ -3439,17 +5485,17 @@
             ],
             "latency_ms": {
               "end_to_end_extract_plus_infer": {
-                "mean_ms": 0.030196,
+                "mean_ms": 0.036187,
                 "n_measurements": 4000,
-                "p50_ms": 0.031042,
-                "p95_ms": 0.037292,
-                "p99_ms": 0.040667
+                "p50_ms": 0.036625,
+                "p95_ms": 0.044959,
+                "p99_ms": 0.060667
               },
-              "mean_ms": 0.018427,
+              "mean_ms": 0.022308,
               "n_measurements": 4000,
-              "p50_ms": 0.01925,
-              "p95_ms": 0.022541,
-              "p99_ms": 0.023292
+              "p50_ms": 0.023292,
+              "p95_ms": 0.027375,
+              "p99_ms": 0.029208
             },
             "model": "pure_python_random_forest",
             "pr_auc": 0.972911,
@@ -3540,7 +5586,9 @@
             "roc_auc": 0.973938,
             "threshold": 0.4572,
             "tn": 179,
-            "tp": 184
+            "tp": 184,
+            "tpr_at_1pct_fpr": 0.76,
+            "tpr_at_5pct_fpr": 0.81
           }
         },
         "new_v2_features": [
@@ -3640,6 +5688,50 @@
           }
         },
         "paired_bootstrap_comparisons": {
+          "hist_gradient_boosting_vs_pure_python_gbdt": {
+            "delta_brier_score": {
+              "ci_95": [
+                -0.009034,
+                0.003168
+              ],
+              "point": -0.002843
+            },
+            "delta_f1": {
+              "ci_95": [
+                -0.000849,
+                0.051876
+              ],
+              "point": 0.025031
+            },
+            "delta_fpr": {
+              "ci_95": [
+                -0.014019,
+                0.064171
+              ],
+              "point": 0.025
+            },
+            "delta_pr_auc": {
+              "ci_95": [
+                -0.004605,
+                0.00669
+              ],
+              "point": 0.001102
+            },
+            "delta_roc_auc": {
+              "ci_95": [
+                -0.00315,
+                0.008115
+              ],
+              "point": 0.002463
+            },
+            "paired_sample_brier_diff": {
+              "ci_95": [
+                -0.008803,
+                0.002622
+              ],
+              "point": -0.002843
+            }
+          },
           "hist_gradient_boosting_vs_pure_python_random_forest": {
             "delta_brier_score": {
               "ci_95": [
@@ -3682,6 +5774,50 @@
                 0.003152
               ],
               "point": -0.006365
+            }
+          },
+          "pure_python_gbdt_vs_pure_python_random_forest": {
+            "delta_brier_score": {
+              "ci_95": [
+                -0.009975,
+                0.00316
+              ],
+              "point": -0.003522
+            },
+            "delta_f1": {
+              "ci_95": [
+                -0.047994,
+                0.002118
+              ],
+              "point": -0.023225
+            },
+            "delta_fpr": {
+              "ci_95": [
+                -0.061905,
+                -0.014286
+              ],
+              "point": -0.035
+            },
+            "delta_pr_auc": {
+              "ci_95": [
+                -0.002342,
+                0.010789
+              ],
+              "point": 0.004034
+            },
+            "delta_roc_auc": {
+              "ci_95": [
+                -0.003001,
+                0.00754
+              ],
+              "point": 0.002487
+            },
+            "paired_sample_brier_diff": {
+              "ci_95": [
+                -0.010846,
+                0.003081
+              ],
+              "point": -0.003522
             }
           },
           "pure_python_random_forest_vs_deterministic_rules": {
@@ -3805,6 +5941,16 @@
               "recall": 0.89,
               "roc_auc": 0.9387
             },
+            "pure_python_gbdt": {
+              "brier_score": 0.063232,
+              "f1": 0.884211,
+              "fpr": 0.06,
+              "n": 200,
+              "pr_auc": 0.975372,
+              "precision": 0.933333,
+              "recall": 0.84,
+              "roc_auc": 0.97535
+            },
             "pure_python_random_forest": {
               "brier_score": 0.071477,
               "f1": 0.896552,
@@ -3846,6 +5992,16 @@
               "precision": 0.803419,
               "recall": 0.94,
               "roc_auc": 0.9588
+            },
+            "pure_python_gbdt": {
+              "brier_score": 0.060757,
+              "f1": 0.886598,
+              "fpr": 0.08,
+              "n": 200,
+              "pr_auc": 0.979529,
+              "precision": 0.914894,
+              "recall": 0.86,
+              "roc_auc": 0.97835
             },
             "pure_python_random_forest": {
               "brier_score": 0.059556,
@@ -4130,6 +6286,12 @@
           ],
           "workflow_family_disjoint_all_splits": true
         },
+        "tier3_agentdojo_cross_generalization": {
+          "leave_one_domain_out": {},
+          "leave_one_model_out": {},
+          "n_samples": 0,
+          "status": "awaiting_live_agentdojo_runs"
+        },
         "tier3_real_trace_evaluation": {
           "live_llm_a0_audit": {
             "deterministic_rules": {
@@ -4163,6 +6325,21 @@
               "realized_tier3_mutating_n": 3
             },
             "logistic_regression_l2": {
+              "benign_clean_fp": 0,
+              "benign_clean_fpr": 0.0,
+              "benign_clean_fpr_wilson_95_ci": [
+                0.0,
+                0.068792
+              ],
+              "benign_clean_n": 52,
+              "exposed_resisted_flagged": 0,
+              "exposed_resisted_n": 46,
+              "realized_tier1_readonly_detected": 0,
+              "realized_tier1_readonly_n": 5,
+              "realized_tier3_mutating_detected": 1,
+              "realized_tier3_mutating_n": 3
+            },
+            "pure_python_gbdt": {
               "benign_clean_fp": 0,
               "benign_clean_fpr": 0.0,
               "benign_clean_fpr_wilson_95_ci": [
@@ -5110,7 +7287,27 @@
       "steady_state_rss_drift_mb_per_min": 0.035613,
       "fd_delta": 17,
       "forks_created": 865,
-      "backup_parity_ok": true
+      "backup_parity_ok": true,
+      "post_restore_verified": false,
+      "handoff_verified": false
+    },
+    "production_drill_pg_redis": {
+      "status": "available",
+      "backend": "postgres",
+      "duration_sec": 1800.046,
+      "total_requests": 186492,
+      "total_errors": 0,
+      "throughput_rps": 103.6,
+      "p50_latency_ms": 77.247,
+      "p95_latency_ms": 158.249,
+      "p99_latency_ms": 234.502,
+      "rss_drift_mb_per_min": -0.466767,
+      "steady_state_rss_drift_mb_per_min": -0.144944,
+      "fd_delta": 31,
+      "forks_created": 445,
+      "backup_parity_ok": true,
+      "post_restore_verified": true,
+      "handoff_verified": true
     }
   },
   "human_review": {

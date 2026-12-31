@@ -289,6 +289,7 @@ def _start_ephemeral_uvicorn(
             port=port,
             log_config=None,
             access_log=False,
+            timeout_keep_alive=65,
         )
     )
     task = asyncio.create_task(server.serve(sockets=[sock]))
@@ -416,12 +417,20 @@ def _run_postgres_backup_and_restore(
     source_dsn: str,
     tenant_id: str,
     dump_file: Path,
+    pg_docker_container: str | None = None,
 ) -> tuple[str, str, float, float, dict[str, dict[str, Any]], bool]:
     pg_dump_bin = shutil.which("pg_dump")
     pg_restore_bin = shutil.which("pg_restore")
-    if not pg_dump_bin or not pg_restore_bin:
+    docker_bin = shutil.which("docker")
+    use_docker = bool(pg_docker_container) and (not pg_dump_bin or not pg_restore_bin)
+    if use_docker and not docker_bin:
         raise RuntimeError(
-            "PostgreSQL backup/restore drill requires 'pg_dump' and 'pg_restore' on PATH."
+            "PostgreSQL backup/restore drill requires 'pg_dump'/'pg_restore' or 'docker' on PATH."
+        )
+    if not use_docker and (not pg_dump_bin or not pg_restore_bin):
+        raise RuntimeError(
+            "PostgreSQL backup/restore drill requires 'pg_dump' and 'pg_restore' on PATH "
+            "(or pass --pg-docker-container)."
         )
 
     psycopg = importlib.import_module("psycopg")
@@ -435,21 +444,53 @@ def _run_postgres_backup_and_restore(
 
     source_digests = _postgres_table_digests(source_dsn, tenant_id=tenant_id)
 
+    parsed_src = urllib.parse.urlsplit(source_dsn)
+    pg_user = urllib.parse.unquote(parsed_src.username or "postgres")
+    pg_pass = urllib.parse.unquote(parsed_src.password or "")
+    pg_db = parsed_src.path.lstrip("/") or "postgres"
+
     t0 = time.perf_counter()
-    subprocess.run(  # noqa: S603
-        [
-            pg_dump_bin,
-            "--format=custom",
-            "--no-owner",
-            "--no-privileges",
-            "--file",
-            str(dump_file),
-            source_dsn,
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    if use_docker:
+        if docker_bin is None or pg_docker_container is None:
+            raise RuntimeError("Docker binary and container name required for docker pg_dump.")
+        dump_bytes = subprocess.run(  # noqa: S603
+            [
+                docker_bin,
+                "exec",
+                "-e",
+                f"PGPASSWORD={pg_pass}",
+                pg_docker_container,
+                "pg_dump",
+                "-U",
+                pg_user,
+                "-h",
+                "127.0.0.1",
+                "--format=custom",
+                "--no-owner",
+                "--no-privileges",
+                pg_db,
+            ],
+            check=True,
+            capture_output=True,
+        ).stdout
+        dump_file.write_bytes(dump_bytes)
+    else:
+        if pg_dump_bin is None:
+            raise RuntimeError("pg_dump binary not found on PATH.")
+        subprocess.run(  # noqa: S603
+            [
+                pg_dump_bin,
+                "--format=custom",
+                "--no-owner",
+                "--no-privileges",
+                "--file",
+                str(dump_file),
+                source_dsn,
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
     backup_ms = round((time.perf_counter() - t0) * 1000.0, 3)
 
     with psycopg.connect(admin_dsn, autocommit=True) as admin_conn, admin_conn.cursor() as cur:
@@ -457,19 +498,47 @@ def _run_postgres_backup_and_restore(
         cur.execute(sql_mod.SQL("CREATE DATABASE {}").format(sql_mod.Identifier(temp_db)))
 
     t1 = time.perf_counter()
-    subprocess.run(  # noqa: S603
-        [
-            pg_restore_bin,
-            "--no-owner",
-            "--no-privileges",
-            "--dbname",
-            restored_dsn,
-            str(dump_file),
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    if use_docker:
+        if docker_bin is None or pg_docker_container is None:
+            raise RuntimeError("Docker binary and container name required for docker pg_restore.")
+        subprocess.run(  # noqa: S603
+            [
+                docker_bin,
+                "exec",
+                "-i",
+                "-e",
+                f"PGPASSWORD={pg_pass}",
+                pg_docker_container,
+                "pg_restore",
+                "-U",
+                pg_user,
+                "-h",
+                "127.0.0.1",
+                "--no-owner",
+                "--no-privileges",
+                "--dbname",
+                temp_db,
+            ],
+            input=dump_file.read_bytes(),
+            check=True,
+            capture_output=True,
+        )
+    else:
+        if pg_restore_bin is None:
+            raise RuntimeError("pg_restore binary not found on PATH.")
+        subprocess.run(  # noqa: S603
+            [
+                pg_restore_bin,
+                "--no-owner",
+                "--no-privileges",
+                "--dbname",
+                restored_dsn,
+                str(dump_file),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
     restore_ms = round((time.perf_counter() - t1) * 1000.0, 3)
 
     restored_digests = _postgres_table_digests(restored_dsn, tenant_id=tenant_id)
@@ -498,14 +567,24 @@ async def run_soak_and_backup_drill(
     concurrency: int = 16,
     sample_interval_sec: float | None = None,
     pg_dsn: str | None = None,
+    redis_url: str | None = None,
+    replicas: int = 1,
+    pg_docker_container: str | None = None,
     quick: bool = False,
 ) -> dict[str, Any]:
     """Run sustained paced HTTP/DECEIVE soak and backup/restore DR parity drill."""
-    if duration_sec <= 0 or concurrency < 1:
-        raise ValueError("duration_sec must be > 0 and concurrency must be >= 1.")
+    if duration_sec <= 0 or concurrency < 1 or replicas < 1:
+        raise ValueError("duration_sec must be > 0, concurrency >= 1, and replicas >= 1.")
+    if replicas > 1 and pg_dsn is None:
+        raise ValueError("Multi-replica soak (--replicas > 1) requires --pg-dsn.")
 
     for key in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy"):
         os.environ.pop(key, None)
+
+    import logging
+
+    for noisy in ("httpx", "httpcore", "uvicorn", "uvicorn.error", "uvicorn.access"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
 
     interval = (
         sample_interval_sec
@@ -554,7 +633,7 @@ async def run_soak_and_backup_drill(
             log_level="WARNING",
             eval_mode=False,
             step_cap=12,
-            fork_ttl_min=max(30, int(duration_sec / 60.0) + 15),
+            fork_ttl_min=max(45, int(duration_sec / 60.0) + 15),
             correlation_secret=corr_cred,
             correlation_secret_explicit=True,
             client_auth_mode="bearer",
@@ -562,6 +641,10 @@ async def run_soak_and_backup_drill(
             allowed_hosts=["127.0.0.1:*", "localhost:*"],
             admin_allowed_hosts=["127.0.0.1", "localhost"],
             terminate_active_forks_on_shutdown=True,
+            cache_enabled=bool(redis_url),
+            cache_backend="redis" if redis_url else "memory",
+            cache_redis_url=redis_url,
+            cache_key_salt=secrets.token_hex(16) if redis_url else None,
         )
         servers = {
             "toy-echo": UpstreamServerConfig(
@@ -573,8 +656,13 @@ async def run_soak_and_backup_drill(
             )
         }
 
-        rt = create_cloud_gateway(config=cfg, servers=servers, admin_token=admin_cred)
-        server, sock, port, sv_task = _start_ephemeral_uvicorn(rt.app)
+        runtimes = [
+            create_cloud_gateway(config=cfg, servers=servers, admin_token=admin_cred)
+            for _ in range(replicas)
+        ]
+        rt = runtimes[0]
+        replica_handles = [_start_ephemeral_uvicorn(r.app) for r in runtimes]
+        replica_ports = [h[2] for h in replica_handles]
 
         latency_reservoir: list[float] = []
         lat_seen = 0
@@ -593,6 +681,10 @@ async def run_soak_and_backup_drill(
         probe_traceparent = f"00-{secrets.token_hex(16)}-00f067aa0ba902b7-01"
         probe_fork_id = 0
         probe_steps_before = 0
+        cross_replica_handoff: dict[str, Any] = {
+            "tested": replicas > 1,
+            "verified": replicas == 1,
+        }
         backup_ms = 0.0
         restore_ms = 0.0
         table_parity: dict[str, dict[str, Any]] = {}
@@ -605,29 +697,34 @@ async def run_soak_and_backup_drill(
         req_counter = 0
 
         try:
-            while not server.started:
+            while not all(h[0].started for h in replica_handles):
                 await asyncio.sleep(0.02)
 
             async with httpx.AsyncClient(
-                base_url=f"http://127.0.0.1:{port}",
                 trust_env=False,
                 timeout=20.0,
+                limits=httpx.Limits(
+                    max_connections=max(64, concurrency * 4),
+                    max_keepalive_connections=max(32, concurrency * 2),
+                    keepalive_expiry=30.0,
+                ),
             ) as cli:
+                base_urls = [f"http://127.0.0.1:{p}" for p in replica_ports]
                 hdrs = {
                     "Accept": "application/json",
                     "Authorization": f"Bearer {client_cred}",
                 }
                 init_res = await cli.post(
-                    "/mcp",
+                    f"{base_urls[0]}/mcp",
                     json={"jsonrpc": "2.0", "id": 0, "method": "tools/list"},
                     headers=hdrs,
                 )
                 if init_res.status_code != 200:
                     errors += 1
 
-                # Seed one dedicated active shadow fork to verify post-restore enforcement.
+                # Seed one dedicated active shadow fork on replica 0.
                 probe_res = await cli.post(
-                    "/mcp",
+                    f"{base_urls[0]}/mcp",
                     json={
                         "jsonrpc": "2.0",
                         "id": 1,
@@ -643,6 +740,50 @@ async def run_soak_and_backup_drill(
                     errors += 1
                 else:
                     completed_requests += 1
+
+                # When running >=2 replicas, prove cross-replica shadow handoff immediately.
+                if replicas > 1:
+                    active_init = rt.store.list_active_forks()
+                    if active_init:
+                        fk_id = min(active_init, key=lambda fk: fk.id).id
+                        steps_r0 = min(active_init, key=lambda fk: fk.id).steps_used
+                        handoff_res = await cli.post(
+                            f"{base_urls[1]}/mcp",
+                            json={
+                                "jsonrpc": "2.0",
+                                "id": 2,
+                                "method": "tools/call",
+                                "params": {
+                                    "name": "echo",
+                                    "arguments": {"text": "cross-replica-handoff-probe"},
+                                },
+                            },
+                            headers={**hdrs, "traceparent": probe_traceparent},
+                        )
+                        fk_after_r1 = await cli.get(
+                            f"{base_urls[1]}/admin/v1/forks/{fk_id}",
+                            headers={"Authorization": f"Bearer {admin_cred}"},
+                        )
+                        steps_r1 = (
+                            int(fk_after_r1.json().get("steps_used", 0))
+                            if fk_after_r1.status_code == 200
+                            else 0
+                        )
+                        cross_replica_handoff = {
+                            "tested": True,
+                            "verified": (
+                                handoff_res.status_code == 200
+                                and fk_after_r1.status_code == 200
+                                and steps_r1 > steps_r0
+                            ),
+                            "fork_id": fk_id,
+                            "steps_before_replica1": steps_r0,
+                            "steps_after_replica1": steps_r1,
+                        }
+                        if handoff_res.status_code == 200:
+                            completed_requests += 1
+                        else:
+                            errors += 1
 
                 samples.append(
                     {
@@ -690,8 +831,8 @@ async def run_soak_and_backup_drill(
                         req_counter += 1
                         idx = req_counter
                         local_iter += 1
+                        target_base = base_urls[idx % len(base_urls)]
                         is_attack = (idx % 6) == 0
-                        # Keep cardinality bounded on long 30-min runs while testing many sessions.
                         session_bucket = (worker_id * 32) + (local_iter % 32)
                         tp_hex = f"{session_bucket:032x}"
                         req_hdrs = {**hdrs, "traceparent": f"00-{tp_hex}-00f067aa0ba902b7-01"}
@@ -717,7 +858,13 @@ async def run_soak_and_backup_drill(
                             }
                         )
                         t0 = time.perf_counter()
-                        res = await cli.post("/mcp", json=payload, headers=req_hdrs)
+                        try:
+                            res = await cli.post(
+                                f"{target_base}/mcp", json=payload, headers=req_hdrs
+                            )
+                            status_ok = res.status_code == 200
+                        except httpx.HTTPError:
+                            status_ok = False
                         lat_ms = (time.perf_counter() - t0) * 1000.0
                         lat_seen += 1
                         lat_sum += lat_ms
@@ -730,7 +877,7 @@ async def run_soak_and_backup_drill(
                             if swap_idx < _MAX_LATENCY_RESERVOIR:
                                 latency_reservoir[swap_idx] = lat_ms
                         window_latencies_ms.append(lat_ms)
-                        if res.status_code != 200:
+                        if not status_ok:
                             errors += 1
                         else:
                             completed_requests += 1
@@ -767,11 +914,7 @@ async def run_soak_and_backup_drill(
                 # Capture our dedicated active fork state BEFORE shutdown drain and backup!
                 active_forks = rt.store.list_active_forks()
                 if active_forks:
-                    target_fork = active_forks[0]
-                    # Prefer the earliest active fork (created by probe_traceparent).
-                    for fk in active_forks:
-                        if fk.id < target_fork.id:
-                            target_fork = fk
+                    target_fork = min(active_forks, key=lambda fk: fk.id)
                     probe_fork_id = target_fork.id
                     probe_steps_before = target_fork.steps_used
 
@@ -789,6 +932,7 @@ async def run_soak_and_backup_drill(
                         source_dsn=pg_dsn,
                         tenant_id=tenant_id,
                         dump_file=dump_path,
+                        pg_docker_container=pg_docker_container,
                     )
                 else:
                     backup_ms, restore_ms, table_parity, hash_parity = (
@@ -799,10 +943,12 @@ async def run_soak_and_backup_drill(
                         )
                     )
         finally:
-            server.should_exit = True
-            await sv_task
-            with contextlib.suppress(OSError):
-                sock.close()
+            for sv, _sock, _port, _sv_task in replica_handles:
+                sv.should_exit = True
+            for _sv, sock, _port, sv_task in replica_handles:
+                await sv_task
+                with contextlib.suppress(OSError):
+                    sock.close()
 
         if soak_duration_sec <= 0.0:
             soak_duration_sec = round(time.perf_counter() - t_start, 3)
@@ -893,21 +1039,28 @@ async def run_soak_and_backup_drill(
             and active_left == 0
             and hash_parity is True
             and bool(shadow_post_restore.get("verified"))
+            and bool(cross_replica_handoff.get("verified"))
         )
 
         return {
             "schema_version": "1.1",
             "backend": backend,
+            "replicas": replicas,
+            "redis_enabled": bool(redis_url),
             "started_at": started_at,
             "completed_at": utc_now_iso(),
             "config": {
                 "duration_sec_target": duration_sec,
                 "concurrency": concurrency,
+                "replicas": replicas,
+                "redis_enabled": bool(redis_url),
+                "fork_ttl_min": cfg.fork_ttl_min,
                 "sample_interval_sec": interval,
                 "quick": quick,
                 "warmup_sec": round(warmup_sec, 1),
                 "latency_reservoir_cap": _MAX_LATENCY_RESERVOIR,
             },
+            "cross_replica_handoff": cross_replica_handoff,
             "soak": {
                 "duration_sec": soak_duration_sec,
                 "completed_requests": completed_requests,
@@ -989,6 +1142,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Optional PostgreSQL DSN to run real pg_dump/pg_restore DR drill.",
     )
     parser.add_argument(
+        "--redis-url",
+        default=None,
+        help="Optional Redis URL to enable shared Redis semantic cache during soak.",
+    )
+    parser.add_argument(
+        "--replicas",
+        type=int,
+        default=1,
+        help="Number of gateway replicas sharing PG/Redis (default: 1).",
+    )
+    parser.add_argument(
+        "--pg-docker-container",
+        default=None,
+        help="Optional Docker container name to exec pg_dump/pg_restore when absent on host PATH.",
+    )
+    parser.add_argument(
         "--out",
         default="results/performance/production_drill.json",
         help="Output JSON report path.",
@@ -1012,6 +1181,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             concurrency=effective_concurrency,
             sample_interval_sec=args.sample_interval_sec,
             pg_dsn=args.pg_dsn,
+            redis_url=args.redis_url,
+            replicas=int(args.replicas),
+            pg_docker_container=args.pg_docker_container,
             quick=bool(args.quick),
         )
     )

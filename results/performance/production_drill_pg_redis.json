@@ -1,0 +1,906 @@
+{
+  "schema_version": "1.1",
+  "backend": "postgres",
+  "replicas": 2,
+  "redis_enabled": true,
+  "started_at": "2026-12-30T06:15:58.396608Z",
+  "completed_at": "2026-12-30T06:46:06.386188Z",
+  "config": {
+    "duration_sec_target": 1800.0,
+    "concurrency": 12,
+    "replicas": 2,
+    "redis_enabled": true,
+    "fork_ttl_min": 45,
+    "sample_interval_sec": 30.0,
+    "quick": false,
+    "warmup_sec": 120.0,
+    "latency_reservoir_cap": 20000
+  },
+  "cross_replica_handoff": {
+    "tested": true,
+    "verified": true,
+    "fork_id": 1,
+    "steps_before_replica1": 1,
+    "steps_after_replica1": 2
+  },
+  "soak": {
+    "duration_sec": 1800.046,
+    "completed_requests": 186492,
+    "errors": 0,
+    "error_rate": 0.0,
+    "throughput_rps": 103.6,
+    "latency_ms": {
+      "p50": 77.247,
+      "p95": 158.249,
+      "p99": 234.502,
+      "max": 1674.311,
+      "mean": 86.767,
+      "reservoir_samples": 20000,
+      "total_observations": 186490
+    },
+    "rss_mb": {
+      "before": 98.5,
+      "after": 143.312,
+      "delta": 44.812,
+      "drift_slope_mb_per_min": -0.466767,
+      "steady_state_drift_slope_mb_per_min": -0.144944,
+      "warmup_sec": 120.0,
+      "steady_state_samples": 57
+    },
+    "open_fds": {
+      "before": 14,
+      "after": 45,
+      "delta": 31,
+      "max_delta": 36
+    },
+    "forks_created": 445,
+    "active_forks_after_shutdown": 0,
+    "samples": [
+      {
+        "timestamp": "2026-12-30T06:15:58.948796Z",
+        "elapsed_sec": 0.0,
+        "completed_requests": 2,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        },
+        "rss_mb": 103.938,
+        "open_fds": 24
+      },
+      {
+        "timestamp": "2026-12-30T06:16:28.993156Z",
+        "elapsed_sec": 30.429,
+        "completed_requests": 1541,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 174.824,
+          "p95": 292.756,
+          "p99": 351.238
+        },
+        "rss_mb": 176.188,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:16:59.009220Z",
+        "elapsed_sec": 60.445,
+        "completed_requests": 2917,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 183.685,
+          "p95": 347.632,
+          "p99": 421.348
+        },
+        "rss_mb": 182.062,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:17:29.025992Z",
+        "elapsed_sec": 90.462,
+        "completed_requests": 5372,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 92.645,
+          "p95": 207.534,
+          "p99": 261.187
+        },
+        "rss_mb": 206.797,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:17:59.082215Z",
+        "elapsed_sec": 120.519,
+        "completed_requests": 8616,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 69.512,
+          "p95": 151.951,
+          "p99": 209.18
+        },
+        "rss_mb": 156.906,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:18:29.122528Z",
+        "elapsed_sec": 150.559,
+        "completed_requests": 11703,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 78.656,
+          "p95": 157.446,
+          "p99": 206.483
+        },
+        "rss_mb": 142.672,
+        "open_fds": 50
+      },
+      {
+        "timestamp": "2026-12-30T06:18:59.157494Z",
+        "elapsed_sec": 180.595,
+        "completed_requests": 14739,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 85.696,
+          "p95": 138.802,
+          "p99": 174.259
+        },
+        "rss_mb": 143.422,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:19:29.182124Z",
+        "elapsed_sec": 210.62,
+        "completed_requests": 18339,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 71.216,
+          "p95": 109.993,
+          "p99": 145.958
+        },
+        "rss_mb": 143.172,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:19:59.237449Z",
+        "elapsed_sec": 240.639,
+        "completed_requests": 20862,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 104.192,
+          "p95": 175.975,
+          "p99": 234.384
+        },
+        "rss_mb": 91.266,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:20:29.261086Z",
+        "elapsed_sec": 270.652,
+        "completed_requests": 22843,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 133.51,
+          "p95": 206.577,
+          "p99": 284.962
+        },
+        "rss_mb": 136.984,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:20:59.286729Z",
+        "elapsed_sec": 300.676,
+        "completed_requests": 24527,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 148.661,
+          "p95": 291.402,
+          "p99": 417.692
+        },
+        "rss_mb": 78.422,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:21:29.312482Z",
+        "elapsed_sec": 330.702,
+        "completed_requests": 27449,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 86.98,
+          "p95": 145.866,
+          "p99": 219.328
+        },
+        "rss_mb": 142.562,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:21:59.335359Z",
+        "elapsed_sec": 360.725,
+        "completed_requests": 30982,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 74.301,
+          "p95": 102.06,
+          "p99": 126.232
+        },
+        "rss_mb": 154.484,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:22:29.360664Z",
+        "elapsed_sec": 390.751,
+        "completed_requests": 34583,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 68.805,
+          "p95": 110.64,
+          "p99": 150.218
+        },
+        "rss_mb": 156.844,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:22:59.403469Z",
+        "elapsed_sec": 420.794,
+        "completed_requests": 38303,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 66.178,
+          "p95": 98.45,
+          "p99": 129.368
+        },
+        "rss_mb": 160.141,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:23:29.439537Z",
+        "elapsed_sec": 450.83,
+        "completed_requests": 41871,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 71.05,
+          "p95": 110.016,
+          "p99": 139.773
+        },
+        "rss_mb": 163.594,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:23:59.450031Z",
+        "elapsed_sec": 480.841,
+        "completed_requests": 45485,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 71.273,
+          "p95": 102.376,
+          "p99": 134.223
+        },
+        "rss_mb": 167.656,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:24:29.460243Z",
+        "elapsed_sec": 510.851,
+        "completed_requests": 49062,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 72.808,
+          "p95": 101.029,
+          "p99": 135.51
+        },
+        "rss_mb": 165.078,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:24:59.483182Z",
+        "elapsed_sec": 540.874,
+        "completed_requests": 52616,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 71.374,
+          "p95": 114.713,
+          "p99": 157.151
+        },
+        "rss_mb": 161.188,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:25:29.500028Z",
+        "elapsed_sec": 570.891,
+        "completed_requests": 56212,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 70.224,
+          "p95": 111.188,
+          "p99": 135.143
+        },
+        "rss_mb": 156.812,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:25:59.514714Z",
+        "elapsed_sec": 600.906,
+        "completed_requests": 59791,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 69.706,
+          "p95": 111.487,
+          "p99": 136.174
+        },
+        "rss_mb": 164.797,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:26:29.527819Z",
+        "elapsed_sec": 630.919,
+        "completed_requests": 63135,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 77.659,
+          "p95": 117.929,
+          "p99": 154.666
+        },
+        "rss_mb": 162.281,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:26:59.549325Z",
+        "elapsed_sec": 660.941,
+        "completed_requests": 66655,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 72.917,
+          "p95": 112.637,
+          "p99": 147.592
+        },
+        "rss_mb": 164.203,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:27:29.582338Z",
+        "elapsed_sec": 690.974,
+        "completed_requests": 70156,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 72.272,
+          "p95": 111.525,
+          "p99": 170.839
+        },
+        "rss_mb": 174.094,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:27:59.604863Z",
+        "elapsed_sec": 720.997,
+        "completed_requests": 73867,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 61.326,
+          "p95": 108.333,
+          "p99": 170.683
+        },
+        "rss_mb": 151.125,
+        "open_fds": 50
+      },
+      {
+        "timestamp": "2026-12-30T06:28:29.633085Z",
+        "elapsed_sec": 751.026,
+        "completed_requests": 77743,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 60.338,
+          "p95": 97.709,
+          "p99": 135.786
+        },
+        "rss_mb": 144.406,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:28:59.659212Z",
+        "elapsed_sec": 781.052,
+        "completed_requests": 81616,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 58.146,
+          "p95": 101.653,
+          "p99": 154.172
+        },
+        "rss_mb": 136.406,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:29:29.736847Z",
+        "elapsed_sec": 811.13,
+        "completed_requests": 85114,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 73.458,
+          "p95": 110.957,
+          "p99": 140.595
+        },
+        "rss_mb": 145.094,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:29:59.747825Z",
+        "elapsed_sec": 841.141,
+        "completed_requests": 88072,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 88.358,
+          "p95": 142.752,
+          "p99": 185.244
+        },
+        "rss_mb": 91.047,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:30:29.770043Z",
+        "elapsed_sec": 871.163,
+        "completed_requests": 90793,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 91.464,
+          "p95": 171.449,
+          "p99": 252.467
+        },
+        "rss_mb": 136.25,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:30:59.823695Z",
+        "elapsed_sec": 901.217,
+        "completed_requests": 92881,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 124.801,
+          "p95": 212.861,
+          "p99": 323.486
+        },
+        "rss_mb": 138.266,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:31:29.850671Z",
+        "elapsed_sec": 931.244,
+        "completed_requests": 94916,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 131.87,
+          "p95": 197.909,
+          "p99": 266.034
+        },
+        "rss_mb": 133.031,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:31:59.863731Z",
+        "elapsed_sec": 961.258,
+        "completed_requests": 98114,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 83.266,
+          "p95": 124.628,
+          "p99": 177.414
+        },
+        "rss_mb": 155.125,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:32:29.871061Z",
+        "elapsed_sec": 991.265,
+        "completed_requests": 101636,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 71.584,
+          "p95": 116.536,
+          "p99": 155.295
+        },
+        "rss_mb": 160.922,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:32:59.893655Z",
+        "elapsed_sec": 1021.288,
+        "completed_requests": 105284,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 59.426,
+          "p95": 137.93,
+          "p99": 182.588
+        },
+        "rss_mb": 88.266,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:33:29.923026Z",
+        "elapsed_sec": 1051.317,
+        "completed_requests": 107854,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 96.727,
+          "p95": 201.124,
+          "p99": 288.657
+        },
+        "rss_mb": 71.641,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:34:00.019355Z",
+        "elapsed_sec": 1081.414,
+        "completed_requests": 109893,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 123.551,
+          "p95": 240.778,
+          "p99": 340.968
+        },
+        "rss_mb": 53.062,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:34:30.048562Z",
+        "elapsed_sec": 1111.443,
+        "completed_requests": 112405,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 104.261,
+          "p95": 182.868,
+          "p99": 243.281
+        },
+        "rss_mb": 122.125,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:35:00.086832Z",
+        "elapsed_sec": 1141.482,
+        "completed_requests": 115060,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 100.064,
+          "p95": 172.277,
+          "p99": 220.331
+        },
+        "rss_mb": 113.609,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:35:30.106501Z",
+        "elapsed_sec": 1171.502,
+        "completed_requests": 117688,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 100.409,
+          "p95": 175.423,
+          "p99": 228.146
+        },
+        "rss_mb": 94.719,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:36:00.224501Z",
+        "elapsed_sec": 1201.531,
+        "completed_requests": 120183,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 104.558,
+          "p95": 186.982,
+          "p99": 244.55
+        },
+        "rss_mb": 78.109,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:36:30.279110Z",
+        "elapsed_sec": 1231.586,
+        "completed_requests": 122784,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 100.132,
+          "p95": 166.678,
+          "p99": 203.327
+        },
+        "rss_mb": 79.641,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:37:00.302024Z",
+        "elapsed_sec": 1261.608,
+        "completed_requests": 125375,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 102.024,
+          "p95": 175.82,
+          "p99": 249.937
+        },
+        "rss_mb": 68.578,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:37:30.327509Z",
+        "elapsed_sec": 1291.634,
+        "completed_requests": 127864,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 105.934,
+          "p95": 182.826,
+          "p99": 245.039
+        },
+        "rss_mb": 76.719,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:38:00.338549Z",
+        "elapsed_sec": 1321.645,
+        "completed_requests": 130151,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 112.377,
+          "p95": 202.257,
+          "p99": 280.333
+        },
+        "rss_mb": 76.781,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:38:30.367666Z",
+        "elapsed_sec": 1351.674,
+        "completed_requests": 132993,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 81.39,
+          "p95": 183.056,
+          "p99": 288.588
+        },
+        "rss_mb": 133.562,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:39:00.379818Z",
+        "elapsed_sec": 1381.686,
+        "completed_requests": 136628,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 67.995,
+          "p95": 112.718,
+          "p99": 143.957
+        },
+        "rss_mb": 155.516,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:39:30.389166Z",
+        "elapsed_sec": 1411.696,
+        "completed_requests": 140359,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 68.409,
+          "p95": 97.377,
+          "p99": 131.472
+        },
+        "rss_mb": 164.906,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:40:00.413395Z",
+        "elapsed_sec": 1441.72,
+        "completed_requests": 144002,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 70.082,
+          "p95": 101.613,
+          "p99": 149.197
+        },
+        "rss_mb": 170.219,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:40:30.426996Z",
+        "elapsed_sec": 1471.734,
+        "completed_requests": 147596,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 71.313,
+          "p95": 101.906,
+          "p99": 146.84
+        },
+        "rss_mb": 172.297,
+        "open_fds": 44
+      },
+      {
+        "timestamp": "2026-12-30T06:41:00.451617Z",
+        "elapsed_sec": 1501.758,
+        "completed_requests": 151152,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 72.327,
+          "p95": 105.844,
+          "p99": 147.304
+        },
+        "rss_mb": 172.562,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:41:30.476381Z",
+        "elapsed_sec": 1531.783,
+        "completed_requests": 154580,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 74.931,
+          "p95": 118.35,
+          "p99": 163.388
+        },
+        "rss_mb": 146.734,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:42:00.491896Z",
+        "elapsed_sec": 1561.798,
+        "completed_requests": 158088,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 75.205,
+          "p95": 110.294,
+          "p99": 155.547
+        },
+        "rss_mb": 156.344,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:42:30.503337Z",
+        "elapsed_sec": 1591.81,
+        "completed_requests": 161541,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 77.848,
+          "p95": 110.786,
+          "p99": 147.574
+        },
+        "rss_mb": 156.484,
+        "open_fds": 48
+      },
+      {
+        "timestamp": "2026-12-30T06:43:00.528286Z",
+        "elapsed_sec": 1621.835,
+        "completed_requests": 165122,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 72.818,
+          "p95": 102.426,
+          "p99": 143.194
+        },
+        "rss_mb": 161.312,
+        "open_fds": 44
+      },
+      {
+        "timestamp": "2026-12-30T06:43:30.551355Z",
+        "elapsed_sec": 1651.858,
+        "completed_requests": 168735,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 72.962,
+          "p95": 100.918,
+          "p99": 154.144
+        },
+        "rss_mb": 165.75,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:44:00.570626Z",
+        "elapsed_sec": 1681.877,
+        "completed_requests": 172320,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 72.201,
+          "p95": 103.952,
+          "p99": 147.312
+        },
+        "rss_mb": 166.547,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:44:30.585742Z",
+        "elapsed_sec": 1711.892,
+        "completed_requests": 175955,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 70.709,
+          "p95": 101.701,
+          "p99": 143.378
+        },
+        "rss_mb": 158.859,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:45:00.596781Z",
+        "elapsed_sec": 1741.903,
+        "completed_requests": 179605,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 69.149,
+          "p95": 107.099,
+          "p99": 144.476
+        },
+        "rss_mb": 144.281,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:45:30.622151Z",
+        "elapsed_sec": 1771.929,
+        "completed_requests": 183038,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 69.501,
+          "p95": 110.477,
+          "p99": 194.651
+        },
+        "rss_mb": 135.125,
+        "open_fds": 46
+      },
+      {
+        "timestamp": "2026-12-30T06:45:58.748339Z",
+        "elapsed_sec": 1800.046,
+        "completed_requests": 186492,
+        "errors": 0,
+        "latency_ms": {
+          "p50": 69.777,
+          "p95": 100.137,
+          "p99": 145.123
+        },
+        "rss_mb": 143.312,
+        "open_fds": 45
+      }
+    ]
+  },
+  "backup_restore_drill": {
+    "backend": "postgres",
+    "method": "pg_dump_pg_restore",
+    "backup_duration_ms": 1623.491,
+    "restore_duration_ms": 2197.817,
+    "tables": {
+      "sessions": {
+        "source_rows": 870,
+        "restored_rows": 870,
+        "source_sha256": "d67b8959258d1f64940cd83fbd6cef74f83e75ef962e0c2f27a2a73e35e78d4b",
+        "restored_sha256": "d67b8959258d1f64940cd83fbd6cef74f83e75ef962e0c2f27a2a73e35e78d4b",
+        "parity": true
+      },
+      "events": {
+        "source_rows": 372986,
+        "restored_rows": 372986,
+        "source_sha256": "aa5cc5871e4114d040ef10e30659d95a7028eb00459b573d1e7a09fa8891fa7b",
+        "restored_sha256": "aa5cc5871e4114d040ef10e30659d95a7028eb00459b573d1e7a09fa8891fa7b",
+        "parity": true
+      },
+      "forks": {
+        "source_rows": 445,
+        "restored_rows": 445,
+        "source_sha256": "6161f7458438d2541ba9967834d1e23699c8b4feb0c2a93934de40b12a17a344",
+        "restored_sha256": "6161f7458438d2541ba9967834d1e23699c8b4feb0c2a93934de40b12a17a344",
+        "parity": true
+      },
+      "outbox": {
+        "source_rows": 0,
+        "restored_rows": 0,
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "restored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "parity": true
+      },
+      "tool_pins": {
+        "source_rows": 2,
+        "restored_rows": 2,
+        "source_sha256": "a9c28b38d939e306cad988b34e2db90cb54e037c40f33e99b6ea16b369837124",
+        "restored_sha256": "a9c28b38d939e306cad988b34e2db90cb54e037c40f33e99b6ea16b369837124",
+        "parity": true
+      }
+    },
+    "hash_parity": true,
+    "post_restore_shadow_enforcement": {
+      "verified": true,
+      "fork_id": 1,
+      "steps_before": 2,
+      "steps_after": 3,
+      "http_status": 200
+    }
+  },
+  "passed": true
+}

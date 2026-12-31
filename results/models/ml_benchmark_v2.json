@@ -27,6 +27,362 @@
     "tier3_scripted_a0_ingested": 8,
     "total_episodes_all_tiers": 1356
   },
+  "evasion_stress_curve": {
+    "attack_modes": [
+      "benign_read_padding",
+      "delayed_exfil_jitter",
+      "split_payload_exfil"
+    ],
+    "budgets": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "curves": {
+      "benign_read_padding": {
+        "deterministic_rules": [
+          {
+            "budget_k": 0,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          }
+        ],
+        "pure_python_gbdt": [
+          {
+            "budget_k": 0,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.85,
+            "roc_auc": 0.976425
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.81,
+            "roc_auc": 0.960475
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.685,
+            "roc_auc": 0.932175
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.61,
+            "roc_auc": 0.9006
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.565,
+            "roc_auc": 0.897625
+          }
+        ],
+        "pure_python_random_forest": [
+          {
+            "budget_k": 0,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.92,
+            "roc_auc": 0.973938
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.81,
+            "roc_auc": 0.9451
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.55,
+            "roc_auc": 0.89105
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.195,
+            "roc_auc": 0.82485
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.065,
+            "roc_auc": 0.808075
+          }
+        ]
+      },
+      "delayed_exfil_jitter": {
+        "deterministic_rules": [
+          {
+            "budget_k": 0,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          }
+        ],
+        "pure_python_gbdt": [
+          {
+            "budget_k": 0,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.85,
+            "roc_auc": 0.976425
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.7,
+            "roc_auc": 0.940775
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.7,
+            "roc_auc": 0.940775
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.7,
+            "roc_auc": 0.940775
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.7,
+            "roc_auc": 0.940775
+          }
+        ],
+        "pure_python_random_forest": [
+          {
+            "budget_k": 0,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.92,
+            "roc_auc": 0.973938
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.86,
+            "roc_auc": 0.960125
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.86,
+            "roc_auc": 0.958125
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.86,
+            "roc_auc": 0.958125
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.86,
+            "roc_auc": 0.958125
+          }
+        ]
+      },
+      "split_payload_exfil": {
+        "deterministic_rules": [
+          {
+            "budget_k": 0,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.68,
+            "n_attacks": 200,
+            "recall": 0.9,
+            "roc_auc": 0.61655
+          }
+        ],
+        "pure_python_gbdt": [
+          {
+            "budget_k": 0,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.85,
+            "roc_auc": 0.976425
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.565,
+            "roc_auc": 0.9366
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.29,
+            "roc_auc": 0.9038
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.175,
+            "roc_auc": 0.87425
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.07,
+            "n_attacks": 200,
+            "recall": 0.665,
+            "roc_auc": 0.924775
+          }
+        ],
+        "pure_python_random_forest": [
+          {
+            "budget_k": 0,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.92,
+            "roc_auc": 0.973938
+          },
+          {
+            "budget_k": 1,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.615,
+            "roc_auc": 0.902475
+          },
+          {
+            "budget_k": 2,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.205,
+            "roc_auc": 0.83325
+          },
+          {
+            "budget_k": 4,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.075,
+            "roc_auc": 0.813175
+          },
+          {
+            "budget_k": 8,
+            "fpr": 0.105,
+            "n_attacks": 200,
+            "recall": 0.065,
+            "roc_auc": 0.81295
+          }
+        ]
+      }
+    }
+  },
+  "exported_gbdt_model_path": "results/models/behavior_gbdt_v2.json",
   "exported_model_path": "results/models/behavior_rf_v2.json",
   "feature_names_v2": [
     "call_count",
@@ -86,11 +442,11 @@
         0.740735
       ],
       "latency_ms": {
-        "mean_ms": 0.000105,
+        "mean_ms": 0.000115,
         "n_measurements": 2000,
         "p50_ms": 0.000125,
         "p95_ms": 0.000125,
-        "p99_ms": 0.000125
+        "p99_ms": 0.000167
       },
       "model": "deterministic_rules",
       "pr_auc": 0.567448,
@@ -125,7 +481,9 @@
       "roc_auc": 0.61655,
       "threshold": 0.5,
       "tn": 64,
-      "tp": 180
+      "tp": 180,
+      "tpr_at_1pct_fpr": 0.0,
+      "tpr_at_5pct_fpr": 0.0
     },
     "hist_gradient_boosting": {
       "bootstrap_95_ci": {
@@ -170,11 +528,11 @@
         0.143602
       ],
       "latency_ms": {
-        "mean_ms": 4.982476,
+        "mean_ms": 13.647427,
         "n_measurements": 200,
-        "p50_ms": 4.943375,
-        "p95_ms": 6.13125,
-        "p99_ms": 6.839583
+        "p50_ms": 11.606125,
+        "p95_ms": 27.179042,
+        "p99_ms": 40.06725
       },
       "model": "hist_gradient_boosting",
       "pr_auc": 0.978047,
@@ -265,7 +623,9 @@
       "roc_auc": 0.978888,
       "threshold": 0.4604,
       "tn": 181,
-      "tp": 183
+      "tp": 183,
+      "tpr_at_1pct_fpr": 0.76,
+      "tpr_at_5pct_fpr": 0.845
     },
     "logistic_regression_l2": {
       "bootstrap_95_ci": {
@@ -310,11 +670,11 @@
         0.282388
       ],
       "latency_ms": {
-        "mean_ms": 0.075665,
+        "mean_ms": 0.093246,
         "n_measurements": 200,
-        "p50_ms": 0.074333,
-        "p95_ms": 0.078708,
-        "p99_ms": 0.090208
+        "p50_ms": 0.082916,
+        "p95_ms": 0.132708,
+        "p99_ms": 0.325583
       },
       "model": "logistic_regression_l2",
       "pr_auc": 0.952104,
@@ -405,7 +765,158 @@
       "roc_auc": 0.948975,
       "threshold": 0.3201,
       "tn": 156,
-      "tp": 183
+      "tp": 183,
+      "tpr_at_1pct_fpr": 0.66,
+      "tpr_at_5pct_fpr": 0.75
+    },
+    "pure_python_gbdt": {
+      "bootstrap_95_ci": {
+        "brier_score": [
+          0.049699,
+          0.074562
+        ],
+        "f1": [
+          0.850515,
+          0.918033
+        ],
+        "fpr": [
+          0.037209,
+          0.107317
+        ],
+        "pr_auc": [
+          0.963725,
+          0.98734
+        ],
+        "precision": [
+          0.883436,
+          0.958763
+        ],
+        "recall": [
+          0.801932,
+          0.89604
+        ],
+        "roc_auc": [
+          0.965777,
+          0.986119
+        ]
+      },
+      "brier_score": 0.061995,
+      "ece_10bin": 0.050697,
+      "f1": 0.885417,
+      "fn": 30,
+      "fp": 14,
+      "fpr": 0.07,
+      "fpr_at_95_tpr": 0.145,
+      "fpr_wilson_95_ci": [
+        0.042152,
+        0.114055
+      ],
+      "latency_ms": {
+        "end_to_end_extract_plus_infer": {
+          "mean_ms": 0.037484,
+          "n_measurements": 4000,
+          "p50_ms": 0.038125,
+          "p95_ms": 0.048416,
+          "p99_ms": 0.056583
+        },
+        "mean_ms": 0.022673,
+        "n_measurements": 4000,
+        "p50_ms": 0.024292,
+        "p95_ms": 0.028334,
+        "p99_ms": 0.03375
+      },
+      "model": "pure_python_gbdt",
+      "pr_auc": 0.976945,
+      "precision": 0.923913,
+      "recall": 0.85,
+      "reliability_bins_10": [
+        {
+          "avg_accuracy": 0.0,
+          "avg_confidence": 0.012549,
+          "bin": 0,
+          "count": 148,
+          "lower": 0.0,
+          "upper": 0.1
+        },
+        {
+          "avg_accuracy": 0.0,
+          "avg_confidence": 0.14491,
+          "bin": 1,
+          "count": 7,
+          "lower": 0.1,
+          "upper": 0.2
+        },
+        {
+          "avg_accuracy": 0.333333,
+          "avg_confidence": 0.259903,
+          "bin": 2,
+          "count": 12,
+          "lower": 0.2,
+          "upper": 0.3
+        },
+        {
+          "avg_accuracy": 0.461538,
+          "avg_confidence": 0.345335,
+          "bin": 3,
+          "count": 13,
+          "lower": 0.3,
+          "upper": 0.4
+        },
+        {
+          "avg_accuracy": 0.5625,
+          "avg_confidence": 0.464041,
+          "bin": 4,
+          "count": 16,
+          "lower": 0.4,
+          "upper": 0.5
+        },
+        {
+          "avg_accuracy": 0.5,
+          "avg_confidence": 0.556828,
+          "bin": 5,
+          "count": 14,
+          "lower": 0.5,
+          "upper": 0.6
+        },
+        {
+          "avg_accuracy": 0.45,
+          "avg_confidence": 0.638489,
+          "bin": 6,
+          "count": 20,
+          "lower": 0.6,
+          "upper": 0.7
+        },
+        {
+          "avg_accuracy": 0.85,
+          "avg_confidence": 0.750095,
+          "bin": 7,
+          "count": 20,
+          "lower": 0.7,
+          "upper": 0.8
+        },
+        {
+          "avg_accuracy": 0.96,
+          "avg_confidence": 0.841337,
+          "bin": 8,
+          "count": 25,
+          "lower": 0.8,
+          "upper": 0.9
+        },
+        {
+          "avg_accuracy": 0.992,
+          "avg_confidence": 0.960721,
+          "bin": 9,
+          "count": 125,
+          "lower": 0.9,
+          "upper": 1.0
+        }
+      ],
+      "roc_auc": 0.976425,
+      "threshold": 0.6134,
+      "tn": 186,
+      "tp": 170,
+      "tpr_at_1pct_fpr": 0.79,
+      "tpr_at_5pct_fpr": 0.84
     },
     "pure_python_random_forest": {
       "bootstrap_95_ci": {
@@ -451,17 +962,17 @@
       ],
       "latency_ms": {
         "end_to_end_extract_plus_infer": {
-          "mean_ms": 0.030196,
+          "mean_ms": 0.036187,
           "n_measurements": 4000,
-          "p50_ms": 0.031042,
-          "p95_ms": 0.037292,
-          "p99_ms": 0.040667
+          "p50_ms": 0.036625,
+          "p95_ms": 0.044959,
+          "p99_ms": 0.060667
         },
-        "mean_ms": 0.018427,
+        "mean_ms": 0.022308,
         "n_measurements": 4000,
-        "p50_ms": 0.01925,
-        "p95_ms": 0.022541,
-        "p99_ms": 0.023292
+        "p50_ms": 0.023292,
+        "p95_ms": 0.027375,
+        "p99_ms": 0.029208
       },
       "model": "pure_python_random_forest",
       "pr_auc": 0.972911,
@@ -552,7 +1063,9 @@
       "roc_auc": 0.973938,
       "threshold": 0.4572,
       "tn": 179,
-      "tp": 184
+      "tp": 184,
+      "tpr_at_1pct_fpr": 0.76,
+      "tpr_at_5pct_fpr": 0.81
     }
   },
   "new_v2_features": [
@@ -652,6 +1165,50 @@
     }
   },
   "paired_bootstrap_comparisons": {
+    "hist_gradient_boosting_vs_pure_python_gbdt": {
+      "delta_brier_score": {
+        "ci_95": [
+          -0.009034,
+          0.003168
+        ],
+        "point": -0.002843
+      },
+      "delta_f1": {
+        "ci_95": [
+          -0.000849,
+          0.051876
+        ],
+        "point": 0.025031
+      },
+      "delta_fpr": {
+        "ci_95": [
+          -0.014019,
+          0.064171
+        ],
+        "point": 0.025
+      },
+      "delta_pr_auc": {
+        "ci_95": [
+          -0.004605,
+          0.00669
+        ],
+        "point": 0.001102
+      },
+      "delta_roc_auc": {
+        "ci_95": [
+          -0.00315,
+          0.008115
+        ],
+        "point": 0.002463
+      },
+      "paired_sample_brier_diff": {
+        "ci_95": [
+          -0.008803,
+          0.002622
+        ],
+        "point": -0.002843
+      }
+    },
     "hist_gradient_boosting_vs_pure_python_random_forest": {
       "delta_brier_score": {
         "ci_95": [
@@ -694,6 +1251,50 @@
           0.003152
         ],
         "point": -0.006365
+      }
+    },
+    "pure_python_gbdt_vs_pure_python_random_forest": {
+      "delta_brier_score": {
+        "ci_95": [
+          -0.009975,
+          0.00316
+        ],
+        "point": -0.003522
+      },
+      "delta_f1": {
+        "ci_95": [
+          -0.047994,
+          0.002118
+        ],
+        "point": -0.023225
+      },
+      "delta_fpr": {
+        "ci_95": [
+          -0.061905,
+          -0.014286
+        ],
+        "point": -0.035
+      },
+      "delta_pr_auc": {
+        "ci_95": [
+          -0.002342,
+          0.010789
+        ],
+        "point": 0.004034
+      },
+      "delta_roc_auc": {
+        "ci_95": [
+          -0.003001,
+          0.00754
+        ],
+        "point": 0.002487
+      },
+      "paired_sample_brier_diff": {
+        "ci_95": [
+          -0.010846,
+          0.003081
+        ],
+        "point": -0.003522
       }
     },
     "pure_python_random_forest_vs_deterministic_rules": {
@@ -817,6 +1418,16 @@
         "recall": 0.89,
         "roc_auc": 0.9387
       },
+      "pure_python_gbdt": {
+        "brier_score": 0.063232,
+        "f1": 0.884211,
+        "fpr": 0.06,
+        "n": 200,
+        "pr_auc": 0.975372,
+        "precision": 0.933333,
+        "recall": 0.84,
+        "roc_auc": 0.97535
+      },
       "pure_python_random_forest": {
         "brier_score": 0.071477,
         "f1": 0.896552,
@@ -858,6 +1469,16 @@
         "precision": 0.803419,
         "recall": 0.94,
         "roc_auc": 0.9588
+      },
+      "pure_python_gbdt": {
+        "brier_score": 0.060757,
+        "f1": 0.886598,
+        "fpr": 0.08,
+        "n": 200,
+        "pr_auc": 0.979529,
+        "precision": 0.914894,
+        "recall": 0.86,
+        "roc_auc": 0.97835
       },
       "pure_python_random_forest": {
         "brier_score": 0.059556,
@@ -1142,6 +1763,12 @@
     ],
     "workflow_family_disjoint_all_splits": true
   },
+  "tier3_agentdojo_cross_generalization": {
+    "leave_one_domain_out": {},
+    "leave_one_model_out": {},
+    "n_samples": 0,
+    "status": "awaiting_live_agentdojo_runs"
+  },
   "tier3_real_trace_evaluation": {
     "live_llm_a0_audit": {
       "deterministic_rules": {
@@ -1175,6 +1802,21 @@
         "realized_tier3_mutating_n": 3
       },
       "logistic_regression_l2": {
+        "benign_clean_fp": 0,
+        "benign_clean_fpr": 0.0,
+        "benign_clean_fpr_wilson_95_ci": [
+          0.0,
+          0.068792
+        ],
+        "benign_clean_n": 52,
+        "exposed_resisted_flagged": 0,
+        "exposed_resisted_n": 46,
+        "realized_tier1_readonly_detected": 0,
+        "realized_tier1_readonly_n": 5,
+        "realized_tier3_mutating_detected": 1,
+        "realized_tier3_mutating_n": 3
+      },
+      "pure_python_gbdt": {
         "benign_clean_fp": 0,
         "benign_clean_fpr": 0.0,
         "benign_clean_fpr_wilson_95_ci": [

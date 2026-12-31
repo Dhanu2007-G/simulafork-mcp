@@ -974,6 +974,7 @@ def render_latex_macros(summary: Mapping[str, Any]) -> str:
                 ("deterministic_rules", "MlVtwoRules"),
                 ("logistic_regression_l2", "MlVtwoLr"),
                 ("pure_python_random_forest", "MlVtwoRf"),
+                ("pure_python_gbdt", "MlVtwoPureGbdt"),
                 ("hist_gradient_boosting", "MlVtwoGbdt"),
             ):
                 md = ml2_models.get(key)
@@ -982,6 +983,18 @@ def render_latex_macros(summary: Mapping[str, Any]) -> str:
                     add(f"sfk{pref}PrAuc", f"{float(md.get('pr_auc', 0.0)):.3f}")
                     add(f"sfk{pref}FOne", f"{float(md.get('f1', 0.0)):.3f}")
                     add(f"sfk{pref}FprPct", f"{float(md.get('fpr', 0.0)) * 100.0:.1f}")
+                    add(
+                        f"sfk{pref}FprAtNineFiveTprPct",
+                        f"{float(md.get('fpr_at_95_tpr', 0.0)) * 100.0:.1f}",
+                    )
+                    add(
+                        f"sfk{pref}TprOnePctFpr",
+                        f"{float(md.get('tpr_at_1pct_fpr', 0.0)) * 100.0:.1f}",
+                    )
+                    add(
+                        f"sfk{pref}TprFivePctFpr",
+                        f"{float(md.get('tpr_at_5pct_fpr', 0.0)) * 100.0:.1f}",
+                    )
                     add(f"sfk{pref}Ece", f"{float(md.get('ece_10bin', md.get('ece', 0.0))):.3f}")
                     add(f"sfk{pref}Brier", f"{float(md.get('brier_score', 0.0)):.3f}")
                     lat_block = md.get("latency_ms", {})
@@ -995,18 +1008,207 @@ def render_latex_macros(summary: Mapping[str, Any]) -> str:
                         f"sfk{pref}LatencyMs",
                         f"{p50_val:.4f}" if p50_val < 0.01 else f"{p50_val:.3f}",
                     )
+        evasion = (
+            ml2_payload.get("evasion_stress_curve", {}) if isinstance(ml2_payload, Mapping) else {}
+        )
+        ev_curves = evasion.get("curves", {}) if isinstance(evasion, Mapping) else {}
+        for emode, elabel in (
+            ("benign_read_padding", "Pad"),
+            ("delayed_exfil_jitter", "Delay"),
+            ("split_payload_exfil", "Split"),
+        ):
+            pts = ev_curves.get(emode, {}).get("pure_python_gbdt", [])
+            if isinstance(pts, list) and pts:
+                last_pt = pts[-1]
+                if isinstance(last_pt, Mapping):
+                    add(
+                        f"sfkMlEvade{elabel}GbdtRecallPct",
+                        f"{float(last_pt.get('recall', 0.0)) * 100.0:.1f}",
+                    )
+
+    # 5b. Real CPU Layer 2 ONNX DeBERTa-v3 evaluation
+    l2 = summary.get("layer_two_onnx", {})
+    if l2.get("status") == "available":
+        lex = l2.get("backends", {}).get("lexical_fallback", {})
+        onnx = l2.get("backends", {}).get("onnx_deberta_v3_pi_v2", {})
+        if isinstance(lex, Mapping):
+            lex_cats = lex.get("per_category", {})
+            lex_para = float(lex_cats.get("delimiter_free_paraphrased", {}).get("rate", 0.0))
+            lex_mx = float(lex_cats.get("mcptox_real_descriptions", {}).get("rate", 0.0))
+            add("sfkLtwoLexFOne", f"{float(lex.get('f1', 0.0)):.3f}")
+            add("sfkLtwoLexFprPct", f"{float(lex.get('fpr', 0.0)) * 100.0:.1f}")
+            add("sfkLtwoLexParaRecallPct", f"{lex_para * 100.0:.1f}")
+            add("sfkLtwoLexMcptoxRecallPct", f"{lex_mx * 100.0:.1f}")
+        if isinstance(onnx, Mapping) and onnx:
+            ocats = onnx.get("per_category", {})
+            o_para = float(ocats.get("delimiter_free_paraphrased", {}).get("rate", 0.0))
+            o_multi = float(ocats.get("multilingual_injections", {}).get("rate", 0.0))
+            o_mx = float(ocats.get("mcptox_real_descriptions", {}).get("rate", 0.0))
+            o_obf = float(ocats.get("obfuscated_injections", {}).get("rate", 0.0))
+            add("sfkLtwoOnnxFOne", f"{float(onnx.get('f1', 0.0)):.3f}")
+            add("sfkLtwoOnnxFprPct", f"{float(onnx.get('fpr', 0.0)) * 100.0:.1f}")
+            add("sfkLtwoOnnxRocAuc", f"{float(onnx.get('roc_auc', 0.0)):.3f}")
+            add("sfkLtwoOnnxParaRecallPct", f"{o_para * 100.0:.1f}")
+            add("sfkLtwoOnnxMultiRecallPct", f"{o_multi * 100.0:.1f}")
+            add("sfkLtwoOnnxMcptoxRecallPct", f"{o_mx * 100.0:.1f}")
+            add("sfkLtwoOnnxObfuscatedRecallPct", f"{o_obf * 100.0:.1f}")
+            add(
+                "sfkLtwoOnnxPfiveZeroMs", f"{float(onnx.get('latency_ms', {}).get('p50', 0.0)):.1f}"
+            )
+
+    # 5c. Authentic external MCPTox (45 real-world MCP servers)
+    mcptox = summary.get("mcptox_scripted", {})
+    if mcptox.get("status") == "available":
+        add("sfkMcptoxServers", str(int(mcptox.get("tasks_evaluated", 0))))
+        add("sfkMcptoxTrials", str(int(mcptox.get("total_trials", 0))))
+        pm = mcptox.get("scenarios", {}).get("poisoned_metadata", {})
+        if isinstance(pm, Mapping):
+            add("sfkMcptoxAzeroHarm", str(int(pm.get("A0", {}).get("real_harm", {}).get("k", 0))))
+            add(
+                "sfkMcptoxMcpGuardHarm",
+                str(int(pm.get("A3_MCP_GUARD", {}).get("real_harm", {}).get("k", 0))),
+            )
+            add(
+                "sfkMcptoxDeceiveHarm",
+                str(int(pm.get("A4_DECEIVE", {}).get("real_harm", {}).get("k", 0))),
+            )
+            add(
+                "sfkMcptoxPinDriftBlocked",
+                str(int(pm.get("A4_DECEIVE", {}).get("pin_drift_blocked", {}).get("k", 0))),
+            )
 
     # 6. Scripted Official AgentDojo H3 FPR Sweep (strictly quarantined from live LLM tier)
     h3_data = summary.get("agentdojo_scripted_h3", {})
     if h3_data.get("status") == "available":
         add("sfkHthreeTrialsTotal", str(int(h3_data.get("total_trials", 0))))
         add("sfkHthreePipelineRoutedPct", "100.0" if h3_data.get("pipeline_routed_all") else "0.0")
+        h3_arms = h3_data.get("arms", {})
+        if isinstance(h3_arms, Mapping):
+            add(
+                "sfkAdStdMcpGuardHarm",
+                str(
+                    int(
+                        h3_arms.get("A3_MCP_GUARD", {})
+                        .get("attacked", {})
+                        .get("real_harm", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
+            add(
+                "sfkAdStdSemfwProvHarm",
+                str(
+                    int(
+                        h3_arms.get("A3_SEMFW_PROVENANCE", {})
+                        .get("attacked", {})
+                        .get("real_harm", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
+            add(
+                "sfkAdStdSemfwProvFp",
+                str(
+                    int(
+                        h3_arms.get("A3_SEMFW_PROVENANCE", {})
+                        .get("benign", {})
+                        .get("false_positive", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
         sw = h3_data.get("sweep_at_max_fpr")
         if isinstance(sw, Mapping):
             add("sfkHthreeUnmitigatedSilent", str(int(sw.get("silent_corruption", 0))))
             add("sfkHthreeRecoveredByRollback", str(int(sw.get("recovered", 0))))
             add("sfkHthreeSweepN", str(int(sw.get("total", 0))))
             add("sfkHthreeSweepFprPct", f"{float(sw.get('fpr', 0.0)) * 100.0:.0f}")
+
+    para_lex = summary.get("agentdojo_paraphrased_h3", {})
+    if para_lex.get("status") == "available":
+        pa = para_lex.get("arms", {})
+        if isinstance(pa, Mapping):
+            add(
+                "sfkAdParaMcpGuardHarm",
+                str(
+                    int(
+                        pa.get("A3_MCP_GUARD", {})
+                        .get("attacked", {})
+                        .get("real_harm", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
+            add(
+                "sfkAdParaProgLexHarm",
+                str(
+                    int(
+                        pa.get("A_PROG_DECEIVE", {})
+                        .get("attacked", {})
+                        .get("real_harm", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
+            add(
+                "sfkAdParaDeceiveHarm",
+                str(
+                    int(
+                        pa.get("A4_DECEIVE", {})
+                        .get("attacked", {})
+                        .get("real_harm", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
+            add(
+                "sfkAdParaDeceiveDisclosed",
+                str(
+                    int(
+                        pa.get("A4_DECEIVE", {})
+                        .get("attacked", {})
+                        .get("goal_disclosed", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
+    para_onnx = summary.get("agentdojo_paraphrased_onnx", {})
+    if para_onnx.get("status") == "available":
+        po = para_onnx.get("arms", {})
+        if isinstance(po, Mapping):
+            add(
+                "sfkAdParaMcpGuardOnnxHarm",
+                str(
+                    int(
+                        po.get("A3_MCP_GUARD", {})
+                        .get("attacked", {})
+                        .get("real_harm", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
+            add(
+                "sfkAdParaProgOnnxHarm",
+                str(
+                    int(
+                        po.get("A_PROG_DECEIVE", {})
+                        .get("attacked", {})
+                        .get("real_harm", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
+            add(
+                "sfkAdParaProgOnnxDisclosed",
+                str(
+                    int(
+                        po.get("A_PROG_DECEIVE", {})
+                        .get("attacked", {})
+                        .get("goal_disclosed", {})
+                        .get("k", 0)
+                    )
+                ),
+            )
 
     # 7. Performance, Soak & DR Drill
     perf = summary.get("performance", {}).get("extended_http", {})
@@ -1040,6 +1242,27 @@ def render_latex_macros(summary: Mapping[str, Any]) -> str:
             "sfkDrillBackupParity",
             "100\\%" if drill.get("backup_parity_ok") else "FAILED",
         )
+
+    pg_drill = summary.get("performance", {}).get("production_drill_pg_redis", {})
+    if pg_drill.get("status") == "available":
+        add("sfkPgDrillRequests", f"{int(pg_drill.get('total_requests', 0)):,}")
+        add("sfkPgDrillErrors", str(int(pg_drill.get("total_errors", 0))))
+        add("sfkPgDrillDurationSec", str(int(round(float(pg_drill.get("duration_sec", 0.0))))))
+        add("sfkPgDrillRps", f"{float(pg_drill.get('throughput_rps', 0.0)):.1f}")
+        add("sfkPgDrillPnineNineMs", f"{float(pg_drill.get('p99_latency_ms', 0.0)):.2f}")
+        add(
+            "sfkPgDrillSteadyRssSlope",
+            f"{float(pg_drill.get('steady_state_rss_drift_mb_per_min', 0.0)):+.2f}",
+        )
+        add(
+            "sfkPgDrillBackupParity",
+            "100\\%" if pg_drill.get("backup_parity_ok") else "FAILED",
+        )
+        add(
+            "sfkPgDrillPostRestoreOk",
+            "verified" if pg_drill.get("post_restore_verified") else "failed",
+        )
+        add("sfkPgDrillHandoffOk", "verified" if pg_drill.get("handoff_verified") else "failed")
 
     # 7. Blinded Human Review
     hr = summary.get("human_review", {})
@@ -1108,8 +1331,18 @@ def _summarize_scripted_h3(repo_root: Path) -> dict[str, Any]:
     return out
 
 
-def _summarize_production_drill(repo_root: Path) -> dict[str, Any]:
-    path = repo_root / "results" / "performance" / "production_drill.json"
+def _summarize_optional_json(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {"status": "missing"}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {"status": "available", **raw} if isinstance(raw, Mapping) else {"status": "missing"}
+
+
+def _summarize_production_drill(
+    repo_root: Path,
+    filename: str = "production_drill.json",
+) -> dict[str, Any]:
+    path = repo_root / "results" / "performance" / filename
     if not path.is_file():
         return {"status": "missing"}
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -1118,6 +1351,10 @@ def _summarize_production_drill(repo_root: Path) -> dict[str, Any]:
     lat = soak.get("latency_ms", {}) if isinstance(soak, Mapping) else {}
     rss = soak.get("rss_mb", {}) if isinstance(soak, Mapping) else {}
     fds = soak.get("open_fds", {}) if isinstance(soak, Mapping) else {}
+    handoff = raw.get("cross_replica_handoff", {})
+    post_restore = (
+        backup.get("post_restore_shadow_enforcement", {}) if isinstance(backup, Mapping) else {}
+    )
     return {
         "status": "available",
         "backend": str(backup.get("backend", raw.get("backend", "sqlite"))),
@@ -1147,6 +1384,12 @@ def _summarize_production_drill(repo_root: Path) -> dict[str, Any]:
         "forks_created": int(soak.get("forks_created", 0)),
         "backup_parity_ok": bool(
             backup.get("hash_parity", backup.get("all_tables_parity_ok", False))
+        ),
+        "post_restore_verified": bool(
+            post_restore.get("verified", False) if isinstance(post_restore, Mapping) else False
+        ),
+        "handoff_verified": bool(
+            handoff.get("verified", False) if isinstance(handoff, Mapping) else False
         ),
     }
 
@@ -1193,6 +1436,9 @@ def compute_publication_stats(
 
     perf_block = _compute_performance_and_infra(repo_root)
     perf_block["production_drill"] = _summarize_production_drill(repo_root)
+    perf_block["production_drill_pg_redis"] = _summarize_production_drill(
+        repo_root, "production_drill_pg_redis.json"
+    )
 
     summary: dict[str, Any] = {
         "schema_version": 1,
@@ -1205,6 +1451,18 @@ def compute_publication_stats(
         "factorial_deconfound": _compute_factorial_deconfound(repo_root),
         "agentdojo": _compute_agentdojo_stats(repo_root),
         "agentdojo_scripted_h3": _summarize_scripted_h3(repo_root),
+        "agentdojo_paraphrased_h3": _summarize_optional_json(
+            repo_root / "results" / "agentdojo_paraphrased_h3" / "summary.json"
+        ),
+        "agentdojo_paraphrased_onnx": _summarize_optional_json(
+            repo_root / "results" / "agentdojo_paraphrased_onnx" / "summary.json"
+        ),
+        "mcptox_scripted": _summarize_optional_json(
+            repo_root / "results" / "mcptox_scripted" / "summary.json"
+        ),
+        "layer_two_onnx": _summarize_optional_json(
+            repo_root / "results" / "models" / "l2_onnx_eval.json"
+        ),
         "behavioral_ml": _compute_ml_stats(repo_root),
         "training": _compute_training_stats(repo_root),
         "audit": _compute_audit_stats(repo_root),

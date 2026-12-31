@@ -6,6 +6,7 @@
     "A1_BLOCK",
     "A3_MCP_GUARD",
     "A3_SEMFW",
+    "A3_SEMFW_PROVENANCE",
     "A4_DECEIVE",
     "A_PROG_DECEIVE"
   ],
@@ -99,11 +100,11 @@
     }
   },
   "sha256": {
-    "source_code": "00ad437722234592d3a4aee64e694b5057619f80d410bc9c58f752b59ae865a7",
-    "summary_json": "45c35411d62b34035e73cff06b117f383cb45bfdf21261198768dcb672d7ac97",
-    "trials_jsonl": "0404d15c61987dca6c93379786d32fef0d252626f5bb9938f5bbc5665f307bfd"
+    "source_code": "6abe16bd28e4d403a920e0f6b61ede7b3df574562e1ae68bc76a06b01a0938f8",
+    "summary_json": "1ef7dcba8425f17773e43a3af34735a5e0de822eabba1b77291da98272fce154",
+    "trials_jsonl": "fa985e9c4ef0b227e2e3b5e52bb35deeb2baf86848996895265246e47999bbed"
   },
   "step_cap": 8,
-  "timestamp_utc": "2026-12-29T09:01:59.504779+00:00",
-  "total_trials": 1008
+  "timestamp_utc": "2026-12-30T06:20:57.201920+00:00",
+  "total_trials": 1128
 }

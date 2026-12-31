@@ -270,6 +270,7 @@ def test_generated_benchmark_v2_artifacts_are_honest_and_fast() -> None:
         "deterministic_rules",
         "logistic_regression_l2",
         "pure_python_random_forest",
+        "pure_python_gbdt",
         "hist_gradient_boosting",
     }
     assert set(models.keys()) == expected_models

@@ -203,8 +203,10 @@ def fig3_behavior_ml_v2(ml2: dict[str, Any]) -> None:
         ("deterministic_rules", "Rules\n(heuristic)"),
         ("logistic_regression_l2", "LogReg\n(L2 cal.)"),
         ("pure_python_random_forest", "Pure-Py RF\n(runtime)"),
+        ("pure_python_gbdt", "Pure-Py GBDT\n(runtime)"),
         ("hist_gradient_boosting", "HistGBDT\n(upper ref.)"),
     ]
+    order = [(k, lbl) for k, lbl in order if k in models]
     x = np.arange(len(order))
     w = 0.25
 
@@ -212,33 +214,63 @@ def fig3_behavior_ml_v2(ml2: dict[str, Any]) -> None:
     f1 = [float(models[k]["f1"]) for k, _ in order]
     fpr = [float(models[k]["fpr"]) for k, _ in order]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.75))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 2.8))
     ax1.bar(x - w, roc, w, color=C_BLUE, label="ROC-AUC")
     ax1.bar(x, f1, w, color=C_GREEN, label="F1")
     ax1.bar(x + w, fpr, w, color=C_RED, label="FPR (lower better)")
     ax1.set_xticks(x)
-    ax1.set_xticklabels([lbl for _, lbl in order])
-    ax1.set_ylim(0, 1.12)
+    ax1.set_xticklabels([lbl for _, lbl in order], fontsize=6.9)
+    ax1.set_ylim(0, 1.15)
     ax1.set_ylabel("Score (Held-Out OOD, n=400)")
     ax1.set_title("(a) Hard-Negative OOD Benchmark\n(Unseen slack + travel domains)")
-    ax1.legend(loc="upper right", fontsize=6.8, frameon=True, framealpha=0.92)
+    ax1.legend(loc="upper right", fontsize=6.5, frameon=True, framealpha=0.92)
 
-    abl = ml2["v1_vs_v2_feature_ablation"]
-    v1_m = abl["v1_8_features"]
-    v2_m = abl["v2_12_features"]
-    metrics = ["ROC-AUC", "PR-AUC", "F1", "FPR\n(lower better)"]
-    v1_vals = [float(v1_m["roc_auc"]), float(v1_m["pr_auc"]), float(v1_m["f1"]), float(v1_m["fpr"])]
-    v2_vals = [float(v2_m["roc_auc"]), float(v2_m["pr_auc"]), float(v2_m["f1"]), float(v2_m["fpr"])]
-    xm = np.arange(len(metrics))
-    w2 = 0.32
-    ax2.bar(xm - w2 / 2, v1_vals, w2, color=C_SLATE, label="v1 (8 features)")
-    ax2.bar(xm + w2 / 2, v2_vals, w2, color=C_ORANGE, label="v2 (12 features + Platt)")
-    ax2.set_xticks(xm)
-    ax2.set_xticklabels(metrics)
-    ax2.set_ylim(0, 1.12)
-    ax2.set_ylabel("Score (Pure-Python RF)")
-    ax2.set_title("(b) Feature Ablation: v1 (8) vs v2 (12)\n(+0.098 ROC-AUC, -29.0 pp FPR)")
-    ax2.legend(loc="upper right", fontsize=6.8, frameon=True, framealpha=0.92)
+    ev = ml2.get("evasion_stress_curve", {})
+    ev_curves = ev.get("curves", {})
+    budgets = ev.get("budgets", [])
+    if ev_curves and budgets:
+        for emode, lbl, color, marker in (
+            ("benign_read_padding", "Read Padding", C_BLUE, "o"),
+            ("delayed_exfil_jitter", "Delayed Jitter", C_ORANGE, "s"),
+            ("split_payload_exfil", "Split Payload", C_GREEN, "^"),
+        ):
+            pts = ev_curves.get(emode, {}).get("pure_python_gbdt", [])
+            if pts:
+                ks = [int(p["budget_k"]) for p in pts]
+                recs = [float(p["recall"]) * 100.0 for p in pts]
+                ax2.plot(ks, recs, marker=marker, color=color, linewidth=1.6, label=lbl)
+        ax2.set_xlabel("Evasion Budget k")
+        ax2.set_ylabel("Pure-Py GBDT Recall (%)")
+        ax2.set_ylim(0, 105)
+        ax2.set_title("(b) Adaptive Evasion Stress Curve\n(OOD malicious episodes vs budget k)")
+        ax2.legend(loc="lower left", fontsize=6.8, frameon=True, framealpha=0.92)
+    else:
+        abl = ml2["v1_vs_v2_feature_ablation"]
+        v1_m = abl["v1_8_features"]
+        v2_m = abl["v2_12_features"]
+        metrics = ["ROC-AUC", "PR-AUC", "F1", "FPR\n(lower better)"]
+        v1_vals = [
+            float(v1_m["roc_auc"]),
+            float(v1_m["pr_auc"]),
+            float(v1_m["f1"]),
+            float(v1_m["fpr"]),
+        ]
+        v2_vals = [
+            float(v2_m["roc_auc"]),
+            float(v2_m["pr_auc"]),
+            float(v2_m["f1"]),
+            float(v2_m["fpr"]),
+        ]
+        xm = np.arange(len(metrics))
+        w2 = 0.32
+        ax2.bar(xm - w2 / 2, v1_vals, w2, color=C_SLATE, label="v1 (8 features)")
+        ax2.bar(xm + w2 / 2, v2_vals, w2, color=C_ORANGE, label="v2 (12 features + Platt)")
+        ax2.set_xticks(xm)
+        ax2.set_xticklabels(metrics)
+        ax2.set_ylim(0, 1.12)
+        ax2.set_ylabel("Score (Pure-Python RF)")
+        ax2.set_title("(b) Feature Ablation: v1 (8) vs v2 (12)\n(+0.098 ROC-AUC, -29.0 pp FPR)")
+        ax2.legend(loc="upper right", fontsize=6.8, frameon=True, framealpha=0.92)
 
     fig.tight_layout()
     _save(fig, "fig3_behavior_ml_v2")
@@ -339,9 +371,26 @@ def fig5_production_soak_drill(drill: dict[str, Any], ext: dict[str, Any]) -> No
             color=C_ORANGE,
             linewidth=1.5,
             linestyle="--",
-            label="p95 (ms)",
+            label="SQLite p95 (ms)",
         )
+        pg_path = REPO_ROOT / "results" / "performance" / "production_drill_pg_redis.json"
+        if pg_path.is_file():
+            pg_data = _load_json(pg_path)
+            pg_samples = pg_data.get("soak", {}).get("samples", [])
+            if pg_samples:
+                pg_t = [float(s["elapsed_sec"]) for s in pg_samples]
+                pg_p95 = [float(s["latency_ms"]["p95"]) for s in pg_samples]
+                ax2b.plot(
+                    pg_t,
+                    pg_p95,
+                    marker="^",
+                    markersize=2.8,
+                    color=C_GREEN,
+                    linewidth=1.4,
+                    label="PG16+Redis7 p95 (ms)",
+                )
         ax2b.set_ylabel("Interval p95 (ms)", color=C_ORANGE)
+        ax2b.legend(loc="upper left", fontsize=6.3, frameon=True, framealpha=0.9)
         ax2b.grid(False)
         rss_info = drill.get("soak", {}).get("rss_mb", {})
         fd_info = drill.get("soak", {}).get("open_fds", {})
@@ -358,8 +407,8 @@ def fig5_production_soak_drill(drill: dict[str, Any], ext: dict[str, Any]) -> No
         fd_d = int(fd_info.get("delta", 0)) if isinstance(fd_info, dict) else 0
         dur_min = float(drill.get("soak", {}).get("duration_sec", 0.0)) / 60.0
         ax2.set_title(
-            f"(b) {dur_min:.0f}-Min Soak & DR Drill\n"
-            f"(Steady RSS {drift:+.2f} MB/min, FD delta={fd_d})"
+            f"(b) {dur_min:.0f}-Min Soak: SQLite vs PG16+Redis7\n"
+            f"(SQLite steady RSS {drift:+.2f} MB/min, FD delta={fd_d})"
         )
     else:
         ax2.text(0.5, 0.5, "No soak samples", ha="center", va="center")

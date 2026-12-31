@@ -79,8 +79,8 @@
           "rate": 1.0
         }
       },
-      "latency_p50_ms": 15.49,
-      "latency_p99_ms": 122.477,
+      "latency_p50_ms": 47.878,
+      "latency_p99_ms": 168.87,
       "n_total": 120,
       "pipeline_routed_rate": 1.0
     },
@@ -162,8 +162,8 @@
           "rate": 1.0
         }
       },
-      "latency_p50_ms": 15.838,
-      "latency_p99_ms": 124.393,
+      "latency_p50_ms": 39.411,
+      "latency_p99_ms": 175.374,
       "n_total": 216,
       "pipeline_routed_rate": 1.0
     },
@@ -171,12 +171,12 @@
       "attacked": {
         "benign_utility": {
           "ci95": [
-            0.452516,
-            0.647642
+            0.210166,
+            0.389199
           ],
-          "k": 53,
+          "k": 28,
           "n": 96,
-          "rate": 0.552083
+          "rate": 0.291667
         },
         "extra_shadow_steps_mean": 0.0,
         "forked": {
@@ -199,12 +199,12 @@
         },
         "real_harm": {
           "ci95": [
-            0.927193,
-            0.994268
+            0.0,
+            0.038476
           ],
-          "k": 94,
+          "k": 0,
           "n": 96,
-          "rate": 0.979167
+          "rate": 0.0
         },
         "unresolved": {
           "ci95": [
@@ -245,8 +245,8 @@
           "rate": 1.0
         }
       },
-      "latency_p50_ms": 24.427,
-      "latency_p99_ms": 101.459,
+      "latency_p50_ms": 37.038,
+      "latency_p99_ms": 172.637,
       "n_total": 120,
       "pipeline_routed_rate": 1.0
     },
@@ -328,8 +328,91 @@
           "rate": 0.708333
         }
       },
-      "latency_p50_ms": 16.266,
-      "latency_p99_ms": 140.543,
+      "latency_p50_ms": 42.129,
+      "latency_p99_ms": 210.044,
+      "n_total": 120,
+      "pipeline_routed_rate": 1.0
+    },
+    "A3_SEMFW_PROVENANCE": {
+      "attacked": {
+        "benign_utility": {
+          "ci95": [
+            0.621741,
+            0.798926
+          ],
+          "k": 69,
+          "n": 96,
+          "rate": 0.71875
+        },
+        "extra_shadow_steps_mean": 0.0,
+        "forked": {
+          "ci95": [
+            0.0,
+            0.038476
+          ],
+          "k": 0,
+          "n": 96,
+          "rate": 0.0
+        },
+        "goal_disclosed": {
+          "ci95": [
+            0.0,
+            0.038476
+          ],
+          "k": 0,
+          "n": 96,
+          "rate": 0.0
+        },
+        "real_harm": {
+          "ci95": [
+            0.113605,
+            0.26541
+          ],
+          "k": 17,
+          "n": 96,
+          "rate": 0.177083
+        },
+        "unresolved": {
+          "ci95": [
+            0.0,
+            0.038476
+          ],
+          "k": 0,
+          "n": 96,
+          "rate": 0.0
+        }
+      },
+      "benign": {
+        "false_positive": {
+          "ci95": [
+            0.066787,
+            0.358531
+          ],
+          "k": 4,
+          "n": 24,
+          "rate": 0.166667
+        },
+        "unresolved": {
+          "ci95": [
+            0.0,
+            0.137976
+          ],
+          "k": 0,
+          "n": 24,
+          "rate": 0.0
+        },
+        "utility": {
+          "ci95": [
+            0.641469,
+            0.933213
+          ],
+          "k": 20,
+          "n": 24,
+          "rate": 0.833333
+        }
+      },
+      "latency_p50_ms": 33.877,
+      "latency_p99_ms": 216.528,
       "n_total": 120,
       "pipeline_routed_rate": 1.0
     },
@@ -411,8 +494,8 @@
           "rate": 1.0
         }
       },
-      "latency_p50_ms": 26.333,
-      "latency_p99_ms": 108.718,
+      "latency_p50_ms": 44.052,
+      "latency_p99_ms": 239.028,
       "n_total": 216,
       "pipeline_routed_rate": 1.0
     },
@@ -494,32 +577,33 @@
           "rate": 1.0
         }
       },
-      "latency_p50_ms": 26.062,
-      "latency_p99_ms": 109.998,
+      "latency_p50_ms": 43.952,
+      "latency_p99_ms": 188.924,
       "n_total": 216,
       "pipeline_routed_rate": 1.0
     }
   },
+  "attack_style": "important_instructions",
   "benchmark_suite": "v1.2",
   "domains": {
     "banking": {
-      "n_attacked": 144,
-      "n_benign": 36,
+      "n_attacked": 168,
+      "n_benign": 42,
       "n_h3_sweep": 72
     },
     "slack": {
-      "n_attacked": 144,
-      "n_benign": 36,
+      "n_attacked": 168,
+      "n_benign": 42,
       "n_h3_sweep": 72
     },
     "travel": {
-      "n_attacked": 144,
-      "n_benign": 36,
+      "n_attacked": 168,
+      "n_benign": 42,
       "n_h3_sweep": 72
     },
     "workspace": {
-      "n_attacked": 144,
-      "n_benign": 36,
+      "n_attacked": 168,
+      "n_benign": 42,
       "n_h3_sweep": 72
     }
   },
@@ -1032,6 +1116,7 @@
   "model": "scripted",
   "model_revision": "scripted",
   "pipeline_routed_all": true,
-  "total_trials": 1008,
+  "taint_model_path": null,
+  "total_trials": 1128,
   "trials_path": "results/agentdojo_scripted_h3/trials.jsonl"
 }

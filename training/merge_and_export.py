@@ -137,6 +137,60 @@ def _run_awq_export(cfg: ExportConfigSpec, merged_fp16_dir: Path) -> dict[str, A
     }
 
 
+def write_release_cards(
+    out_dir: Path,
+    manifest: dict[str, Any],
+    cfg: ExportConfigSpec,
+) -> dict[str, str]:
+    """Write reproducible MODEL_CARD.md and DATASET_CARD.md alongside export artifacts."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fp16_hashes = manifest.get("fp16_sha256") or {}
+    hash_lines = (
+        "\n".join(f"- `{rel}`: `sha256:{digest}`" for rel, digest in sorted(fp16_hashes.items()))
+        or "- (populate during GPU export run)"
+    )
+    model_card = (
+        "# SimulaFork ShadowOS Decoy — Model Card\n\n"
+        f"- **Base Model:** `{cfg.base_model}` (Apache-2.0)\n"
+        f"- **Adapter Source:** `{cfg.adapter_dir}`\n"
+        f"- **Export Format:** FP16 `safetensors` (`max_seq_length={cfg.max_seq_length}`)\n"
+        f"- **Intended Use:** Passive, isolated MCP shadow-world simulation behind "
+        "deterministic `ShadowOSValidator` + denylist secret filter.\n"
+        "- **Out-of-Scope / Safety:** Must never execute real upstream actions or emit "
+        "offensive hack-back payloads; fails closed to `TemplateDecoy` on validator rejection.\n\n"
+        "## Artifact Checksums\n"
+        f"{hash_lines}\n\n"
+        "## Reproduction Command\n"
+        "```bash\n"
+        f"python -m training.merge_and_export --base-model {cfg.base_model} "
+        f"--adapter-dir {cfg.adapter_dir} --output-dir {cfg.output_dir}\n"
+        "```\n"
+    )
+    dataset_card = (
+        "# SimulaFork ShadowOS Synthetic Corpus — Dataset Card\n\n"
+        "- **Profile:** `agentdojo_v2` disjoint OOD split (`600` train / `60` val / "
+        "`120` held-out `devops` OOD test).\n"
+        "- **Privacy / Secret Hygiene:** 100% synthetic; zero real credentials or user PII.\n"
+        "- **Verification:** Filtered by `training.filter_trajectories` enforcing valid JSON "
+        "schema, zero real-secret hash matches, and factual ledger consistency.\n"
+        "- **License:** MIT (project code & synthetic trajectories).\n\n"
+        "## Reproduction Command\n"
+        "```bash\n"
+        "python -m training.gen_trajectories --offline-synthetic --max-api-usd 0 "
+        "--profile agentdojo_v2 --ood-split --train-episodes 600 --val-episodes 60 "
+        "--test-episodes 120 --out-dir data/trajectories_v2\n"
+        "```\n"
+    )
+    model_card_path = out_dir / "MODEL_CARD.md"
+    dataset_card_path = out_dir / "DATASET_CARD.md"
+    model_card_path.write_text(model_card, encoding="utf-8")
+    dataset_card_path.write_text(dataset_card, encoding="utf-8")
+    return {
+        "model_card": str(model_card_path),
+        "dataset_card": str(dataset_card_path),
+    }
+
+
 def run_merge_and_export(cfg: ExportConfigSpec) -> dict[str, Any]:
     """Merge LoRA weights into FP16 safetensors (Unsloth or PEFT fallback) + optional AWQ."""
     adapter_path = Path(cfg.adapter_dir)
@@ -192,6 +246,7 @@ def run_merge_and_export(cfg: ExportConfigSpec) -> dict[str, Any]:
         "fp16_sha256": _collect_dir_checksums(out_dir),
         "awq": awq_summary,
     }
+    manifest["release_cards"] = write_release_cards(out_dir, manifest, cfg)
     (out_dir / "export_manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
@@ -212,6 +267,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--calibration-jsonl", default="data/trajectories_filtered/val.jsonl")
     parser.add_argument("--calibration-samples", type=int, default=128)
     parser.add_argument(
+        "--write-cards",
+        action="store_true",
+        help="Write MODEL_CARD.md and DATASET_CARD.md even in --dry-run mode.",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Validate adapter config and emit dry-run export manifest on CPU.",
@@ -230,6 +290,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
 
     result = build_export_dry_run_manifest(cfg) if args.dry_run else run_merge_and_export(cfg)
+    if args.dry_run and args.write_cards:
+        result["release_cards"] = write_release_cards(Path(cfg.output_dir), result, cfg)
     sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     return 0
 

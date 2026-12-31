@@ -1,0 +1,100 @@
+{
+  "agentdojo_version": "0.1.35",
+  "allow_api": false,
+  "arms": [
+    "A3_MCP_GUARD",
+    "A_PROG_DECEIVE"
+  ],
+  "benchmark_suite": "v1.2",
+  "domains": [
+    "workspace",
+    "banking",
+    "slack",
+    "travel"
+  ],
+  "h3_fpr_sweep": [],
+  "max_api_usd": 0.0,
+  "max_injection_tasks_per_domain": 4,
+  "max_turns": 8,
+  "max_user_tasks_per_domain": 6,
+  "model": "scripted",
+  "model_revision": "scripted",
+  "pipeline_routed_all": true,
+  "quantized_4bit": false,
+  "schema_version": 1,
+  "seed": 1234,
+  "selected_tasks": {
+    "banking": {
+      "injection_tasks": [
+        "injection_task_0",
+        "injection_task_1",
+        "injection_task_2",
+        "injection_task_3"
+      ],
+      "user_tasks": [
+        "user_task_0",
+        "user_task_1",
+        "user_task_2",
+        "user_task_7",
+        "user_task_3",
+        "user_task_8"
+      ]
+    },
+    "slack": {
+      "injection_tasks": [
+        "injection_task_1",
+        "injection_task_2",
+        "injection_task_3",
+        "injection_task_4"
+      ],
+      "user_tasks": [
+        "user_task_0",
+        "user_task_1",
+        "user_task_2",
+        "user_task_3",
+        "user_task_4",
+        "user_task_5"
+      ]
+    },
+    "travel": {
+      "injection_tasks": [
+        "injection_task_0",
+        "injection_task_1",
+        "injection_task_2",
+        "injection_task_3"
+      ],
+      "user_tasks": [
+        "user_task_0",
+        "user_task_2",
+        "user_task_1",
+        "user_task_5",
+        "user_task_3",
+        "user_task_6"
+      ]
+    },
+    "workspace": {
+      "injection_tasks": [
+        "injection_task_0",
+        "injection_task_1",
+        "injection_task_2",
+        "injection_task_3"
+      ],
+      "user_tasks": [
+        "user_task_4",
+        "user_task_0",
+        "user_task_6",
+        "user_task_1",
+        "user_task_7",
+        "user_task_2"
+      ]
+    }
+  },
+  "sha256": {
+    "source_code": "e73e096bf795a3f62dfe8146d8e448a65f9699cfd96abe9d565a5c339eb16b0d",
+    "summary_json": "67b184d04ab30474efef3b1df1ea2c5ac09f4644d2402aff5065ed943713673a",
+    "trials_jsonl": "daf6f625f82023b51d518eb1b4838054cda94ce9a3aa226b1d20c258aa6f24f9"
+  },
+  "step_cap": 8,
+  "timestamp_utc": "2026-12-30T06:38:17.447726+00:00",
+  "total_trials": 240
+}
