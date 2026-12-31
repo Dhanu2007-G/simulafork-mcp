@@ -1,0 +1,15 @@
+title = "SimulaFork MCP gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allow public SHA-256 tokenizer file digests and synthetic ShadowOS decoy canary IDs in evaluation artifacts"
+paths = [
+  '''^results/''',
+]
+regexTarget = "line"
+regexes = [
+  '''"tokenizer_sha256":\s*"[0-9a-f]{64}"''',
+  '''"surfaced_token":\s*"SFK-SHADOW-[A-Z0-9-]+"''',
+]
